@@ -158,11 +158,13 @@ window.addEventListener('click', (e) => {
 function handleCubeClick() {
   currentSectionIndex = (currentSectionIndex + 1) % sections.length;
   const nextSection = sections[currentSectionIndex];
+
   if (nextSection === 'home') {
     solveHeroCube();
   } else {
-    scrambleHeroCube();
+    scrambleHeroCubeForSection(nextSection);
   }
+
   document.getElementById(nextSection).scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -290,29 +292,57 @@ function initHeroCube() {
   let heroRotationSpeed = 0;
   let heroRemainingAngle = 0;
   let heroRotationQueue = [];
-  let heroScrambleMoves = [];
+  
+  // Store scramble history per section
+  const sectionMoves = {
+    about: [],
+    projects: [],
+    tech: [],
+    contact: []
+  };
+  
 
-  window.scrambleHeroCube = function() {
-    shuffleSound.play();
-    heroScrambleMoves = [];
+  function generateRandomMoves(count) {
+    const moves = [];
     const axes = ['x', 'y', 'z'];
     const idxs = [-heroSpacing, 0, heroSpacing];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < count; i++) {
       const axis = axes[Math.floor(Math.random() * 3)];
       const idx = idxs[Math.floor(Math.random() * 3)];
       const ang = Math.PI / 2 * (Math.random() < 0.5 ? 1 : -1);
-      heroRotationQueue.push({ axis, index: idx, angle: ang });
-      heroScrambleMoves.push({ axis, index: idx, angle: ang });
+      moves.push({ axis, index: idx, angle: ang });
     }
+    return moves;
+  }
+  
+  window.scrambleHeroCubeForSection = function(section) {
+    shuffleSound.play();
+    const newMoves = generateRandomMoves(4); // always 4
+    sectionMoves[section].push(...newMoves);
+    heroRotationQueue.push(...newMoves);
   };
-
+  
   window.solveHeroCube = function() {
     solveSound.play();
-    const solution = heroScrambleMoves.slice().reverse().map(m => ({
-      axis: m.axis, index: m.index, angle: -m.angle
+  
+    // Collect all moves
+    const allMoves = Object.values(sectionMoves).flat();
+  
+    // Reverse them into solution
+    const solution = allMoves.slice().reverse().map(m => ({
+      axis: m.axis,
+      index: m.index,
+      angle: -m.angle
     }));
+  
     heroRotationQueue.push(...solution);
+  
+    // Reset section histories
+    for (const key in sectionMoves) {
+      sectionMoves[key] = [];
+    }
   };
+  
 
   function getHeroLayerCubes(axis, index) {
     return heroCubes.filter(c => Math.abs(c.position[axis] - index) < 0.01);
