@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Osman Bin Nasir – Portfolio</title>
+  <title>Osman Bin Nasir - Full-Stack Developer</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
@@ -12,16 +12,7 @@
 </head>
 
 <body>
-  <div id="cube-overlay">
-    <canvas id="draw"></canvas>
-    <div id="hint" class="hint">Click to solve</div>
-    <div id="intro-text" class="intro-text">
-      <h1 id="scramble-text">Every problem starts like this…</h1>
-      <h1 id="solve-text" class="hide">…and I solve it, one face at a time.</h1>
-    </div>
-  </div>
-
-  <div id="main-site" class="hidden">
+  <div id="main-site">
     <button id="scrollTopBtn" class="btn btn-primary">
       <i class="fas fa-arrow-up"></i>
     </button>
@@ -35,7 +26,6 @@
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
           <ul class="navbar-nav">
             <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
             <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
             <li class="nav-item"><a class="nav-link" href="#tech">Tech Stack</a></li>
             <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
@@ -44,99 +34,164 @@
       </div>
     </nav>
 
-    <section id="home" class="hero d-flex align-items-center justify-content-center text-white">
-      <div class="container-fluid">
-        <div class="row align-items-center justify-content-center text-center text-lg-start">
-          <div class="col-12 col-lg-6 d-flex justify-content-center mb-4 mb-lg-0">
-            <div class="profile-frame toggle-img">
-              <img src="osman_profile.jpeg" alt="Osman's Profile" class="profile-pic front-img" />
-              <img src="osman_sunglasses.png" alt="Osman's Anime Profile" class="profile-pic back-img" />
+    <section id="home" class="hero text-white">
+      <div class="hero-main d-flex align-items-center justify-content-center">
+        <div class="container-fluid">
+          <div class="row align-items-center justify-content-center text-center text-lg-start">
+            <div class="col-12 col-lg-6 d-flex justify-content-center mb-4 mb-lg-0">
+              <div class="profile-frame toggle-img">
+                <img src="osman_profile.jpeg" alt="Osman's Profile" class="profile-pic front-img" />
+                <img src="osman_sunglasses.png" alt="Osman's Anime Profile" class="profile-pic back-img" />
+              </div>
             </div>
-          </div>
-          <div class="col-12 col-lg-6">
-            <h1 class="hero-title">Hello! I'm Osman</h1>
-            <h2 class="hero-subtitle">Aspiring Full-Stack Developer</h2>
-            <div class="button-container mt-4 d-flex flex-column flex-md-row justify-content-center justify-content-lg-start gap-3">
-              <a href="#projects" class="btn btn-lg btn-featured">Explore My Work</a>
-              <a href="#contact" class="btn btn-lg btn-contact">Get in Touch</a>
+            <div class="col-12 col-lg-6 hero-copy">
+              <p class="hero-kicker">Full-Stack Developer</p>
+              <h1 class="hero-title">Osman Bin Nasir</h1>
+              <h2 class="hero-subtitle">Building backend systems and real-time apps that actually work.</h2>
+              <p class="hero-meta">Hyderabad, India • Computer Science at MJCET • Graduating 2027</p>
+              <p class="hero-description">I work mainly with Node.js, React, MongoDB, and PostgreSQL, using WebSockets and n8n when products need live data or AI-driven automation.</p>
+              <div class="button-container mt-4 d-flex flex-column flex-md-row justify-content-center justify-content-lg-start gap-3">
+                <a href="#projects" class="btn btn-lg btn-featured">Explore My Work</a>
+                <a href="#contact" class="btn btn-lg btn-contact">Get in Touch</a>
+              </div>
             </div>
           </div>
         </div>
+        <div class="hero-canvas">
+          <canvas id="heroCanvas"></canvas>
+        </div>
       </div>
-      <div class="hero-canvas">
-        <canvas id="heroCanvas"></canvas>
-      </div>
-    </section>
 
-    <section id="about" class="text-center py-5 black text-white">
-      <div class="about-container">
-        <h2 class="display-5 fw-bold mb-4">About Me</h2>
-        <p>Hi! I'm Osman Bin Nasir, a second-year Computer Science and Engineering student at MJCET with a strong interest in software development and machine learning. I enjoy exploring how technology can solve real-world problems and make everyday systems more efficient.</p>
-        <p>I am currently focused on sharpening my skills in programming, backend development, and data analysis. I'm familiar with languages like Java and C, and I work with tools and frameworks including HTML, CSS, JavaScript, Node.js, Express.js, and MongoDB.</p>
-        <p>I am always eager to learn new technologies, collaborate with others, and grow as a developer.</p>
-      </div>
-      <div class="education-container text-center py-5 black text-white">
-        <div class="container">
-          <h2 class="display-5 fw-bold mb-4">Education</h2>
-          <div class="education-ladder d-flex flex-column align-items-center">
-            <div class="edu-step">
-              <h5>Muffakham Jah College of Engineering & Technology</h5>
-              <p>B.Tech in Computer Science Engineering (2023 - 2027)</p>
-              <p><strong>CGPA:</strong> 8.70</p>
-            </div>
-            <div class="edu-line"></div>
-            <div class="edu-step">
-              <h5>MS Junior College</h5>
-              <p>MPC (2021 - 2023)</p>
-              <p><strong>Grade:</strong> 92.5%</p>
-            </div>
-            <div class="edu-line"></div>
-            <div class="edu-step">
-              <h5>Madina Public School</h5>
-              <p>(2020 - 2021)</p>
-            </div>
-          </div>
+      <div class="credentials-band" aria-label="Education">
+        <div class="container-fluid px-4 px-lg-5">
+          <ol class="credentials-track">
+            <li class="credential">
+              <button type="button" class="credential-btn" aria-pressed="false" aria-label="Madina Public School, 2020 to 2021, Secondary School">
+                <span class="credential-period">2020 — 2021</span>
+                <span class="credential-org">Madina Public School</span>
+                <span class="credential-detail">Secondary School</span>
+                <span class="credential-hint-slot" aria-hidden="true">
+                  <span class="credential-hint credential-hint-empty">—</span>
+                </span>
+              </button>
+            </li>
+            <li class="credential">
+              <button type="button" class="credential-btn" aria-pressed="false" aria-label="MS Junior College, 2021 to 2023, Intermediate MPC, 92.5 percent">
+                <span class="credential-period">2021 — 2023</span>
+                <span class="credential-org">MS Junior College</span>
+                <span class="credential-detail">Intermediate, MPC · 92.5%</span>
+                <span class="credential-hint-slot" aria-hidden="true">
+                  <span class="credential-hint credential-hint-empty">—</span>
+                </span>
+              </button>
+            </li>
+            <li class="credential credential-active">
+              <button type="button" class="credential-btn" aria-pressed="true" aria-label="MJCET, 2023 to 2027, B.Tech Computer Science, CGPA 8.70">
+                <span class="credential-period">2023 — 2027</span>
+                <span class="credential-org">MJCET</span>
+                <span class="credential-detail">B.Tech, Computer Science · CGPA 8.70</span>
+                <span class="credential-hint-slot">
+                  <span class="credential-hint">Muffakham Jah College of Engineering & Technology</span>
+                </span>
+              </button>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
     <section id="projects" class="projects-section d-flex align-items-center">
       <div class="container text-center">
-        <h2 class="mb-5">My Projects</h2>
-        <div class="row justify-content-center">
-          <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card h-100">
+        <h2 class="mb-3">Selected Projects</h2>
+        <p class="section-intro">A few builds that reflect my focus on useful backend systems, automation, and real-time product flows.</p>
+        <div class="row justify-content-center g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 project-card">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <h5 class="card-title">SPARK Finance</h5>
+                <p class="card-text">A Telegram-based expense tracker that uses OCR, AI extraction, and n8n automation to turn receipts and messages into organized spending records.</p>
+                <div class="project-tags">
+                  <span class="project-tag">Telegram Bot</span>
+                  <span class="project-tag">OCR + AI</span>
+                  <span class="project-tag">n8n Automation</span>
+                </div>
+                <a href="https://www.sparkmetrics.online/" target="_blank" rel="noreferrer" class="btn btn-outline-light mt-4">Visit Project</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 project-card">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <h5 class="card-title">Connect4</h5>
+                <p class="card-text">A multiplayer browser game that reached 7k+ visitors after getting picked up by a Reddit community, built to keep gameplay simple, quick, and reliable.</p>
+                <div class="project-tags">
+                  <span class="project-tag">Real-Time Play</span>
+                  <span class="project-tag">Community Traffic</span>
+                  <span class="project-tag">Browser Game</span>
+                </div>
+                <a href="https://connect4.jacksucksatlife.com/" target="_blank" rel="noreferrer" class="btn btn-outline-light mt-4">Visit Project</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 project-card">
+              <div class="card-body d-flex flex-column justify-content-between">
+                <h5 class="card-title">Restaurant Management System</h5>
+                <p class="card-text">A branch-aware restaurant workflow app with multi-role access and real-time coordination across operations, billing, and day-to-day updates.</p>
+                <div class="project-tags">
+                  <span class="project-tag">Role-Based Access</span>
+                  <span class="project-tag">Real-Time Workflow</span>
+                  <span class="project-tag">Multi-Branch</span>
+                </div>
+                <a href="https://resto-sigma-nine.vercel.app/" target="_blank" rel="noreferrer" class="btn btn-outline-light mt-4">Visit Project</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 project-card">
               <div class="card-body d-flex flex-column justify-content-between">
                 <h5 class="card-title">Tic-Tac-Toe Game</h5>
-                <p class="card-text">It features a clean, polished interface designed for intuitive gameplay, making it perfect for a quick, friendly match against a friend right on your device </p>
-                <small class="text-muted">HTML, CSS, JavaScript</small>
-                <a href="https://osman-bin-nasir.github.io/Tic-Tac-Toe/" target="_blank" class="btn btn-outline-light mt-3">Play Now</a>
+                <p class="card-text">A polished browser-based Tic-Tac-Toe game designed for quick head-to-head play with a clean layout and intuitive interactions.</p>
+                <div class="project-tags">
+                  <span class="project-tag">HTML</span>
+                  <span class="project-tag">CSS</span>
+                  <span class="project-tag">JavaScript</span>
+                </div>
+                <a href="https://osman-bin-nasir.github.io/Tic-Tac-Toe/" target="_blank" rel="noreferrer" class="btn btn-outline-light mt-4">Play Now</a>
               </div>
             </div>
           </div>
-          <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card h-100">
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 project-card">
               <div class="card-body d-flex flex-column justify-content-between">
                 <h5 class="card-title">TV Show Search</h5>
-                <p class="card-text">Responsive web app to search and display TV shows using the TVMaze API. Features hover overlays and show details like name and release date.</p>
-                <small class="text-muted">HTML, CSS, JS, Bootstrap, Axios</small>
-                <a href="https://github.com/Osman-bin-nasir/TV-Show-Search" target="_blank" class="btn btn-outline-light mt-3">View Project</a>
+                <p class="card-text">A responsive search app for discovering TV shows through the TVMaze API, with a clear browsing flow and lightweight show details.</p>
+                <div class="project-tags">
+                  <span class="project-tag">HTML</span>
+                  <span class="project-tag">Bootstrap</span>
+                  <span class="project-tag">Axios</span>
+                </div>
+                <a href="https://github.com/Osman-bin-nasir/TV-Show-Search" target="_blank" rel="noreferrer" class="btn btn-outline-light mt-4">View Repo</a>
               </div>
             </div>
           </div>
-          <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card h-100">
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 project-card">
               <div class="card-body d-flex flex-column justify-content-between">
                 <h5 class="card-title">Samsung-style Calculator</h5>
-                <p class="card-text">A clean, fully-functional calculator designed to look like the one on Samsung phones. Responsive and intuitive.</p>
-                <small class="text-muted">HTML, CSS, JavaScript</small>
-                <a href="https://osman-bin-nasir.github.io/Calculator/" target="_blank" class="btn btn-outline-light mt-3">View Project</a>
+                <p class="card-text">A responsive calculator inspired by Samsung's mobile UI, focused on clean visuals, usability, and dependable core interactions.</p>
+                <div class="project-tags">
+                  <span class="project-tag">HTML</span>
+                  <span class="project-tag">CSS</span>
+                  <span class="project-tag">JavaScript</span>
+                </div>
+                <a href="https://osman-bin-nasir.github.io/Calculator/" target="_blank" rel="noreferrer" class="btn btn-outline-light mt-4">Visit Project</a>
               </div>
             </div>
           </div>
         </div>
         <p class="mt-5 coming-soon-message">
-          ⚡ More <span class="highlight-words">crazy projects</span> coming soon... Stay tuned!
+          More <span class="highlight-words">backend, automation, and real-time builds</span> are on the way.
         </p>
       </div>
     </section>
@@ -146,83 +201,143 @@
       <div class="container text-start">
         <div class="mb-5">
           <h4 class="text-info mb-4 border-bottom border-info pb-2">Frontend</h4>
-          <div class="d-flex flex-wrap gap-5 fs-1 justify-content-center justify-content-md-start">
-            <i class="fab fa-html5 text-warning tech-icon" data-bs-toggle="tooltip" title="HTML5"></i>
-            <i class="fab fa-css3-alt text-primary tech-icon" data-bs-toggle="tooltip" title="CSS3"></i>
-            <i class="fab fa-js text-warning tech-icon" data-bs-toggle="tooltip" title="JavaScript"></i>
-            <i class="fab fa-bootstrap text-purple tech-icon" data-bs-toggle="tooltip" title="Bootstrap 5"></i>
+          <div class="tech-stack-grid">
+            <div class="tech-item">
+              <i class="devicon-react-original colored tech-icon" data-bs-toggle="tooltip" title="React"></i>
+              <span class="tech-label">React</span>
+            </div>
+            <div class="tech-item">
+              <i class="devicon-typescript-plain colored tech-icon" data-bs-toggle="tooltip" title="TypeScript"></i>
+              <span class="tech-label">TypeScript</span>
+            </div>
+            <div class="tech-item">
+              <i class="fab fa-js text-warning tech-icon" data-bs-toggle="tooltip" title="JavaScript"></i>
+              <span class="tech-label">JavaScript</span>
+            </div>
+            <div class="tech-item">
+              <i class="fab fa-html5 text-warning tech-icon" data-bs-toggle="tooltip" title="HTML5"></i>
+              <span class="tech-label">HTML5</span>
+            </div>
+            <div class="tech-item">
+              <i class="fab fa-css3-alt text-primary tech-icon" data-bs-toggle="tooltip" title="CSS3"></i>
+              <span class="tech-label">CSS3</span>
+            </div>
           </div>
         </div>
         <div class="mb-5">
-          <h4 class="text-success mb-4 border-bottom border-success pb-2">Backend</h4>
-          <div class="d-flex flex-wrap gap-5 fs-1 justify-content-center justify-content-md-start">
-            <i class="fab fa-node text-success tech-icon" data-bs-toggle="tooltip" title="Node.js"></i>
-            <i class="devicon-express-original text-success tech-icon" data-bs-toggle="tooltip" title="Express.js"></i>
-            <i class="devicon-mongodb-plain colored tech-icon" data-bs-toggle="tooltip" title="MongoDB"></i>
+          <h4 class="text-success mb-4 border-bottom border-success pb-2">Backend & Data</h4>
+          <div class="tech-stack-grid">
+            <div class="tech-item">
+              <i class="fab fa-node text-success tech-icon" data-bs-toggle="tooltip" title="Node.js"></i>
+              <span class="tech-label">Node.js</span>
+            </div>
+            <div class="tech-item">
+              <i class="devicon-express-original text-success tech-icon" data-bs-toggle="tooltip" title="Express.js"></i>
+              <span class="tech-label">Express.js</span>
+            </div>
+            <div class="tech-item">
+              <i class="devicon-mongodb-plain colored tech-icon" data-bs-toggle="tooltip" title="MongoDB"></i>
+              <span class="tech-label">MongoDB</span>
+            </div>
+            <div class="tech-item">
+              <i class="devicon-postgresql-plain colored tech-icon" data-bs-toggle="tooltip" title="PostgreSQL"></i>
+              <span class="tech-label">PostgreSQL</span>
+            </div>
+            <div class="tech-item tech-item-logo">
+              <div class="tech-logo socket-logo" aria-label="Socket.IO">
+                <img src="https://svgl.app/library/socketio-icon-dark.svg" alt="Socket.IO" class="tech-logo-img tech-logo-dark">
+                <img src="https://svgl.app/library/socketio-icon-light.svg" alt="Socket.IO" class="tech-logo-img tech-logo-light">
+              </div>
+              <span class="tech-label">Socket.IO</span>
+            </div>
           </div>
         </div>
         <div class="mb-5">
-          <h4 class="text-warning mb-4 border-bottom border-warning pb-2">Tools</h4>
-          <div class="d-flex flex-wrap gap-5 fs-1 justify-content-center justify-content-md-start">
-            <i class="fab fa-git-alt text-danger tech-icon" data-bs-toggle="tooltip" title="Git"></i>
-            <i class="fab fa-github text-white tech-icon" data-bs-toggle="tooltip" title="GitHub"></i>
-            <i class="fab fa-npm text-npm tech-icon" data-bs-toggle="tooltip" title="npm"></i>
-            <i class="fas fa-terminal text-terminal tech-icon" data-bs-toggle="tooltip" title="CLI"></i>
-            <i class="devicon-vscode-plain colored tech-icon" title="VS Code"></i>
+          <h4 class="text-warning mb-4 border-bottom border-warning pb-2">Tools & Automation</h4>
+          <div class="tech-stack-grid">
+            <div class="tech-item">
+              <i class="fab fa-git-alt text-danger tech-icon" data-bs-toggle="tooltip" title="Git"></i>
+              <span class="tech-label">Git</span>
+            </div>
+            <div class="tech-item">
+              <i class="fab fa-github text-white tech-icon" data-bs-toggle="tooltip" title="GitHub"></i>
+              <span class="tech-label">GitHub</span>
+            </div>
+            <div class="tech-item">
+              <i class="fab fa-npm text-npm tech-icon" data-bs-toggle="tooltip" title="npm"></i>
+              <span class="tech-label">npm</span>
+            </div>
+            <div class="tech-item">
+              <i class="fas fa-terminal text-terminal tech-icon" data-bs-toggle="tooltip" title="CLI"></i>
+              <span class="tech-label">CLI</span>
+            </div>
+            <div class="tech-item">
+              <i class="devicon-vscode-plain colored tech-icon" title="VS Code"></i>
+              <span class="tech-label">VS Code</span>
+            </div>
+            <div class="tech-item tech-item-logo">
+              <div class="tech-logo" aria-label="n8n">
+                <img src="https://svgl.app/library/n8n.svg" alt="n8n" class="tech-logo-img">
+              </div>
+              <span class="tech-label">n8n</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-<!-- Simplified Contact Section -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-container">
-      <h2 class="contact-title">Get In Touch</h2>
-      <p class="contact-subtitle">Let's connect and discuss opportunities</p>
-      
-      <div class="social-links">
-        <a href="https://www.linkedin.com/in/osman-bin-nasir/" class="social-card linkedin" target="_blank">
+    <section id="contact">
+      <div class="container">
+        <div class="contact-container">
+          <h2 class="contact-title">Get In Touch</h2>
+          <p class="contact-subtitle">Open to internships, freelance work, and conversations around practical product building.</p>
+
+          <div class="social-links">
+        <a href="https://www.linkedin.com/in/osman-bin-nasir/" class="social-card linkedin" target="_blank" rel="noreferrer">
           <div class="social-icon linkedin-icon">
             <i class="fab fa-linkedin-in"></i>
           </div>
           <div class="social-title">LinkedIn</div>
-          <div class="social-description">Professional networking</div>
+          <div class="social-description">Professional profile and updates</div>
         </a>
         
-        <a href="https://github.com/Osman-bin-nasir/" class="social-card github" target="_blank">
+        <a href="https://github.com/Osman-bin-nasir/" class="social-card github" target="_blank" rel="noreferrer">
           <div class="social-icon github-icon">
             <i class="fab fa-github"></i>
           </div>
           <div class="social-title">GitHub</div>
-          <div class="social-description">View my projects</div>
+          <div class="social-description">Code, side projects, and experiments</div>
         </a>
         
-        <a href="mailto:osmanbinasir18@gmail.com" class="social-card email">
+        <a href="mailto:osmanbinnasir18@gmail.com" class="social-card email">
           <div class="social-icon email-icon">
             <i class="fas fa-envelope"></i>
           </div>
           <div class="social-title">Email</div>
-          <div class="social-description">Direct contact</div>
+          <div class="social-description">osmanbinnasir18@gmail.com</div>
+        </a>
+
+        <a href="https://leetcode.com/u/osman-bin-nasir/" class="social-card leetcode" target="_blank" rel="noreferrer">
+          <div class="social-icon leetcode-icon">
+            <i class="fas fa-code"></i>
+          </div>
+          <div class="social-title">LeetCode</div>
+          <div class="social-description">Problem solving and coding practice</div>
         </a>
       </div>
       
       <div class="cta-section">
         <p class="cta-text">
-          I'm always open to discussing new projects, opportunities, or just having a conversation about technology.
+          If you're building something that needs dependable backend work, real-time flows, or automation, I'd be happy to connect.
         </p>
       </div>
     </div>
   </div>
 </section>
     <footer class="text-center py-4 black text-white small">
-      © 2025 Osman Bin Nasir. All rights reserved.
+      © 2026 Osman Bin Nasir. All rights reserved.
     </footer>
   </div>
-
-  <audio id="shuffleSound" src="shuffle.mp3" preload="auto"></audio>
-  <audio id="solveSound" src="solve.mp3" preload="auto"></audio>
-  <audio id="zoomSound" src="zoom.mp3" preload="auto"></audio>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script type="module" src="script.js"></script>

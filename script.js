@@ -1,23 +1,5 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js";
 
-// ----- Scene Setup -----
-const scene = new THREE.Scene();
-const ambientLight = new THREE.AmbientLight(0xffffff, 1);
-scene.add(ambientLight);
-const pointLight = new THREE.PointLight(0xffffff, 0.5);
-pointLight.position.set(5, 5, 5);
-scene.add(pointLight);
-
-const canvas = document.getElementById('draw');
-const fixedWidth = window.innerWidth;
-const fixedHeight = window.innerHeight;
-const camera = new THREE.PerspectiveCamera(45, fixedWidth / fixedHeight, 0.1, 1000);
-camera.position.set(8, 9, 2);
-camera.lookAt(0, 0, 0);
-
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setSize(fixedWidth, fixedHeight);
-
 // ----- Cube Creation -----
 const faceColors = [0xff8c00, 0xdc143c, 0x1e90ff, 0x32cd32, 0xffff00, 0xffffff];
 
@@ -59,100 +41,9 @@ function addSticker(subCube, face, color) {
   subCube.add(sticker);
 }
 
-// Build Rubik's Cube
-const spacing = 1.025;
-const cubes = [];
-for (let x = 0; x < 3; x++) {
-  for (let y = 0; y < 3; y++) {
-    for (let z = 0; z < 3; z++) {
-      const subCube = new THREE.Mesh(
-        new THREE.BoxGeometry(1, 1, 1),
-        createFaceMaterials()
-      );
-      subCube.position.set((x - 1) * spacing, (y - 1) * spacing, (z - 1) * spacing);
-      if (x === 0) addSticker(subCube, 'left', faceColors[1]);
-      if (x === 2) addSticker(subCube, 'right', faceColors[0]);
-      if (y === 0) addSticker(subCube, 'bottom', faceColors[3]);
-      if (y === 2) addSticker(subCube, 'top', faceColors[2]);
-      if (z === 0) addSticker(subCube, 'back', faceColors[5]);
-      if (z === 2) addSticker(subCube, 'front', faceColors[4]);
-      cubes.push(subCube);
-      scene.add(subCube);
-    }
-  }
-}
-
-// ----- State & Controls -----
-let rotatingGroup = null, rotationAxis = null, rotationSpeed = 0, remainingAngle = 0;
-const rotationQueue = [];
-let scrambleMoves = [], isShuffled = false;
-let solved = false;
-let zoomOut = false;
-let scaleFactor = 1;
-let heroCubeInitialized = false;
-
-// Audio
-const shuffleSound = document.getElementById('shuffleSound');
-const solveSound = document.getElementById('solveSound');
-const zoomSound = document.getElementById('zoomSound');
-
-// UI Elements
-const hint = document.getElementById('hint');
-const overlay = document.getElementById('cube-overlay');
-const mainSite = document.getElementById('main-site');
-
 // Sections for navigation
-const sections = ['about', 'projects', 'tech', 'contact', 'home'];
+const sections = ['projects', 'tech', 'contact', 'home'];
 let currentSectionIndex = -1;
-
-// ----- Hover Hint -----
-setTimeout(() => hint.classList.add('show'), 3000);
-
-// ----- Scramble & Solve with Sound -----
-function scrambleCube() {
-  shuffleSound.play();
-  scrambleMoves = [];
-  const axes = ['x', 'y', 'z'], idxs = [-spacing, 0, spacing];
-  for (let i = 0; i < 10; i++) {
-    const axis = axes[Math.floor(Math.random() * 3)];
-    const idx = idxs[Math.floor(Math.random() * 3)];
-    const ang = Math.PI / 2 * (Math.random() < 0.5 ? 1 : -1);
-    rotationQueue.push({ axis, index: idx, angle: ang });
-    scrambleMoves.push({ axis, index: idx, angle: ang });
-  }
-  isShuffled = true;
-}
-
-function solveCube() {
-  solveSound.play();
-  const solution = scrambleMoves.slice().reverse().map(m => ({
-    axis: m.axis, index: m.index, angle: -m.angle
-  }));
-  rotationQueue.push(...solution);
-  isShuffled = false;
-}
-
-// ----- Click Handler for Intro Cube -----
-window.addEventListener('click', (e) => {
-  if (!isShuffled) {
-    scrambleCube();
-    return;
-  }
-  if (solved) return;
-  
-  solved = true;
-  solveCube();
-
-  document.getElementById('scramble-text').classList.add('hide');
-  document.getElementById('solve-text').classList.remove('hide');
-  hint.classList.remove('show');
-
-  setTimeout(() => {
-    zoomSound.play();
-    overlay.classList.add('dim');
-    zoomOut = true;
-  }, 5000);
-});
 
 // ----- Click Handler for Hero Cube -----
 function handleCubeClick() {
@@ -166,84 +57,6 @@ function handleCubeClick() {
   }
 
   document.getElementById(nextSection).scrollIntoView({ behavior: 'smooth' });
-}
-
-function getLayerCubes(axis, index) {
-  return cubes.filter(c => Math.abs(c.position[axis] - index) < 0.01);
-}
-
-function rotateLayer(axis, index, angle) {
-  if (rotatingGroup) return;
-  const layer = getLayerCubes(axis, index);
-  rotatingGroup = new THREE.Group();
-  layer.forEach(c => { scene.attach(c); rotatingGroup.add(c); });
-  scene.add(rotatingGroup);
-  rotationAxis = new THREE.Vector3(
-    axis === 'x' ? 1 : 0,
-    axis === 'y' ? 1 : 0,
-    axis === 'z' ? 1 : 0
-  );
-  remainingAngle = angle;
-  rotationSpeed = angle / 20;
-}
-
-function performRotation() {
-  const step = Math.sign(remainingAngle) * Math.min(Math.abs(rotationSpeed), Math.abs(remainingAngle));
-  rotatingGroup.rotateOnAxis(rotationAxis, step);
-  remainingAngle -= step;
-  if (Math.abs(remainingAngle) < 0.001) {
-    rotatingGroup.children.slice().forEach(c => {
-      scene.attach(c);
-      scene.add(c);
-    });
-    scene.remove(rotatingGroup);
-    rotatingGroup = null;
-  }
-}
-
-let introAnimationActive = true;
-
-function animate() {
-  if (!introAnimationActive) {
-    return;
-  }
-  requestAnimationFrame(animate);
-
-  scene.rotation.x += 0.005;
-  scene.rotation.y += 0.003;
-
-  if (rotatingGroup) {
-    performRotation();
-  } else if (rotationQueue.length) {
-    const { axis, index, angle } = rotationQueue.shift();
-    rotateLayer(axis, index, angle);
-  }
-
-  if (zoomOut) {
-    scaleFactor += 0.01;
-    scene.scale.set(scaleFactor, scaleFactor, scaleFactor);
-    ambientLight.intensity = Math.max(0, ambientLight.intensity - 0.005);
-    pointLight.intensity = Math.max(0, pointLight.intensity - 0.005);
-
-    if (scaleFactor > 3) {
-      if (overlay.style.display !== 'none') {
-        overlay.style.display = 'none';
-        mainSite.classList.remove('hidden');
-        document.body.style.overflow = 'auto';
-
-        if (!heroCubeInitialized) {
-          initHeroCube();
-          heroCubeInitialized = true;
-        }
-        window.dispatchEvent(new Event('resize'));
-      }
-      introAnimationActive = false;
-    }
-  }
-
-  if (overlay.style.display !== 'none') {
-    renderer.render(scene, camera);
-  }
 }
 
 function initHeroCube() {
@@ -295,7 +108,6 @@ function initHeroCube() {
   
   // Store scramble history per section
   const sectionMoves = {
-    about: [],
     projects: [],
     tech: [],
     contact: []
@@ -316,18 +128,15 @@ function initHeroCube() {
   }
   
   window.scrambleHeroCubeForSection = function(section) {
-    shuffleSound.play();
     const newMoves = generateRandomMoves(4); // always 4
     sectionMoves[section].push(...newMoves);
     heroRotationQueue.push(...newMoves);
   };
   
   window.solveHeroCube = function() {
-    solveSound.play();
-  
     // Collect all moves
     const allMoves = Object.values(sectionMoves).flat();
-  
+
     // Reverse them into solution
     const solution = allMoves.slice().reverse().map(m => ({
       axis: m.axis,
@@ -403,13 +212,11 @@ function initHeroCube() {
 
 
 // Initialization
-scrambleCube();
-animate();
+initHeroCube();
+window.dispatchEvent(new Event('resize'));
 
 // Scroll handling
 window.addEventListener("scroll", () => {
-  const canvas = document.querySelector("#draw");
-  canvas.classList.toggle("hide-cube", window.scrollY > 100);
   document.getElementById("scrollTopBtn").style.display =
     window.scrollY > 300 ? "block" : "none";
 });
@@ -454,8 +261,6 @@ document.addEventListener("DOMContentLoaded", function() {
       body.classList.remove('theme-transition');
     }, 500);
     
-    // Optional: Play a subtle sound effect
-    playThemeToggleSound();
   }
   
   // Load saved theme preference
@@ -464,27 +269,6 @@ document.addEventListener("DOMContentLoaded", function() {
     if (savedTheme && savedTheme !== body.getAttribute('data-theme')) {
       body.setAttribute('data-theme', savedTheme);
     }
-  }
-  
-  // Optional: Add subtle sound effect for theme toggle
-  function playThemeToggleSound() {
-    // Create a subtle click sound
-    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    const oscillator = audioContext.createOscillator();
-    const gainNode = audioContext.createGain();
-    
-    oscillator.connect(gainNode);
-    gainNode.connect(audioContext.destination);
-    
-    oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
-    oscillator.frequency.setValueAtTime(400, audioContext.currentTime + 0.1);
-    
-    gainNode.gain.setValueAtTime(0, audioContext.currentTime);
-    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime + 0.01);
-    gainNode.gain.setValueAtTime(0, audioContext.currentTime + 0.1);
-    
-    oscillator.start(audioContext.currentTime);
-    oscillator.stop(audioContext.currentTime + 0.1);
   }
   
   // Enhance existing profile picture click handler
@@ -513,8 +297,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   });
   
-  // Initialize theme icon and load preferences
-  updateThemeIcon();
+  // Initialize saved preferences
   loadThemePreference();
   
   // Optional: Add theme indicator click functionality
@@ -533,4 +316,30 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   `;
   document.head.appendChild(style);
+
+  initCredentials();
 });
+
+function initCredentials() {
+  const track = document.querySelector('.credentials-track');
+  if (!track) return;
+
+  const items = track.querySelectorAll('.credential');
+
+  items.forEach((item) => {
+    const btn = item.querySelector('.credential-btn');
+    if (!btn) return;
+
+    const setActive = () => {
+      items.forEach((el) => {
+        el.classList.remove('credential-active');
+        const b = el.querySelector('.credential-btn');
+        if (b) b.setAttribute('aria-pressed', 'false');
+      });
+      item.classList.add('credential-active');
+      btn.setAttribute('aria-pressed', 'true');
+    };
+
+    btn.addEventListener('click', setActive);
+  });
+}
