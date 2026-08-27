@@ -1,345 +1,293 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Osman Bin Nasir - Full-Stack Developer</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <title>Osman Bin Nasir — Full-Stack Developer</title>
+  <meta name="description" content="Osman Bin Nasir builds backend systems and real-time apps with Node.js, React, PostgreSQL and n8n. CS student at MJCET, Hyderabad." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='3' fill='%2319B763'/%3E%3Crect x='17' y='2' width='13' height='13' rx='3' fill='%23FFFFFF'/%3E%3Crect x='2' y='17' width='13' height='13' rx='3' fill='%23F97316'/%3E%3Crect x='17' y='17' width='13' height='13' rx='3' fill='%23E23636'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@100..800&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-  <div id="main-site">
-    <button id="scrollTopBtn" class="btn btn-primary">
-      <i class="fas fa-arrow-up"></i>
-    </button>
+  <div class="seams" aria-hidden="true"><i></i><i></i><i></i></div>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top">
-      <div class="container-fluid px-5">
-        <a class="navbar-brand" href="#home">Osman Bin Nasir</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-          <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-            <li class="nav-item"><a class="nav-link" href="#tech">Tech Stack</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+  <header class="site-nav">
+    <a class="brand" href="#home">OSMAN BIN NASIR</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <i></i><i></i>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <a href="#home" data-face="U" data-section="home"><span class="face-chip" aria-hidden="true"></span>Home</a>
+      <a href="#projects" data-face="F" data-section="projects"><span class="face-chip" aria-hidden="true"></span>Projects</a>
+      <a href="#tech" data-face="R" data-section="tech"><span class="face-chip" aria-hidden="true"></span>Tech stack</a>
+      <a href="#contact" data-face="B" data-section="contact"><span class="face-chip" aria-hidden="true"></span>Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME · white face -->
+    <section id="home" class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow mono"><span class="face-chip chip-static" aria-hidden="true"></span>Full-stack developer · Hyderabad IN</p>
+          <h1 class="display">Osman<br />Bin Nasir</h1>
+          <p class="lede">I build backend systems and real-time apps that hold up when real users show up.</p>
+          <p class="mono meta-line">CS @ MJCET ’27 &nbsp;·&nbsp; Node.js &nbsp;·&nbsp; React &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; WebSockets &nbsp;·&nbsp; n8n</p>
+          <div class="cta-row">
+            <a class="btn btn-solid" href="#projects">Explore my work</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="cube-slot" id="cubeSlot" aria-hidden="true"></div>
+      </div>
+
+      <div class="cred-band reveal">
+        <ol class="cred-track">
+          <li class="credential">
+            <button type="button" class="credential-btn">
+              <span class="credential-period mono">2020 — 2021</span>
+              <span class="credential-org">Madina Public School</span>
+              <span class="credential-detail">Secondary school</span>
+              <span class="credential-hint-slot" aria-hidden="true"><span class="credential-hint credential-hint-empty">—</span></span>
+            </button>
+          </li>
+          <li class="credential">
+            <button type="button" class="credential-btn">
+              <span class="credential-period mono">2021 — 2023</span>
+              <span class="credential-org">MS Junior College</span>
+              <span class="credential-detail">Intermediate MPC · 92.5%</span>
+              <span class="credential-hint-slot" aria-hidden="true"><span class="credential-hint credential-hint-empty">—</span></span>
+            </button>
+          </li>
+          <li class="credential credential-active">
+            <button type="button" class="credential-btn">
+              <span class="credential-period mono">2023 — 2027</span>
+              <span class="credential-org">MJCET</span>
+              <span class="credential-detail">B.Tech CSE · CGPA 8.53</span>
+              <span class="credential-hint-slot"><span class="credential-hint">Muffakham Jah College of Engineering &amp; Technology</span></span>
+            </button>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROJECTS · green face F -->
+    <section id="projects" class="section section-projects">
+      <header class="section-head reveal">
+        <p class="eyebrow mono"><span class="face-chip chip-F chip-static" aria-hidden="true"></span>Selected projects</p>
+      </header>
+
+      <div class="proj-console reveal">
+        <div class="proj-list" role="tablist" aria-label="Projects">
+          <button class="proj-item is-active" style="--face: var(--sticker-green)" data-proj="spark" role="tab" aria-selected="true">
+            <span class="pi-dot" aria-hidden="true"></span>SPARK Finance<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+          </button>
+          <button class="proj-item" style="--face: var(--sticker-blue)" data-proj="connect4" role="tab" aria-selected="false">
+            <span class="pi-dot" aria-hidden="true"></span>Connect4<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+          </button>
+          <button class="proj-item" style="--face: var(--sticker-red)" data-proj="resto" role="tab" aria-selected="false">
+            <span class="pi-dot" aria-hidden="true"></span>Restaurant mgmt<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+          </button>
+          <button class="proj-item" style="--face: var(--sticker-orange)" data-proj="ttt" role="tab" aria-selected="false">
+            <span class="pi-dot" aria-hidden="true"></span>Tic-Tac-Toe<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+          </button>
+          <button class="proj-item" style="--face: var(--sticker-yellow)" data-proj="tvsearch" role="tab" aria-selected="false">
+            <span class="pi-dot" aria-hidden="true"></span>TV show search<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+          </button>
+          <button class="proj-item" style="--face: var(--sticker-blue)" data-proj="calc" role="tab" aria-selected="false">
+            <span class="pi-dot" aria-hidden="true"></span>Calculator<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="proj-stage">
+          <article class="proj-panel is-active" id="panel-spark" style="--face: var(--sticker-green)">
+            <p class="pp-kicker mono">telegram · ocr · automation</p>
+            <h3 class="pp-title">SPARK Finance</h3>
+            <p class="pp-desc">Expense tracking over Telegram. Send a receipt, OCR reads it, AI pulls out the numbers, and an n8n pipeline files everything into organized spending records.</p>
+            <a class="btn btn-solid pp-cta" href="https://www.sparkmetrics.online/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="proj-panel" id="panel-connect4" style="--face: var(--sticker-blue)">
+            <p class="pp-kicker mono">real-time · sockets · gaming</p>
+            <h3 class="pp-title">Connect4</h3>
+            <p class="pp-desc">Multiplayer Connect4 that survived a Reddit traffic spike — 7,000+ visitors over one weekend while sessions stayed smooth on Socket.IO rooms.</p>
+            <a class="btn btn-solid pp-cta" href="https://connect4.jacksucksatlife.com/" target="_blank" rel="noreferrer">Play the game<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="proj-panel" id="panel-resto" style="--face: var(--sticker-red)">
+            <p class="pp-kicker mono">workflow · roles · multi-branch</p>
+            <h3 class="pp-title">Restaurant management</h3>
+            <p class="pp-desc">Branch-aware restaurant operations app: role-based access control, live billing sync, and floor-level coordination between staff teams.</p>
+            <a class="btn btn-solid pp-cta" href="https://resto-sigma-nine.vercel.app/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="proj-panel" id="panel-ttt" style="--face: var(--sticker-orange)">
+            <p class="pp-kicker mono">vanilla js · browser game</p>
+            <h3 class="pp-title">Tic-Tac-Toe</h3>
+            <p class="pp-desc">A polished head-to-head browser game built with zero dependencies — quick rematches, clean board animations, intuitive interactions.</p>
+            <a class="btn btn-solid pp-cta" href="https://osman-bin-nasir.github.io/Tic-Tac-Toe/" target="_blank" rel="noreferrer">Play now<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="proj-panel" id="panel-tvsearch" style="--face: var(--sticker-yellow)">
+            <p class="pp-kicker mono">api · axios · discovery</p>
+            <h3 class="pp-title">TV show search</h3>
+            <p class="pp-desc">Responsive discovery app wired to the TVMaze API — search shows instantly, browse posters, open lightweight detail views.</p>
+            <a class="btn btn-solid pp-cta" href="https://github.com/Osman-bin-nasir/TV-Show-Search" target="_blank" rel="noreferrer">View repo<i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="proj-panel" id="panel-calc" style="--face: var(--sticker-blue)">
+            <p class="pp-kicker mono">ui clone · interactions</p>
+            <h3 class="pp-title">Samsung-style calculator</h3>
+            <p class="pp-desc">A calculator clone chasing Samsung's mobile UI — dependable core math, tidy keypad states, and clean visual feedback.</p>
+            <a class="btn btn-solid pp-cta" href="https://osman-bin-nasir.github.io/Calculator/" target="_blank" rel="noreferrer">Try it<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </article>
+        </div>
+      </div>
+
+      <p class="outro-note mono reveal">more backend, automation and real-time builds are in the pipeline<span class="cursor-blink">_</span></p>
+    </section>
+
+    <!-- TECH · red face R -->
+    <section id="tech" class="section section-tech">
+      <header class="section-head reveal">
+        <p class="eyebrow mono"><span class="face-chip chip-R chip-static" aria-hidden="true"></span>Tech stack</p>
+      </header>
+
+      <div class="tech-stack-groups">
+        <div class="tech-group reveal" style="--face: var(--sticker-blue)">
+          <header class="tech-group-head">
+            <h3 class="tech-group-title">Frontend</h3>
+          </header>
+          <ul class="tech-icon-grid">
+            <li class="tech-tile"><i class="devicon-react-original colored tech-icon" title="React"></i><span class="tech-tool-name">React</span></li>
+            <li class="tech-tile"><i class="devicon-typescript-plain colored tech-icon" title="TypeScript"></i><span class="tech-tool-name">TypeScript</span></li>
+            <li class="tech-tile"><i class="fab fa-js tech-icon" style="color:#F7DF1E" title="JavaScript"></i><span class="tech-tool-name">JavaScript</span></li>
+            <li class="tech-tile"><i class="fab fa-html5 tech-icon" style="color:#E44D26" title="HTML5"></i><span class="tech-tool-name">HTML5</span></li>
+            <li class="tech-tile"><i class="fab fa-css3-alt tech-icon" style="color:#1572B6" title="CSS3"></i><span class="tech-tool-name">CSS3</span></li>
           </ul>
         </div>
-      </div>
-    </nav>
 
-    <section id="home" class="hero text-white">
-      <div class="hero-main d-flex align-items-center justify-content-center">
-        <div class="container-fluid">
-          <div class="row align-items-center justify-content-center text-center text-lg-start">
-            <div class="col-12 col-lg-6 d-flex justify-content-center mb-4 mb-lg-0">
-              <div class="profile-frame toggle-img">
-                <img src="osman_profile.jpeg" alt="Osman's Profile" class="profile-pic front-img" />
-                <img src="osman_sunglasses.png" alt="Osman's Anime Profile" class="profile-pic back-img" />
-              </div>
-            </div>
-            <div class="col-12 col-lg-6 hero-copy">
-              <p class="hero-kicker">Full-Stack Developer</p>
-              <h1 class="hero-title">Osman Bin Nasir</h1>
-              <h2 class="hero-subtitle">Building backend systems and real-time apps that actually work.</h2>
-              <p class="hero-meta">Hyderabad, India • Computer Science at MJCET • Graduating 2027</p>
-              <p class="hero-description">I work mainly with Node.js, React, MongoDB, and PostgreSQL, using WebSockets and n8n when products need live data or AI-driven automation.</p>
-              <div class="button-container mt-4 d-flex flex-column flex-md-row justify-content-center justify-content-lg-start gap-3">
-                <a href="#projects" class="btn btn-lg btn-featured">Explore My Work</a>
-                <a href="#contact" class="btn btn-lg btn-contact">Get in Touch</a>
-              </div>
-            </div>
-          </div>
+        <div class="tech-group reveal" style="--face: var(--sticker-green)">
+          <header class="tech-group-head">
+            <h3 class="tech-group-title">Backend &amp; Data</h3>
+          </header>
+          <ul class="tech-icon-grid">
+            <li class="tech-tile"><i class="fab fa-node-js tech-icon" style="color:#83CD29" title="Node.js"></i><span class="tech-tool-name">Node.js</span></li>
+            <li class="tech-tile"><i class="devicon-express-original t-adaptive tech-icon" title="Express.js"></i><span class="tech-tool-name">Express.js</span></li>
+            <li class="tech-tile"><i class="devicon-mongodb-plain colored tech-icon" title="MongoDB"></i><span class="tech-tool-name">MongoDB</span></li>
+            <li class="tech-tile"><i class="devicon-postgresql-plain colored tech-icon" title="PostgreSQL"></i><span class="tech-tool-name">PostgreSQL</span></li>
+            <li class="tech-tile">
+              <span class="tech-logo socketio-logos" aria-hidden="true">
+                <img src="https://svgl.app/library/socketio-icon-dark.svg" alt="" class="logo-img dark-only" />
+                <img src="https://svgl.app/library/socketio-icon-light.svg" alt="" class="logo-img light-only" />
+              </span>
+              <span class="tech-tool-name">Socket.IO</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-logo aws-logos" aria-hidden="true">
+                <img src="https://svgl.app/library/aws_dark.svg" alt="" class="logo-img dark-only" />
+                <img src="https://svgl.app/library/aws_light.svg" alt="" class="logo-img light-only" />
+              </span>
+              <span class="tech-tool-name">AWS</span>
+            </li>
+          </ul>
         </div>
-        <div class="hero-canvas">
-          <canvas id="heroCanvas"></canvas>
-        </div>
-      </div>
 
-      <div class="credentials-band" aria-label="Education">
-        <div class="container-fluid px-4 px-lg-5">
-          <ol class="credentials-track">
-            <li class="credential">
-              <button type="button" class="credential-btn" aria-pressed="false" aria-label="Madina Public School, 2020 to 2021, Secondary School">
-                <span class="credential-period">2020 — 2021</span>
-                <span class="credential-org">Madina Public School</span>
-                <span class="credential-detail">Secondary School</span>
-                <span class="credential-hint-slot" aria-hidden="true">
-                  <span class="credential-hint credential-hint-empty">—</span>
-                </span>
-              </button>
+        <div class="tech-group reveal" style="--face: var(--sticker-orange)">
+          <header class="tech-group-head">
+            <h3 class="tech-group-title">Tools &amp; Automation</h3>
+          </header>
+          <ul class="tech-icon-grid">
+            <li class="tech-tile">
+              <span class="tech-logo" aria-hidden="true">
+                <img src="https://svgl.app/library/n8n.svg" alt="" class="logo-img" />
+              </span>
+              <span class="tech-tool-name">n8n</span>
             </li>
-            <li class="credential">
-              <button type="button" class="credential-btn" aria-pressed="false" aria-label="MS Junior College, 2021 to 2023, Intermediate MPC, 92.5 percent">
-                <span class="credential-period">2021 — 2023</span>
-                <span class="credential-org">MS Junior College</span>
-                <span class="credential-detail">Intermediate, MPC · 92.5%</span>
-                <span class="credential-hint-slot" aria-hidden="true">
-                  <span class="credential-hint credential-hint-empty">—</span>
-                </span>
-              </button>
+            <li class="tech-tile"><i class="devicon-git-plain tech-icon" style="color:#F05032" title="Git"></i><span class="tech-tool-name">Git</span></li>
+            <li class="tech-tile"><i class="fab fa-github t-adaptive tech-icon" title="GitHub"></i><span class="tech-tool-name">GitHub</span></li>
+            <li class="tech-tile"><i class="fab fa-npm tech-icon" style="color:#CB3837" title="npm"></i><span class="tech-tool-name">npm</span></li>
+            <li class="tech-tile"><i class="fas fa-terminal t-adaptive tech-icon" title="CLI"></i><span class="tech-tool-name">CLI</span></li>
+            <li class="tech-tile">
+              <span class="tech-logo vercel-logos" aria-hidden="true">
+                <img src="https://svgl.app/library/vercel_dark.svg" alt="" class="logo-img dark-only" />
+                <img src="https://svgl.app/library/vercel.svg" alt="" class="logo-img light-only" />
+              </span>
+              <span class="tech-tool-name">Vercel</span>
             </li>
-            <li class="credential credential-active">
-              <button type="button" class="credential-btn" aria-pressed="true" aria-label="MJCET, 2023 to 2027, B.Tech Computer Science, CGPA 8.70">
-                <span class="credential-period">2023 — 2027</span>
-                <span class="credential-org">MJCET</span>
-                <span class="credential-detail">B.Tech, Computer Science · CGPA 8.70</span>
-                <span class="credential-hint-slot">
-                  <span class="credential-hint">Muffakham Jah College of Engineering & Technology</span>
-                </span>
-              </button>
-            </li>
-          </ol>
+            <li class="tech-tile"><i class="devicon-vscode-plain tech-icon" style="color:#0065A9" title="VS Code"></i><span class="tech-tool-name">VS Code</span></li>
+          </ul>
         </div>
+
+        <p class="tech-total mono reveal">16 tools on the bench — every piece has its slot<span class="cursor-blink">_</span></p>
       </div>
     </section>
 
-    <section id="projects" class="projects-section d-flex align-items-center">
-      <div class="container text-center">
-        <h2 class="mb-3">Selected Projects</h2>
-        <p class="section-intro">A few builds that reflect my focus on useful backend systems, automation, and real-time product flows.</p>
-        <div class="row justify-content-center g-4">
-          <div class="col-md-6 col-lg-4">
-            <div class="card h-100 project-card">
-              <div class="card-body d-flex flex-column justify-content-between">
-                <h5 class="card-title">SPARK Finance</h5>
-                <p class="card-text">A Telegram-based expense tracker that uses OCR, AI extraction, and n8n automation to turn receipts and messages into organized spending records.</p>
-                <div class="project-tags">
-                  <span class="project-tag">Telegram Bot</span>
-                  <span class="project-tag">OCR + AI</span>
-                  <span class="project-tag">n8n Automation</span>
-                </div>
-                <a href="https://www.sparkmetrics.online/" target="_blank" rel="noreferrer" class="btn btn-outline-light mt-4">Visit Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="card h-100 project-card">
-              <div class="card-body d-flex flex-column justify-content-between">
-                <h5 class="card-title">Connect4</h5>
-                <p class="card-text">A multiplayer browser game that reached 7k+ visitors after getting picked up by a Reddit community, built to keep gameplay simple, quick, and reliable.</p>
-                <div class="project-tags">
-                  <span class="project-tag">Real-Time Play</span>
-                  <span class="project-tag">Community Traffic</span>
-                  <span class="project-tag">Browser Game</span>
-                </div>
-                <a href="https://connect4.jacksucksatlife.com/" target="_blank" rel="noreferrer" class="btn btn-outline-light mt-4">Visit Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="card h-100 project-card">
-              <div class="card-body d-flex flex-column justify-content-between">
-                <h5 class="card-title">Restaurant Management System</h5>
-                <p class="card-text">A branch-aware restaurant workflow app with multi-role access and real-time coordination across operations, billing, and day-to-day updates.</p>
-                <div class="project-tags">
-                  <span class="project-tag">Role-Based Access</span>
-                  <span class="project-tag">Real-Time Workflow</span>
-                  <span class="project-tag">Multi-Branch</span>
-                </div>
-                <a href="https://resto-sigma-nine.vercel.app/" target="_blank" rel="noreferrer" class="btn btn-outline-light mt-4">Visit Project</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="card h-100 project-card">
-              <div class="card-body d-flex flex-column justify-content-between">
-                <h5 class="card-title">Tic-Tac-Toe Game</h5>
-                <p class="card-text">A polished browser-based Tic-Tac-Toe game designed for quick head-to-head play with a clean layout and intuitive interactions.</p>
-                <div class="project-tags">
-                  <span class="project-tag">HTML</span>
-                  <span class="project-tag">CSS</span>
-                  <span class="project-tag">JavaScript</span>
-                </div>
-                <a href="https://osman-bin-nasir.github.io/Tic-Tac-Toe/" target="_blank" rel="noreferrer" class="btn btn-outline-light mt-4">Play Now</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="card h-100 project-card">
-              <div class="card-body d-flex flex-column justify-content-between">
-                <h5 class="card-title">TV Show Search</h5>
-                <p class="card-text">A responsive search app for discovering TV shows through the TVMaze API, with a clear browsing flow and lightweight show details.</p>
-                <div class="project-tags">
-                  <span class="project-tag">HTML</span>
-                  <span class="project-tag">Bootstrap</span>
-                  <span class="project-tag">Axios</span>
-                </div>
-                <a href="https://github.com/Osman-bin-nasir/TV-Show-Search" target="_blank" rel="noreferrer" class="btn btn-outline-light mt-4">View Repo</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4">
-            <div class="card h-100 project-card">
-              <div class="card-body d-flex flex-column justify-content-between">
-                <h5 class="card-title">Samsung-style Calculator</h5>
-                <p class="card-text">A responsive calculator inspired by Samsung's mobile UI, focused on clean visuals, usability, and dependable core interactions.</p>
-                <div class="project-tags">
-                  <span class="project-tag">HTML</span>
-                  <span class="project-tag">CSS</span>
-                  <span class="project-tag">JavaScript</span>
-                </div>
-                <a href="https://osman-bin-nasir.github.io/Calculator/" target="_blank" rel="noreferrer" class="btn btn-outline-light mt-4">Visit Project</a>
-              </div>
-            </div>
-          </div>
+    <!-- CONTACT · blue face B -->
+    <section id="contact" class="section section-contact">
+      <div class="contact-split">
+        <div class="contact-info">
+          <header class="finale-head reveal">
+            <p class="eyebrow mono"><span class="face-chip chip-B chip-static" aria-hidden="true"></span>Contact</p>
+          </header>
+
+          <figure class="portrait-card reveal">
+            <button class="portrait-frame" id="themePortrait" type="button" aria-label="Flip portrait and switch between dark and light theme">
+              <img class="portrait-photo front-img" src="osman_profile.jpeg" alt="Osman Bin Nasir" />
+              <img class="portrait-photo back-img" src="osman_sunglasses.png" alt="" aria-hidden="true" />
+            </button>
+          </figure>
+
+          <p class="c-pitch reveal">I’m open to internships, freelance work, and projects where dependable backend or real-time features matter.</p>
         </div>
-        <p class="mt-5 coming-soon-message">
-          More <span class="highlight-words">backend, automation, and real-time builds</span> are on the way.
-        </p>
+
+        <nav class="cube-slab reveal" aria-label="Contact channels">
+          <a class="face-tile" style="--tile: var(--tile-paper)" href="https://github.com/Osman-bin-nasir/" target="_blank" rel="noreferrer">
+            <i class="fa-brands fa-github ft-icon" aria-hidden="true"></i>
+            <span class="ft-text"><span class="ft-name">GitHub</span><span class="ft-handle mono">code, experiments &amp; repos</span></span>
+            <i class="fa-solid fa-arrow-up-right-from-square ft-go" aria-hidden="true"></i>
+          </a>
+          <a class="face-tile" style="--tile: var(--tile-blue)" href="https://www.linkedin.com/in/osman-bin-nasir/" target="_blank" rel="noreferrer">
+            <i class="fab fa-linkedin-in ft-icon" aria-hidden="true"></i>
+            <span class="ft-text"><span class="ft-name">LinkedIn</span><span class="ft-handle mono">professional updates</span></span>
+            <i class="fa-solid fa-arrow-up-right-from-square ft-go" aria-hidden="true"></i>
+          </a>
+          <a class="face-tile" style="--tile: var(--tile-yellow)" href="https://leetcode.com/u/osman-bin-nasir/" target="_blank" rel="noreferrer">
+            <i class="fa-solid fa-code ft-icon" aria-hidden="true"></i>
+            <span class="ft-text"><span class="ft-name">LeetCode</span><span class="ft-handle mono">problem solving grind</span></span>
+            <i class="fa-solid fa-arrow-up-right-from-square ft-go" aria-hidden="true"></i>
+          </a>
+          <a class="face-tile" style="--tile: var(--tile-red)" href="mailto:osmanbinnasir18@gmail.com">
+            <i class="fa-regular fa-envelope ft-icon" aria-hidden="true"></i>
+            <span class="ft-text"><span class="ft-name">Email</span><span class="ft-handle mono">osmanbinnasir18@gmail.com</span></span>
+            <i class="fa-solid fa-arrow-up-right-from-square ft-go" aria-hidden="true"></i>
+          </a>
+        </nav>
       </div>
     </section>
+  </main>
 
-    <section id="tech" class="text-center py-5 bg-black text-white">
-      <h2 class="display-5 fw-bold mb-5">Tech Stack</h2>
-      <div class="container text-start">
-        <div class="mb-5">
-          <h4 class="text-info mb-4 border-bottom border-info pb-2">Frontend</h4>
-          <div class="tech-stack-grid">
-            <div class="tech-item">
-              <i class="devicon-react-original colored tech-icon" data-bs-toggle="tooltip" title="React"></i>
-              <span class="tech-label">React</span>
-            </div>
-            <div class="tech-item">
-              <i class="devicon-typescript-plain colored tech-icon" data-bs-toggle="tooltip" title="TypeScript"></i>
-              <span class="tech-label">TypeScript</span>
-            </div>
-            <div class="tech-item">
-              <i class="fab fa-js text-warning tech-icon" data-bs-toggle="tooltip" title="JavaScript"></i>
-              <span class="tech-label">JavaScript</span>
-            </div>
-            <div class="tech-item">
-              <i class="fab fa-html5 text-warning tech-icon" data-bs-toggle="tooltip" title="HTML5"></i>
-              <span class="tech-label">HTML5</span>
-            </div>
-            <div class="tech-item">
-              <i class="fab fa-css3-alt text-primary tech-icon" data-bs-toggle="tooltip" title="CSS3"></i>
-              <span class="tech-label">CSS3</span>
-            </div>
-          </div>
-        </div>
-        <div class="mb-5">
-          <h4 class="text-success mb-4 border-bottom border-success pb-2">Backend & Data</h4>
-          <div class="tech-stack-grid">
-            <div class="tech-item">
-              <i class="fab fa-node text-success tech-icon" data-bs-toggle="tooltip" title="Node.js"></i>
-              <span class="tech-label">Node.js</span>
-            </div>
-            <div class="tech-item">
-              <i class="devicon-express-original text-success tech-icon" data-bs-toggle="tooltip" title="Express.js"></i>
-              <span class="tech-label">Express.js</span>
-            </div>
-            <div class="tech-item">
-              <i class="devicon-mongodb-plain colored tech-icon" data-bs-toggle="tooltip" title="MongoDB"></i>
-              <span class="tech-label">MongoDB</span>
-            </div>
-            <div class="tech-item">
-              <i class="devicon-postgresql-plain colored tech-icon" data-bs-toggle="tooltip" title="PostgreSQL"></i>
-              <span class="tech-label">PostgreSQL</span>
-            </div>
-            <div class="tech-item tech-item-logo">
-              <div class="tech-logo socket-logo" aria-label="Socket.IO">
-                <img src="https://svgl.app/library/socketio-icon-dark.svg" alt="Socket.IO" class="tech-logo-img tech-logo-dark">
-                <img src="https://svgl.app/library/socketio-icon-light.svg" alt="Socket.IO" class="tech-logo-img tech-logo-light">
-              </div>
-              <span class="tech-label">Socket.IO</span>
-            </div>
-          </div>
-        </div>
-        <div class="mb-5">
-          <h4 class="text-warning mb-4 border-bottom border-warning pb-2">Tools & Automation</h4>
-          <div class="tech-stack-grid">
-            <div class="tech-item">
-              <i class="fab fa-git-alt text-danger tech-icon" data-bs-toggle="tooltip" title="Git"></i>
-              <span class="tech-label">Git</span>
-            </div>
-            <div class="tech-item">
-              <i class="fab fa-github text-white tech-icon" data-bs-toggle="tooltip" title="GitHub"></i>
-              <span class="tech-label">GitHub</span>
-            </div>
-            <div class="tech-item">
-              <i class="fab fa-npm text-npm tech-icon" data-bs-toggle="tooltip" title="npm"></i>
-              <span class="tech-label">npm</span>
-            </div>
-            <div class="tech-item">
-              <i class="fas fa-terminal text-terminal tech-icon" data-bs-toggle="tooltip" title="CLI"></i>
-              <span class="tech-label">CLI</span>
-            </div>
-            <div class="tech-item">
-              <i class="devicon-vscode-plain colored tech-icon" title="VS Code"></i>
-              <span class="tech-label">VS Code</span>
-            </div>
-            <div class="tech-item tech-item-logo">
-              <div class="tech-logo" aria-label="n8n">
-                <img src="https://svgl.app/library/n8n.svg" alt="n8n" class="tech-logo-img">
-              </div>
-              <span class="tech-label">n8n</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="contact-container">
-          <h2 class="contact-title">Get In Touch</h2>
-          <p class="contact-subtitle">Open to internships, freelance work, and conversations around practical product building.</p>
-
-          <div class="social-links">
-        <a href="https://www.linkedin.com/in/osman-bin-nasir/" class="social-card linkedin" target="_blank" rel="noreferrer">
-          <div class="social-icon linkedin-icon">
-            <i class="fab fa-linkedin-in"></i>
-          </div>
-          <div class="social-title">LinkedIn</div>
-          <div class="social-description">Professional profile and updates</div>
-        </a>
-        
-        <a href="https://github.com/Osman-bin-nasir/" class="social-card github" target="_blank" rel="noreferrer">
-          <div class="social-icon github-icon">
-            <i class="fab fa-github"></i>
-          </div>
-          <div class="social-title">GitHub</div>
-          <div class="social-description">Code, side projects, and experiments</div>
-        </a>
-        
-        <a href="mailto:osmanbinnasir18@gmail.com" class="social-card email">
-          <div class="social-icon email-icon">
-            <i class="fas fa-envelope"></i>
-          </div>
-          <div class="social-title">Email</div>
-          <div class="social-description">osmanbinnasir18@gmail.com</div>
-        </a>
-
-        <a href="https://leetcode.com/u/osman-bin-nasir/" class="social-card leetcode" target="_blank" rel="noreferrer">
-          <div class="social-icon leetcode-icon">
-            <i class="fas fa-code"></i>
-          </div>
-          <div class="social-title">LeetCode</div>
-          <div class="social-description">Problem solving and coding practice</div>
-        </a>
-      </div>
-      
-      <div class="cta-section">
-        <p class="cta-text">
-          If you're building something that needs dependable backend work, real-time flows, or automation, I'd be happy to connect.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-    <footer class="text-center py-4 black text-white small">
-      © 2026 Osman Bin Nasir. All rights reserved.
-    </footer>
+  <div class="cube-layer" id="cubeLayer">
+    <button class="cube-stage" id="cubeButton" type="button"
+            aria-label="Turn to the next section. Every turn scrambles the cube; returning home solves it.">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    </button>
+    <p class="cube-status mono" id="cubeStatus" role="status">solved · idle turn</p>
+    <p class="cube-hint mono">tap — turn to the next section ·<br />back home, it solves itself</p>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <footer class="site-footer mono">
+    <span>© 2026 Osman Bin Nasir</span>
+  </footer>
+
   <script type="module" src="script.js"></script>
 </body>
 
