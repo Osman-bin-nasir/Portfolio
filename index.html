@@ -89,11 +89,11 @@
 
       <div class="proj-console reveal">
         <div class="proj-list" role="tablist" aria-label="Projects">
-          <button class="proj-item is-active" style="--face: var(--sticker-orange)" data-proj="forklore" role="tab" aria-selected="true" aria-controls="panel-forklore">
-            <span class="pi-dot" aria-hidden="true"></span>Forklore<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
-          </button>
-          <button class="proj-item" style="--face: var(--sticker-green)" data-proj="spark" role="tab" aria-selected="false" aria-controls="panel-spark">
+          <button class="proj-item is-active" style="--face: var(--sticker-green)" data-proj="spark" role="tab" aria-selected="true" aria-controls="panel-spark">
             <span class="pi-dot" aria-hidden="true"></span>SPARK Finance<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+          </button>
+          <button class="proj-item" style="--face: var(--sticker-orange)" data-proj="forklore" role="tab" aria-selected="false" aria-controls="panel-forklore">
+            <span class="pi-dot" aria-hidden="true"></span>Forklore<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
           </button>
           <button class="proj-item" style="--face: var(--sticker-red)" data-proj="resto" role="tab" aria-selected="false" aria-controls="panel-resto">
             <span class="pi-dot" aria-hidden="true"></span>Restaurant mgmt<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
@@ -107,16 +107,7 @@
         </div>
 
         <div class="proj-stage">
-          <article class="proj-panel is-active" id="panel-forklore" role="tabpanel" style="--face: var(--sticker-orange)">
-            <p class="pp-kicker mono">backend architecture · node.js · express 5 · typescript · postgresql · redis</p>
-            <h3 class="pp-title">Forklore</h3>
-            <p class="pp-desc">Collaborative storytelling platform (“git for stories”) where readers fork published works into alternate branches while preserving lineage and author credit. Built the core Node.js/Express 5/TypeScript BFF gateway across PostgreSQL and Redis — covering DB-backed sessions with CSRF, stories, fork trees, discovery feeds, idempotent messaging, and orchestration with internal Rust and FastAPI AI services.</p>
-            <div class="pp-actions">
-              <a class="btn btn-solid pp-cta" href="https://forklore.world/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
-          </article>
-
-          <article class="proj-panel" id="panel-spark" role="tabpanel" style="--face: var(--sticker-green)">
+          <article class="proj-panel is-active" id="panel-spark" role="tabpanel" style="--face: var(--sticker-green)">
             <p class="pp-kicker mono">node.js · postgresql · pgvector · docker · aws</p>
             <h3 class="pp-title">SPARK Finance</h3>
             <p class="pp-desc">Multi-tenant financial operations platform ingesting receipts over HMAC-verified Telegram and WhatsApp webhooks into a 16-table PostgreSQL ledger. Prevents duplicates with SHA-256 hashing and heuristic scoring, runs semantic RAG search over pgvector embeddings, and deploys to AWS Elastic Beanstalk via Docker and GitHub Actions.</p>
@@ -126,10 +117,19 @@
             </div>
           </article>
 
+          <article class="proj-panel" id="panel-forklore" role="tabpanel" style="--face: var(--sticker-orange)">
+            <p class="pp-kicker mono">backend architecture · node.js · express 5 · typescript · postgresql · redis</p>
+            <h3 class="pp-title">Forklore</h3>
+            <p class="pp-desc">Collaborative storytelling platform ("git for stories") where readers fork published works into alternate branches while preserving lineage and author credit. Built the core Node.js, Express 5, and TypeScript BFF gateway across PostgreSQL and Redis, covering DB-backed sessions with CSRF, stories, fork trees, discovery feeds, idempotent messaging, and orchestration with internal Rust and FastAPI AI services.</p>
+            <div class="pp-actions">
+              <a class="btn btn-solid pp-cta" href="https://forklore.world/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
           <article class="proj-panel" id="panel-resto" role="tabpanel" style="--face: var(--sticker-red)">
             <p class="pp-kicker mono">sold to a client · mern · socket.io</p>
             <h3 class="pp-title">Restaurant management</h3>
-            <p class="pp-desc">Multi-branch restaurant operations app delivered end to end and sold to a client — covering tables, kitchen queues, parcels, payments, and 5-role RBAC synced live over Socket.IO. Route-level code splitting cut the main bundle by 76% (1,158 kB to 280 kB) while bulk lookups and compound indexes eliminated N+1 queries.</p>
+            <p class="pp-desc">Multi-branch restaurant operations app delivered end to end and sold to a client, covering tables, kitchen queues, parcels, payments, and 5-role RBAC synced live over Socket.IO. Route-level code splitting cut the main bundle by 76% (1,158 kB to 280 kB) while bulk lookups and compound indexes eliminated N+1 queries.</p>
             <div class="pp-actions">
               <a class="btn btn-solid pp-cta" href="https://resto-sigma-nine.vercel.app/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
               <a class="btn btn-outline pp-cta" href="https://github.com/Osman-bin-nasir/restaurant-management-system" target="_blank" rel="noreferrer">GitHub<i class="fa-brands fa-github" aria-hidden="true"></i></a>
@@ -149,7 +149,7 @@
           <article class="proj-panel" id="panel-clearview" role="tabpanel" style="--face: var(--sticker-yellow)">
             <p class="pp-kicker mono">1st place pitcharena · react · extension · mobile</p>
             <h3 class="pp-title">Clearview</h3>
-            <p class="pp-desc">Content-protection suite built in a 2-person team — React website, Chrome extension, Android app with 150+ downloads on Google Play, and a Swift iOS app in development. Won 1st place at PitchArena 2K26 with a ₹10,000 prize and ₹1,00,000 in startup funding.</p>
+            <p class="pp-desc">Content-protection suite built in a 2-person team with a React website, Chrome extension, Android app with 150+ downloads on Google Play, and a Swift iOS app in development. Won 1st place at PitchArena 2K26 with a ₹10,000 prize and ₹1,00,000 in startup funding.</p>
             <div class="pp-actions">
               <a class="btn btn-solid pp-cta" href="https://clearview-world.vercel.app/" target="_blank" rel="noreferrer">Website<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
               <a class="btn btn-outline pp-cta" href="https://play.google.com/store/apps/details?id=com.muddassir.clearview&hl=en_IN" target="_blank" rel="noreferrer">Play Store<i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
@@ -182,7 +182,7 @@
               <div class="ledger-body">
                 <p class="ledger-kicker mono">BharatCares · IBM SkillsBuild × AICTE</p>
                 <h4 class="ledger-title">AI Automation &amp; Intelligent Solutions Intern</h4>
-                <p class="ledger-desc">Built three n8n finance workflows ingesting text, receipts, PDFs, and voice notes from Telegram and WhatsApp into Google Drive and Sheets via OCR and LLM APIs, alongside daily/weekly reminders and pipeline validation.</p>
+                <p class="ledger-desc">Built three n8n finance workflows ingesting text, receipts, PDFs, and voice notes from Telegram and WhatsApp into Google Drive and Sheets via OCR and LLM APIs, alongside daily and weekly reminders and pipeline validation.</p>
                 <p class="ledger-foot mono">n8n · Telegram · WhatsApp · OCR · LLMs · Cert BHIBMAC10955</p>
               </div>
             </li>
@@ -230,14 +230,14 @@
 
       <div class="wins-grid">
         <figure class="win-tile reveal" style="--face: var(--sticker-yellow)">
-          <button type="button" class="win-media-btn" data-lightbox-src="images/pitcharena-2k26.jpg" data-lightbox-caption="PitchArena 2K26 — 1st Place (₹10,000 prize + ₹1,00,000 funding) for Clearview" aria-label="View full PitchArena 2K26 winning photo">
+          <button type="button" class="win-media-btn" data-lightbox-src="images/pitcharena-2k26.jpg" data-lightbox-caption="PitchArena 2K26 · 1st Place (₹10,000 prize + ₹1,00,000 funding) for Clearview" aria-label="View full PitchArena 2K26 winning photo">
             <img src="images/pitcharena-2k26.jpg" alt="Osman Bin Nasir holding the 1st Prize cheque of ₹10,000 and Certificate of Achievement for Clearview at PitchArena 2K26" loading="lazy" class="win-photo win-photo-pitch" />
             <span class="win-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
           </button>
           <figcaption class="win-caption">
             <p class="win-kicker mono"><span class="pi-dot" style="background: var(--sticker-yellow)" aria-hidden="true"></span>1st place · 28 Oct 2026</p>
             <h3 class="win-name">PitchArena 2K26</h3>
-            <p class="win-detail">MJCET × SU Knowledge Hub Foundation — Shark Tank–style win for Clearview, earning ₹10,000 in prize money and ₹1,00,000 in startup funding.</p>
+            <p class="win-detail">Shark Tank-style pitch win for Clearview at MJCET × SU Knowledge Hub Foundation, earning ₹10,000 in prize money and ₹1,00,000 in startup funding.</p>
             <div class="inline-links mono">
               <a href="https://clearview-world.vercel.app/" target="_blank" rel="noreferrer">Website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
               <a href="https://play.google.com/store/apps/details?id=com.muddassir.clearview&hl=en_IN" target="_blank" rel="noreferrer">Play Store <i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
@@ -247,14 +247,17 @@
         </figure>
 
         <figure class="win-tile reveal" style="--face: var(--sticker-blue)">
-          <button type="button" class="win-media-btn" data-lightbox-src="images/hackx-2026.jpg" data-lightbox-caption="HackX 2026 — 3rd Place of 60 Teams" aria-label="View full HackX 2026 trophy photo">
+          <button type="button" class="win-media-btn" data-lightbox-src="images/hackx-2026.jpg" data-lightbox-caption="HackX 2026 · 3rd Place of 60 Teams" aria-label="View full HackX 2026 trophy photo">
             <img src="images/hackx-2026.jpg" alt="Osman Bin Nasir holding his 3rd place trophy and certificate at HackX 2026, SU Knowledge Hub Foundation" loading="lazy" class="win-photo win-photo-hackx" />
             <span class="win-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
           </button>
           <figcaption class="win-caption">
             <p class="win-kicker mono"><span class="pi-dot" style="background: var(--sticker-blue)" aria-hidden="true"></span>3rd place · 60 teams · 13 – 14 Oct 2026</p>
             <h3 class="win-name">HackX 2026</h3>
-            <p class="win-detail">SU Knowledge Hub Foundation — placed 3rd out of 60 competing teams.</p>
+            <p class="win-detail">Placed 3rd out of 60 competing teams at the HackX 2026 hackathon hosted by SU Knowledge Hub Foundation.</p>
+            <div class="inline-links mono">
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7516471788457914368/" target="_blank" rel="noreferrer">LinkedIn post <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            </div>
           </figcaption>
         </figure>
       </div>
