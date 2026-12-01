@@ -163,12 +163,12 @@ body {
 [data-theme="dark"] .btn-solid { box-shadow: none; }
 .btn-ghost {
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
 }
 .btn-ghost:hover { border-color: var(--text); }
 .btn-outline {
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
   background: transparent;
 }
 .btn-outline:hover { border-color: var(--face, var(--text)); }
