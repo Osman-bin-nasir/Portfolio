@@ -24,7 +24,7 @@ const FACE_LETTERS = {
   y: { "-1": "D", "1": "U" },
   z: { "-1": "B", "1": "F" },
 };
-const SECTION_ORDER = ["home", "experience", "projects", "wins", "tech", "contact"];
+const SECTION_ORDER = ["home", "experience", "work", "tech", "contact"];
 
 const notationFor = (move) => {
   const letter = FACE_LETTERS[move.axis][String(move.index / SPACING)];

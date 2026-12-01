@@ -26,9 +26,8 @@
     <nav class="nav-links" id="navLinks" aria-label="Sections">
       <a href="#home" data-face="U" data-section="home"><span class="face-chip" aria-hidden="true"></span>Home</a>
       <a href="#experience" data-face="L" data-section="experience"><span class="face-chip" aria-hidden="true"></span>Experience</a>
-      <a href="#projects" data-face="F" data-section="projects"><span class="face-chip" aria-hidden="true"></span>Projects</a>
-      <a href="#wins" data-face="D" data-section="wins"><span class="face-chip" aria-hidden="true"></span>Wins</a>
-      <a href="#tech" data-face="R" data-section="tech"><span class="face-chip" aria-hidden="true"></span>Tech</a>
+      <a href="#work" data-face="F" data-section="work"><span class="face-chip" aria-hidden="true"></span>Work</a>
+      <a href="#tech" data-face="R" data-section="tech"><span class="face-chip" aria-hidden="true"></span>Tech stack</a>
       <a href="#contact" data-face="B" data-section="contact"><span class="face-chip" aria-hidden="true"></span>Contact</a>
     </nav>
   </header>
@@ -43,7 +42,7 @@
           <p class="lede">I build backend systems, AI automation pipelines, and real-time apps that hold up when real users show up.</p>
           <p class="mono meta-line">CS @ MJCET ’27 &nbsp;·&nbsp; Node.js &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; React &nbsp;·&nbsp; Docker &nbsp;·&nbsp; AWS &nbsp;·&nbsp; n8n</p>
           <div class="cta-row">
-            <a class="btn btn-solid" href="#projects">Explore my work</a>
+            <a class="btn btn-solid" href="#work">Explore my work</a>
             <a class="btn btn-ghost" href="#contact">Get in touch</a>
           </div>
         </div>
@@ -87,54 +86,26 @@
         <p class="eyebrow mono"><span class="face-chip chip-L chip-static" aria-hidden="true"></span>Experience</p>
       </header>
 
-      <div class="exp-grid">
-        <article class="exp-card exp-featured reveal" style="--face: var(--sticker-orange)">
-          <div class="exp-meta mono">
-            <span>Jun – Jul 2026 (6 weeks) · Remote</span>
-            <span class="exp-cert">Cert ID: BHIBMAC10955</span>
+      <ol class="exp-list reveal">
+        <li class="exp-row">
+          <div class="exp-when mono">
+            <span class="exp-dates">Jun — Jul 2026</span>
+            <span class="exp-place">Remote · 6 weeks</span>
           </div>
-          <h3 class="exp-role">AI Automation &amp; Intelligent Solutions Intern</h3>
-          <p class="exp-org">BharatCares (IBM SkillsBuild × AICTE)</p>
-          <ul class="exp-bullets">
-            <li>Built 3 n8n workflows for finance: Telegram and WhatsApp ingestion of text, images, PDFs, documents, and voice notes, plus a daily/weekly reminder workflow sent over both channels.</li>
-            <li>Integrated Google Sheets, Google Drive, OCR, and LLM APIs for document routing, data extraction, and cross-platform handoffs.</li>
-            <li>Implemented workflow validation and error handling to improve reliability across document-processing pipelines.</li>
-          </ul>
-          <ul class="exp-tags mono" aria-label="Internship technologies">
-            <li>n8n</li>
-            <li>Telegram</li>
-            <li>WhatsApp</li>
-            <li>OCR</li>
-            <li>LLM APIs</li>
-            <li>Google Drive</li>
-            <li>Google Sheets</li>
-          </ul>
-        </article>
-
-        <div class="exp-side">
-          <article class="exp-card exp-side-card reveal" style="--face: var(--sticker-orange)">
-            <p class="exp-kicker mono">Leadership</p>
-            <h3 class="exp-side-title">Research Core Member</h3>
-            <p class="exp-side-org">IEEE CIS</p>
-            <p class="exp-side-desc">IEEE Computational Intelligence Society — contributing to student research initiatives and peer-reviewed publications.</p>
-          </article>
-
-          <a class="exp-card exp-side-card exp-side-link reveal" style="--face: var(--sticker-yellow)" href="https://leetcode.com/u/osman-bin-nasir/" target="_blank" rel="noreferrer">
-            <div class="exp-side-top">
-              <p class="exp-kicker mono">Problem solving</p>
-              <i class="fa-solid fa-arrow-up-right-from-square exp-ext" aria-hidden="true"></i>
-            </div>
-            <h3 class="exp-side-title">250+ LeetCode</h3>
-            <p class="exp-side-desc">Problems solved in Java</p>
-          </a>
-        </div>
-      </div>
+          <div class="exp-main">
+            <p class="exp-org mono">BharatCares · IBM SkillsBuild × AICTE</p>
+            <h3 class="exp-role">AI Automation &amp; Intelligent Solutions Intern</h3>
+            <p class="exp-summary">Built three n8n finance workflows ingesting text, receipts, PDFs, and voice notes from Telegram and WhatsApp into Google Drive and Sheets via OCR and LLM APIs, alongside daily/weekly reminders and pipeline validation.</p>
+            <p class="exp-foot mono">n8n · Telegram · WhatsApp · OCR · LLMs · Cert BHIBMAC10955</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
-    <!-- PROJECTS · green face F -->
-    <section id="projects" class="section section-projects">
+    <!-- WORK & WINS · green face F -->
+    <section id="work" class="section section-work">
       <header class="section-head reveal">
-        <p class="eyebrow mono"><span class="face-chip chip-F chip-static" aria-hidden="true"></span>Selected projects</p>
+        <p class="eyebrow mono"><span class="face-chip chip-F chip-static" aria-hidden="true"></span>Work &amp; wins</p>
       </header>
 
       <div class="proj-console reveal">
@@ -143,7 +114,7 @@
             <span class="pi-dot" aria-hidden="true"></span>SPARK Finance<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
           </button>
           <button class="proj-item" style="--face: var(--sticker-red)" data-proj="resto" role="tab" aria-selected="false" aria-controls="panel-resto">
-            <span class="pi-dot" aria-hidden="true"></span>Restaurant Mgmt<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+            <span class="pi-dot" aria-hidden="true"></span>Restaurant mgmt<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
           </button>
           <button class="proj-item" style="--face: var(--sticker-blue)" data-proj="connect4" role="tab" aria-selected="false" aria-controls="panel-connect4">
             <span class="pi-dot" aria-hidden="true"></span>Connect4<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
@@ -156,57 +127,28 @@
         <div class="proj-stage">
           <article class="proj-panel is-active" id="panel-spark" role="tabpanel" style="--face: var(--sticker-green)">
             <p class="pp-kicker mono">node.js · postgresql · pgvector · docker · aws</p>
-            <h3 class="pp-title">SPARK — Financial Operations</h3>
-            <ul class="pp-metrics mono" aria-label="Project highlights">
-              <li class="pp-chip">16-table schema</li>
-              <li class="pp-chip">384-dim pgvector RAG</li>
-              <li class="pp-chip">AWS Elastic Beanstalk</li>
-              <li class="pp-chip">Live with early users</li>
-            </ul>
-            <ul class="pp-bullets">
-              <li>Multi-tenant Node.js/Express + PostgreSQL platform (16-table normalized schema, versioned migrations) ingesting receipts via Telegram and WhatsApp webhooks verified with HMAC-SHA256 signatures.</li>
-              <li>Duplicate-ledger protection using SHA-256 content hashing and a weighted heuristic matcher (±7-day window, vendor/type/date scoring); matches ≥0.85 route to a human approval queue with before/after JSONB audit logs.</li>
-              <li>Semantic search over 384-dim <code>pgvector</code> embeddings + <code>pg_trgm</code> trigram vendor matching powering a Groq LLM RAG engine that cites transaction IDs; multi-stage Docker deployed to AWS Elastic Beanstalk via GitHub Actions with pre-deploy tests and an orphan Google Drive reconciliation worker.</li>
-            </ul>
+            <h3 class="pp-title">SPARK Finance</h3>
+            <p class="pp-desc">Multi-tenant financial operations platform ingesting receipts over HMAC-verified Telegram and WhatsApp webhooks into a 16-table PostgreSQL schema. Guards against duplicate entries with SHA-256 hashing and heuristic scoring, runs semantic RAG search over pgvector embeddings, and ships to AWS Elastic Beanstalk via Docker and GitHub Actions.</p>
             <div class="pp-actions">
-              <a class="btn btn-solid pp-cta" href="https://www.sparkmetrics.online/" target="_blank" rel="noreferrer">Visit live<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a class="btn btn-solid pp-cta" href="https://www.sparkmetrics.online/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
               <a class="btn btn-outline pp-cta" href="https://github.com/Osman-bin-nasir/SPARK" target="_blank" rel="noreferrer">GitHub<i class="fa-brands fa-github" aria-hidden="true"></i></a>
             </div>
           </article>
 
           <article class="proj-panel" id="panel-resto" role="tabpanel" style="--face: var(--sticker-red)">
-            <p class="pp-kicker mono">sold to a client · mongodb · express · react · node.js · socket.io</p>
-            <h3 class="pp-title">Restaurant Management System</h3>
-            <ul class="pp-metrics mono" aria-label="Project highlights">
-              <li class="pp-chip">Sold to client</li>
-              <li class="pp-chip">76% smaller bundle</li>
-              <li class="pp-chip">5-role RBAC</li>
-              <li class="pp-chip">Zero N+1</li>
-            </ul>
-            <ul class="pp-bullets">
-              <li>Delivered end-to-end and sold to a client on a live deployment covering branch, table, kitchen-queue, parcel-order, and payment workflows.</li>
-              <li>Profiled and optimized the live MERN app: route-level code splitting cut the main bundle from 1,158 kB to 280 kB minified (76% smaller) and 324 kB to 92 kB gzipped, removing an 845 kB icon chunk from the critical path.</li>
-              <li>Eliminated N+1 queries in order/parcel creation with bulk menu lookups, parallelized independent reads, added compound indexes, and built multi-tenant RBAC across 5 roles (<code>httpOnly</code> JWT, Helmet, rate limiting, NoSQL sanitization) with live Socket.io state sync.</li>
-            </ul>
+            <p class="pp-kicker mono">sold to a client · mern · socket.io</p>
+            <h3 class="pp-title">Restaurant management</h3>
+            <p class="pp-desc">Branch-aware restaurant operations app delivered end to end and sold to a client — covering tables, kitchen queues, parcels, payments, and 5-role RBAC synced live over Socket.IO. Route-level code splitting cut the main bundle by 76% (1,158 kB to 280 kB) while bulk lookups and compound indexes eliminated N+1 queries.</p>
             <div class="pp-actions">
-              <a class="btn btn-solid pp-cta" href="https://resto-sigma-nine.vercel.app/" target="_blank" rel="noreferrer">Visit live<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a class="btn btn-solid pp-cta" href="https://resto-sigma-nine.vercel.app/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
               <a class="btn btn-outline pp-cta" href="https://github.com/Osman-bin-nasir/restaurant-management-system" target="_blank" rel="noreferrer">GitHub<i class="fa-brands fa-github" aria-hidden="true"></i></a>
             </div>
           </article>
 
           <article class="proj-panel" id="panel-connect4" role="tabpanel" style="--face: var(--sticker-blue)">
-            <p class="pp-kicker mono">150,000+ visitors · mern · socket.io · framer motion</p>
-            <h3 class="pp-title">Connect4 Multiplayer</h3>
-            <ul class="pp-metrics mono" aria-label="Project highlights">
-              <li class="pp-chip">150k+ unique visitors</li>
-              <li class="pp-chip">~10k games played</li>
-              <li class="pp-chip">QR instant-join</li>
-            </ul>
-            <ul class="pp-bullets">
-              <li>Grew organically to 150,000+ unique visitors over 9 months (per Vercel) and ~10,000 games played via a YouTuber’s video and a 100k+ member Reddit community.</li>
-              <li>Implemented real-time multiplayer with Socket.io syncing live game state across rooms on a MERN stack.</li>
-              <li>Built JWT authentication, QR-code instant-join with dynamic session links, and an animated React + Framer Motion UI.</li>
-            </ul>
+            <p class="pp-kicker mono">150k+ visitors · mern · socket.io</p>
+            <h3 class="pp-title">Connect4</h3>
+            <p class="pp-desc">Real-time multiplayer Connect4 that grew organically to 150,000+ unique visitors over 9 months and ~10,000 games played via a YouTuber’s video and a 100k+ Reddit community. Built on MERN with Socket.IO live rooms, JWT authentication, QR-code instant join links, and a Framer Motion UI.</p>
             <div class="pp-actions">
               <a class="btn btn-solid pp-cta" href="https://connect4.jacksucksatlife.com/" target="_blank" rel="noreferrer">Play the game<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
               <a class="btn btn-outline pp-cta" href="https://github.com/Osman-bin-nasir/connect4" target="_blank" rel="noreferrer">GitHub<i class="fa-brands fa-github" aria-hidden="true"></i></a>
@@ -214,100 +156,79 @@
           </article>
 
           <article class="proj-panel" id="panel-clearview" role="tabpanel" style="--face: var(--sticker-yellow)">
-            <p class="pp-kicker mono">1st place pitcharena · react · chrome extension · android · swift</p>
-            <h3 class="pp-title">Clearview — Content Protection</h3>
-            <ul class="pp-metrics mono" aria-label="Project highlights">
-              <li class="pp-chip">₹1,10,000 won</li>
-              <li class="pp-chip">150+ Play Store downloads</li>
-              <li class="pp-chip">2-person team</li>
-            </ul>
-            <ul class="pp-bullets">
-              <li>Content-protection product suite that won 1st place at PitchArena 2K26 (₹10,000 prize + ₹1,00,000 startup funding) in a Shark Tank–style pitch.</li>
-              <li>Built across React web app, Chrome extension, Android app (150+ downloads on Play Store), and iOS app (in development).</li>
-              <li>Developed the React website and Swift iOS app, and co-built the Chrome Web Store extension.</li>
-            </ul>
+            <p class="pp-kicker mono">1st place pitcharena · react · extension · mobile</p>
+            <h3 class="pp-title">Clearview</h3>
+            <p class="pp-desc">Content-protection suite built in a 2-person team — React website, Chrome extension, Android app with 150+ downloads on Google Play, and a Swift iOS app in development. Won 1st place at PitchArena 2K26 with a ₹10,000 prize and ₹1,00,000 in startup funding.</p>
             <div class="pp-actions">
               <a class="btn btn-solid pp-cta" href="https://clearview-world.vercel.app/" target="_blank" rel="noreferrer">Website<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
               <a class="btn btn-outline pp-cta" href="https://play.google.com/store/apps/details?id=com.muddassir.clearview&hl=en_IN" target="_blank" rel="noreferrer">Play Store<i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
-              <a class="btn btn-outline pp-cta" href="https://chromewebstore.google.com/detail/clearview-%E2%80%94-content-prote/iddgbmbbcncfgdbdfckjinfkgnbejamo?hl=en-GB" target="_blank" rel="noreferrer">Chrome Store<i class="fa-brands fa-chrome" aria-hidden="true"></i></a>
+              <a class="btn btn-outline pp-cta" href="https://chromewebstore.google.com/detail/clearview-%E2%80%94-content-prote/iddgbmbbcncfgdbdfckjinfkgnbejamo?hl=en-GB" target="_blank" rel="noreferrer">Chrome<i class="fa-brands fa-chrome" aria-hidden="true"></i></a>
             </div>
           </article>
         </div>
       </div>
 
-      <p class="outro-note mono reveal">earlier browser builds &amp; experiments live on <a href="https://github.com/Osman-bin-nasir" target="_blank" rel="noreferrer">github.com/Osman-bin-nasir</a><span class="cursor-blink">_</span></p>
-    </section>
-
-    <!-- WINS & PUBLICATIONS · yellow face D -->
-    <section id="wins" class="section section-wins">
-      <header class="section-head reveal">
-        <p class="eyebrow mono"><span class="face-chip chip-D chip-static" aria-hidden="true"></span>Wins &amp; publications</p>
-      </header>
-
-      <div class="wins-grid">
-        <article class="win-card win-card-pitch reveal" style="--face: var(--sticker-yellow)">
-          <button type="button" class="win-media-btn" data-lightbox-src="images/pitcharena-2k26.jpg" data-lightbox-caption="PitchArena 2K26 — 1st Place (₹10,000 prize + ₹1,00,000 funding) for Clearview" aria-label="View full PitchArena 2K26 winning photo">
-            <img src="images/pitcharena-2k26.jpg" alt="Osman Bin Nasir holding the 1st Prize cheque of ₹10,000 and Certificate of Achievement for Clearview at PitchArena 2K26" loading="lazy" class="win-photo win-photo-pitch" />
-            <span class="win-zoom mono" aria-hidden="true"><i class="fa-solid fa-expand"></i> View photo</span>
-          </button>
-
-          <div class="win-body">
-            <div class="win-meta mono">
-              <span class="win-rank">1st Place</span>
-              <span class="win-date">28 Oct 2026</span>
-            </div>
-            <h3 class="win-title">PitchArena 2K26</h3>
-            <p class="win-org mono">MJCET × SU Knowledge Hub Foundation</p>
-            <p class="win-prize mono">₹10,000 prize + ₹1,00,000 startup funding</p>
-            <p class="win-desc">Won a Shark Tank–style startup pitch with Clearview, a cross-platform content-protection app (React web app, Chrome extension, Android app with 150+ downloads, iOS app in development) built in a 2-person team.</p>
-            <div class="win-links">
-              <a class="btn btn-outline" href="https://clearview-world.vercel.app/" target="_blank" rel="noreferrer">Website<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              <a class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.muddassir.clearview&hl=en_IN" target="_blank" rel="noreferrer">Play Store<i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
-              <a class="btn btn-outline" href="https://chromewebstore.google.com/detail/clearview-%E2%80%94-content-prote/iddgbmbbcncfgdbdfckjinfkgnbejamo?hl=en-GB" target="_blank" rel="noreferrer">Chrome<i class="fa-brands fa-chrome" aria-hidden="true"></i></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="win-card win-card-hackx reveal" style="--face: var(--sticker-blue)">
-          <button type="button" class="win-media-btn" data-lightbox-src="images/hackx-2026.jpg" data-lightbox-caption="HackX 2026 — 3rd Place of 60 Teams" aria-label="View full HackX 2026 trophy photo">
-            <img src="images/hackx-2026.jpg" alt="Osman Bin Nasir holding his 3rd place trophy and certificate at HackX 2026, SU Knowledge Hub Foundation" loading="lazy" class="win-photo win-photo-hackx" />
-            <span class="win-zoom mono" aria-hidden="true"><i class="fa-solid fa-expand"></i> View photo</span>
-          </button>
-
-          <div class="win-body">
-            <div class="win-meta mono">
-              <span class="win-rank">3rd Place · 60 Teams</span>
-              <span class="win-date">13 – 14 Oct 2026</span>
-            </div>
-            <h3 class="win-title">HackX 2026</h3>
-            <p class="win-org mono">SU Knowledge Hub Foundation</p>
-            <p class="win-desc">Placed 3rd out of 60 competing teams at HackX 2026, hosted by SU Knowledge Hub Foundation.</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="pub-block reveal">
-        <header class="tech-group-head" style="--face: var(--sticker-yellow)">
-          <h3 class="tech-group-title">Publications</h3>
+      <!-- Hackathon wins -->
+      <div class="work-sub reveal">
+        <header class="work-sub-head">
+          <h3 class="work-sub-title">Hackathon wins</h3>
         </header>
 
-        <div class="pub-grid">
-          <article class="pub-card" style="--face: var(--sticker-green)">
-            <span class="pub-status mono">Preprint · Zenodo DOI</span>
-            <h4 class="pub-title">Connection Close and Fault Scope in Acknowledged Write Recovery from Chromium SQLite IndexedDB</h4>
-            <div class="pub-links">
-              <a class="btn btn-outline" href="https://doi.org/10.5281/zenodo.24021256" target="_blank" rel="noreferrer">Preprint<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              <a class="btn btn-outline" href="https://github.com/Osman-bin-nasir/indexeddb-connection-lifetime-artifacts" target="_blank" rel="noreferrer">Artifacts<i class="fa-brands fa-github" aria-hidden="true"></i></a>
-            </div>
-          </article>
+        <div class="wins-gallery">
+          <figure class="win-figure">
+            <button type="button" class="win-media-btn" data-lightbox-src="images/pitcharena-2k26.jpg" data-lightbox-caption="PitchArena 2K26 — 1st Place (₹10,000 prize + ₹1,00,000 funding) for Clearview" aria-label="View full PitchArena 2K26 winning photo">
+              <img src="images/pitcharena-2k26.jpg" alt="Osman Bin Nasir holding the 1st Prize cheque of ₹10,000 and Certificate of Achievement for Clearview at PitchArena 2K26" loading="lazy" class="win-photo win-photo-pitch" />
+              <span class="win-zoom mono" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </button>
+            <figcaption class="win-caption">
+              <p class="win-kicker mono"><span class="pi-dot" style="background: var(--sticker-yellow)" aria-hidden="true"></span>1st place · 28 Oct 2026</p>
+              <h4 class="win-name">PitchArena 2K26</h4>
+              <p class="win-detail">MJCET × SU Knowledge Hub Foundation — Shark Tank–style pitch win for Clearview (₹10,000 prize + ₹1,00,000 startup funding).</p>
+            </figcaption>
+          </figure>
 
-          <article class="pub-card" style="--face: var(--sticker-orange)">
-            <span class="pub-status mono">Under review</span>
-            <h4 class="pub-title">Simulation of BB84 Quantum Key Distribution: Analyzing Eavesdropper Detection Rates Under Varying Noise Conditions</h4>
-            <p class="pub-note mono">Manuscript currently under peer review</p>
-          </article>
+          <figure class="win-figure">
+            <button type="button" class="win-media-btn" data-lightbox-src="images/hackx-2026.jpg" data-lightbox-caption="HackX 2026 — 3rd Place of 60 Teams" aria-label="View full HackX 2026 trophy photo">
+              <img src="images/hackx-2026.jpg" alt="Osman Bin Nasir holding his 3rd place trophy and certificate at HackX 2026, SU Knowledge Hub Foundation" loading="lazy" class="win-photo win-photo-hackx" />
+              <span class="win-zoom mono" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+            </button>
+            <figcaption class="win-caption">
+              <p class="win-kicker mono"><span class="pi-dot" style="background: var(--sticker-blue)" aria-hidden="true"></span>3rd place of 60 teams · 13 – 14 Oct 2026</p>
+              <h4 class="win-name">HackX 2026</h4>
+              <p class="win-detail">SU Knowledge Hub Foundation — placed 3rd out of 60 competing teams.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
+
+      <!-- Publications -->
+      <div class="work-sub reveal">
+        <header class="work-sub-head">
+          <h3 class="work-sub-title">Publications</h3>
+        </header>
+
+        <ol class="pub-list">
+          <li class="pub-row">
+            <div class="pub-main">
+              <h4 class="pub-title">Connection Close and Fault Scope in Acknowledged Write Recovery from Chromium SQLite IndexedDB</h4>
+              <p class="pub-meta mono">Preprint · Zenodo DOI</p>
+            </div>
+            <div class="pub-links mono">
+              <a href="https://doi.org/10.5281/zenodo.24021256" target="_blank" rel="noreferrer">Preprint <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a href="https://github.com/Osman-bin-nasir/indexeddb-connection-lifetime-artifacts" target="_blank" rel="noreferrer">Artifacts <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            </div>
+          </li>
+
+          <li class="pub-row">
+            <div class="pub-main">
+              <h4 class="pub-title">Simulation of BB84 Quantum Key Distribution: Analyzing Eavesdropper Detection Rates Under Varying Noise Conditions</h4>
+              <p class="pub-meta mono">Under review</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <p class="outro-note mono reveal">earlier builds &amp; experiments live on <a href="https://github.com/Osman-bin-nasir" target="_blank" rel="noreferrer">github.com/Osman-bin-nasir</a><span class="cursor-blink">_</span></p>
     </section>
 
     <!-- TECH · red face R -->
