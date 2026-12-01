@@ -24,7 +24,7 @@ const FACE_LETTERS = {
   y: { "-1": "D", "1": "U" },
   z: { "-1": "B", "1": "F" },
 };
-const SECTION_ORDER = ["home", "projects", "tech", "contact"];
+const SECTION_ORDER = ["home", "experience", "projects", "wins", "tech", "contact"];
 
 const notationFor = (move) => {
   const letter = FACE_LETTERS[move.axis][String(move.index / SPACING)];
@@ -452,6 +452,7 @@ document.querySelectorAll(".proj-console").forEach((consoleEl) => {
     stage.style.minHeight = `${maxHeight}px`;
   };
   fitStage();
+  document.fonts?.ready.then(fitStage);
   window.addEventListener("resize", fitStage);
   window.addEventListener("load", fitStage);
 
@@ -490,18 +491,69 @@ document.querySelectorAll(".credential").forEach((item) => {
 // ---------------------------------------------------------------------
 // Portrait flip = theme switch (photo swaps to sunglasses too)
 // ---------------------------------------------------------------------
-const body = document.body;
+const root = document.documentElement;
 const savedTheme = localStorage.getItem("preferred-theme");
 if (savedTheme === "light" || savedTheme === "dark") {
-  body.setAttribute("data-theme", savedTheme);
+  root.setAttribute("data-theme", savedTheme);
 }
 
 const portraitBtn = document.getElementById("themePortrait");
 if (portraitBtn) {
+  portraitBtn.classList.toggle("flipped", root.getAttribute("data-theme") === "light");
   portraitBtn.addEventListener("click", () => {
-    portraitBtn.classList.toggle("flipped");
-    const next = body.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    body.setAttribute("data-theme", next);
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    portraitBtn.classList.toggle("flipped", next === "light");
     localStorage.setItem("preferred-theme", next);
+  });
+}
+
+// ---------------------------------------------------------------------
+// Hackathon photo lightbox
+// ---------------------------------------------------------------------
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxClose = document.getElementById("lightboxClose");
+
+if (lightbox && lightboxImg && lightboxCaption && lightboxClose) {
+  let lastTrigger = null;
+
+  const openLightbox = (trigger) => {
+    const src = trigger.getAttribute("data-lightbox-src");
+    if (!src) return;
+    const imgEl = trigger.querySelector("img");
+    lastTrigger = trigger;
+    lightboxImg.src = src;
+    lightboxImg.alt = imgEl ? imgEl.alt : "";
+    lightboxCaption.textContent = trigger.getAttribute("data-lightbox-caption") || "";
+    lightbox.hidden = false;
+    lightboxClose.focus();
+  };
+
+  const closeLightbox = () => {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    lightboxImg.src = "";
+    if (lastTrigger) {
+      lastTrigger.focus();
+      lastTrigger = null;
+    }
+  };
+
+  document.querySelectorAll(".win-media-btn").forEach((btn) => {
+    btn.addEventListener("click", () => openLightbox(btn));
+  });
+
+  lightboxClose.addEventListener("click", closeLightbox);
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lightbox.hidden) {
+      closeLightbox();
+    }
   });
 }
