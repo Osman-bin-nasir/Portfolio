@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Osman Bin Nasir — Full-Stack Developer</title>
-  <meta name="description" content="Osman Bin Nasir builds backend systems, AI automation pipelines, and real-time apps with Node.js, PostgreSQL, React, Docker, AWS, and n8n. CS student at MJCET, Hyderabad." />
+  <meta name="description" content="Osman Bin Nasir builds backend systems, AI automation pipelines, and real-time apps with Node.js, TypeScript, PostgreSQL, React, Docker, and AWS. CS student at MJCET, Hyderabad." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='3' fill='%2319B763'/%3E%3Crect x='17' y='2' width='13' height='13' rx='3' fill='%23FFFFFF'/%3E%3Crect x='2' y='17' width='13' height='13' rx='3' fill='%23F97316'/%3E%3Crect x='17' y='17' width='13' height='13' rx='3' fill='%23E23636'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,9 +25,10 @@
     </button>
     <nav class="nav-links" id="navLinks" aria-label="Sections">
       <a href="#home" data-face="U" data-section="home"><span class="face-chip" aria-hidden="true"></span>Home</a>
+      <a href="#projects" data-face="F" data-section="projects"><span class="face-chip" aria-hidden="true"></span>Projects</a>
       <a href="#experience" data-face="L" data-section="experience"><span class="face-chip" aria-hidden="true"></span>Experience</a>
-      <a href="#work" data-face="F" data-section="work"><span class="face-chip" aria-hidden="true"></span>Work</a>
-      <a href="#tech" data-face="R" data-section="tech"><span class="face-chip" aria-hidden="true"></span>Tech stack</a>
+      <a href="#wins" data-face="D" data-section="wins"><span class="face-chip" aria-hidden="true"></span>Wins</a>
+      <a href="#tech" data-face="R" data-section="tech"><span class="face-chip" aria-hidden="true"></span>Tech</a>
       <a href="#contact" data-face="B" data-section="contact"><span class="face-chip" aria-hidden="true"></span>Contact</a>
     </nav>
   </header>
@@ -40,9 +41,9 @@
           <p class="eyebrow mono"><span class="face-chip chip-static" aria-hidden="true"></span>Full-stack developer · Hyderabad IN</p>
           <h1 class="display">Osman<br />Bin Nasir</h1>
           <p class="lede">I build backend systems, AI automation pipelines, and real-time apps that hold up when real users show up.</p>
-          <p class="mono meta-line">CS @ MJCET ’27 &nbsp;·&nbsp; Node.js &nbsp;·&nbsp; PostgreSQL &nbsp;·&nbsp; React &nbsp;·&nbsp; Docker &nbsp;·&nbsp; AWS &nbsp;·&nbsp; n8n</p>
+          <p class="mono meta-line">CS @ MJCET ’27 · Node.js · TypeScript · PostgreSQL · React · Docker · AWS</p>
           <div class="cta-row">
-            <a class="btn btn-solid" href="#work">Explore my work</a>
+            <a class="btn btn-solid" href="#projects">Explore my work</a>
             <a class="btn btn-ghost" href="#contact">Get in touch</a>
           </div>
         </div>
@@ -80,37 +81,18 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE · orange face L -->
-    <section id="experience" class="section section-experience">
+    <!-- PROJECTS · green face F -->
+    <section id="projects" class="section section-projects">
       <header class="section-head reveal">
-        <p class="eyebrow mono"><span class="face-chip chip-L chip-static" aria-hidden="true"></span>Experience</p>
-      </header>
-
-      <ol class="exp-list reveal">
-        <li class="exp-row">
-          <div class="exp-when mono">
-            <span class="exp-dates">Jun — Jul 2026</span>
-            <span class="exp-place">Remote · 6 weeks</span>
-          </div>
-          <div class="exp-main">
-            <p class="exp-org mono">BharatCares · IBM SkillsBuild × AICTE</p>
-            <h3 class="exp-role">AI Automation &amp; Intelligent Solutions Intern</h3>
-            <p class="exp-summary">Built three n8n finance workflows ingesting text, receipts, PDFs, and voice notes from Telegram and WhatsApp into Google Drive and Sheets via OCR and LLM APIs, alongside daily/weekly reminders and pipeline validation.</p>
-            <p class="exp-foot mono">n8n · Telegram · WhatsApp · OCR · LLMs · Cert BHIBMAC10955</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- WORK & WINS · green face F -->
-    <section id="work" class="section section-work">
-      <header class="section-head reveal">
-        <p class="eyebrow mono"><span class="face-chip chip-F chip-static" aria-hidden="true"></span>Work &amp; wins</p>
+        <p class="eyebrow mono"><span class="face-chip chip-F chip-static" aria-hidden="true"></span>Selected projects</p>
       </header>
 
       <div class="proj-console reveal">
         <div class="proj-list" role="tablist" aria-label="Projects">
-          <button class="proj-item is-active" style="--face: var(--sticker-green)" data-proj="spark" role="tab" aria-selected="true" aria-controls="panel-spark">
+          <button class="proj-item is-active" style="--face: var(--sticker-orange)" data-proj="forklore" role="tab" aria-selected="true" aria-controls="panel-forklore">
+            <span class="pi-dot" aria-hidden="true"></span>Forklore<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+          </button>
+          <button class="proj-item" style="--face: var(--sticker-green)" data-proj="spark" role="tab" aria-selected="false" aria-controls="panel-spark">
             <span class="pi-dot" aria-hidden="true"></span>SPARK Finance<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
           </button>
           <button class="proj-item" style="--face: var(--sticker-red)" data-proj="resto" role="tab" aria-selected="false" aria-controls="panel-resto">
@@ -125,10 +107,19 @@
         </div>
 
         <div class="proj-stage">
-          <article class="proj-panel is-active" id="panel-spark" role="tabpanel" style="--face: var(--sticker-green)">
+          <article class="proj-panel is-active" id="panel-forklore" role="tabpanel" style="--face: var(--sticker-orange)">
+            <p class="pp-kicker mono">backend architecture · node.js · express 5 · typescript · postgresql · redis</p>
+            <h3 class="pp-title">Forklore</h3>
+            <p class="pp-desc">Collaborative storytelling platform (“git for stories”) where readers fork published works into alternate branches while preserving lineage and author credit. Built the core Node.js/Express 5/TypeScript BFF gateway across PostgreSQL and Redis — covering DB-backed sessions with CSRF, stories, fork trees, discovery feeds, idempotent messaging, and orchestration with internal Rust and FastAPI AI services.</p>
+            <div class="pp-actions">
+              <a class="btn btn-solid pp-cta" href="https://forklore.world/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="proj-panel" id="panel-spark" role="tabpanel" style="--face: var(--sticker-green)">
             <p class="pp-kicker mono">node.js · postgresql · pgvector · docker · aws</p>
             <h3 class="pp-title">SPARK Finance</h3>
-            <p class="pp-desc">Multi-tenant financial operations platform ingesting receipts over HMAC-verified Telegram and WhatsApp webhooks into a 16-table PostgreSQL schema. Guards against duplicate entries with SHA-256 hashing and heuristic scoring, runs semantic RAG search over pgvector embeddings, and ships to AWS Elastic Beanstalk via Docker and GitHub Actions.</p>
+            <p class="pp-desc">Multi-tenant financial operations platform ingesting receipts over HMAC-verified Telegram and WhatsApp webhooks into a 16-table PostgreSQL ledger. Prevents duplicates with SHA-256 hashing and heuristic scoring, runs semantic RAG search over pgvector embeddings, and deploys to AWS Elastic Beanstalk via Docker and GitHub Actions.</p>
             <div class="pp-actions">
               <a class="btn btn-solid pp-cta" href="https://www.sparkmetrics.online/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
               <a class="btn btn-outline pp-cta" href="https://github.com/Osman-bin-nasir/SPARK" target="_blank" rel="noreferrer">GitHub<i class="fa-brands fa-github" aria-hidden="true"></i></a>
@@ -138,7 +129,7 @@
           <article class="proj-panel" id="panel-resto" role="tabpanel" style="--face: var(--sticker-red)">
             <p class="pp-kicker mono">sold to a client · mern · socket.io</p>
             <h3 class="pp-title">Restaurant management</h3>
-            <p class="pp-desc">Branch-aware restaurant operations app delivered end to end and sold to a client — covering tables, kitchen queues, parcels, payments, and 5-role RBAC synced live over Socket.IO. Route-level code splitting cut the main bundle by 76% (1,158 kB to 280 kB) while bulk lookups and compound indexes eliminated N+1 queries.</p>
+            <p class="pp-desc">Multi-branch restaurant operations app delivered end to end and sold to a client — covering tables, kitchen queues, parcels, payments, and 5-role RBAC synced live over Socket.IO. Route-level code splitting cut the main bundle by 76% (1,158 kB to 280 kB) while bulk lookups and compound indexes eliminated N+1 queries.</p>
             <div class="pp-actions">
               <a class="btn btn-solid pp-cta" href="https://resto-sigma-nine.vercel.app/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
               <a class="btn btn-outline pp-cta" href="https://github.com/Osman-bin-nasir/restaurant-management-system" target="_blank" rel="noreferrer">GitHub<i class="fa-brands fa-github" aria-hidden="true"></i></a>
@@ -168,67 +159,105 @@
         </div>
       </div>
 
-      <!-- Hackathon wins -->
-      <div class="work-sub reveal">
-        <header class="work-sub-head">
-          <h3 class="work-sub-title">Hackathon wins</h3>
-        </header>
+      <p class="outro-note mono reveal">earlier builds &amp; open-source repos live on <a href="https://github.com/Osman-bin-nasir" target="_blank" rel="noreferrer">github.com/Osman-bin-nasir</a><span class="cursor-blink">_</span></p>
+    </section>
 
-        <div class="wins-gallery">
-          <figure class="win-figure">
-            <button type="button" class="win-media-btn" data-lightbox-src="images/pitcharena-2k26.jpg" data-lightbox-caption="PitchArena 2K26 — 1st Place (₹10,000 prize + ₹1,00,000 funding) for Clearview" aria-label="View full PitchArena 2K26 winning photo">
-              <img src="images/pitcharena-2k26.jpg" alt="Osman Bin Nasir holding the 1st Prize cheque of ₹10,000 and Certificate of Achievement for Clearview at PitchArena 2K26" loading="lazy" class="win-photo win-photo-pitch" />
-              <span class="win-zoom mono" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
-            </button>
-            <figcaption class="win-caption">
-              <p class="win-kicker mono"><span class="pi-dot" style="background: var(--sticker-yellow)" aria-hidden="true"></span>1st place · 28 Oct 2026</p>
-              <h4 class="win-name">PitchArena 2K26</h4>
-              <p class="win-detail">MJCET × SU Knowledge Hub Foundation — Shark Tank–style pitch win for Clearview (₹10,000 prize + ₹1,00,000 startup funding).</p>
-            </figcaption>
-          </figure>
+    <!-- EXPERIENCE & RESEARCH · orange face L -->
+    <section id="experience" class="section section-experience">
+      <header class="section-head reveal">
+        <p class="eyebrow mono"><span class="face-chip chip-L chip-static" aria-hidden="true"></span>Experience &amp; research</p>
+      </header>
 
-          <figure class="win-figure">
-            <button type="button" class="win-media-btn" data-lightbox-src="images/hackx-2026.jpg" data-lightbox-caption="HackX 2026 — 3rd Place of 60 Teams" aria-label="View full HackX 2026 trophy photo">
-              <img src="images/hackx-2026.jpg" alt="Osman Bin Nasir holding his 3rd place trophy and certificate at HackX 2026, SU Knowledge Hub Foundation" loading="lazy" class="win-photo win-photo-hackx" />
-              <span class="win-zoom mono" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
-            </button>
-            <figcaption class="win-caption">
-              <p class="win-kicker mono"><span class="pi-dot" style="background: var(--sticker-blue)" aria-hidden="true"></span>3rd place of 60 teams · 13 – 14 Oct 2026</p>
-              <h4 class="win-name">HackX 2026</h4>
-              <p class="win-detail">SU Knowledge Hub Foundation — placed 3rd out of 60 competing teams.</p>
-            </figcaption>
-          </figure>
+      <div class="ledger-groups">
+        <div class="ledger-group reveal" style="--face: var(--sticker-orange)">
+          <header class="tech-group-head">
+            <h3 class="tech-group-title">Internship</h3>
+          </header>
+          <ol class="ledger-list">
+            <li class="ledger-row">
+              <div class="ledger-meta mono">
+                <span class="ledger-primary">Jun — Jul 2026</span>
+                <span class="ledger-secondary">Remote · 6 weeks</span>
+              </div>
+              <div class="ledger-body">
+                <p class="ledger-kicker mono">BharatCares · IBM SkillsBuild × AICTE</p>
+                <h4 class="ledger-title">AI Automation &amp; Intelligent Solutions Intern</h4>
+                <p class="ledger-desc">Built three n8n finance workflows ingesting text, receipts, PDFs, and voice notes from Telegram and WhatsApp into Google Drive and Sheets via OCR and LLM APIs, alongside daily/weekly reminders and pipeline validation.</p>
+                <p class="ledger-foot mono">n8n · Telegram · WhatsApp · OCR · LLMs · Cert BHIBMAC10955</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="ledger-group reveal" style="--face: var(--sticker-blue)">
+          <header class="tech-group-head">
+            <h3 class="tech-group-title">Publications</h3>
+          </header>
+          <ol class="ledger-list">
+            <li class="ledger-row">
+              <div class="ledger-meta mono">
+                <span class="ledger-primary">Preprint</span>
+                <span class="ledger-secondary">Zenodo DOI</span>
+              </div>
+              <div class="ledger-body">
+                <h4 class="ledger-paper">Connection Close and Fault Scope in Acknowledged Write Recovery from Chromium SQLite IndexedDB</h4>
+                <div class="inline-links mono">
+                  <a href="https://doi.org/10.5281/zenodo.24021256" target="_blank" rel="noreferrer">Read preprint <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                  <a href="https://github.com/Osman-bin-nasir/indexeddb-connection-lifetime-artifacts" target="_blank" rel="noreferrer">Artifacts <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </li>
+
+            <li class="ledger-row">
+              <div class="ledger-meta mono">
+                <span class="ledger-primary">Under review</span>
+                <span class="ledger-secondary">Manuscript</span>
+              </div>
+              <div class="ledger-body">
+                <h4 class="ledger-paper">Simulation of BB84 Quantum Key Distribution: Analyzing Eavesdropper Detection Rates Under Varying Noise Conditions</h4>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
+    </section>
 
-      <!-- Publications -->
-      <div class="work-sub reveal">
-        <header class="work-sub-head">
-          <h3 class="work-sub-title">Publications</h3>
-        </header>
+    <!-- HACKATHON WINS · yellow face D -->
+    <section id="wins" class="section section-wins">
+      <header class="section-head reveal">
+        <p class="eyebrow mono"><span class="face-chip chip-D chip-static" aria-hidden="true"></span>Hackathon wins</p>
+      </header>
 
-        <ol class="pub-list">
-          <li class="pub-row">
-            <div class="pub-main">
-              <h4 class="pub-title">Connection Close and Fault Scope in Acknowledged Write Recovery from Chromium SQLite IndexedDB</h4>
-              <p class="pub-meta mono">Preprint · Zenodo DOI</p>
+      <div class="wins-grid">
+        <figure class="win-tile reveal" style="--face: var(--sticker-yellow)">
+          <button type="button" class="win-media-btn" data-lightbox-src="images/pitcharena-2k26.jpg" data-lightbox-caption="PitchArena 2K26 — 1st Place (₹10,000 prize + ₹1,00,000 funding) for Clearview" aria-label="View full PitchArena 2K26 winning photo">
+            <img src="images/pitcharena-2k26.jpg" alt="Osman Bin Nasir holding the 1st Prize cheque of ₹10,000 and Certificate of Achievement for Clearview at PitchArena 2K26" loading="lazy" class="win-photo win-photo-pitch" />
+            <span class="win-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          </button>
+          <figcaption class="win-caption">
+            <p class="win-kicker mono"><span class="pi-dot" style="background: var(--sticker-yellow)" aria-hidden="true"></span>1st place · 28 Oct 2026</p>
+            <h3 class="win-name">PitchArena 2K26</h3>
+            <p class="win-detail">MJCET × SU Knowledge Hub Foundation — Shark Tank–style win for Clearview, earning ₹10,000 in prize money and ₹1,00,000 in startup funding.</p>
+            <div class="inline-links mono">
+              <a href="https://clearview-world.vercel.app/" target="_blank" rel="noreferrer">Website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a href="https://play.google.com/store/apps/details?id=com.muddassir.clearview&hl=en_IN" target="_blank" rel="noreferrer">Play Store <i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
+              <a href="https://chromewebstore.google.com/detail/clearview-%E2%80%94-content-prote/iddgbmbbcncfgdbdfckjinfkgnbejamo?hl=en-GB" target="_blank" rel="noreferrer">Chrome <i class="fa-brands fa-chrome" aria-hidden="true"></i></a>
             </div>
-            <div class="pub-links mono">
-              <a href="https://doi.org/10.5281/zenodo.24021256" target="_blank" rel="noreferrer">Preprint <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              <a href="https://github.com/Osman-bin-nasir/indexeddb-connection-lifetime-artifacts" target="_blank" rel="noreferrer">Artifacts <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-            </div>
-          </li>
+          </figcaption>
+        </figure>
 
-          <li class="pub-row">
-            <div class="pub-main">
-              <h4 class="pub-title">Simulation of BB84 Quantum Key Distribution: Analyzing Eavesdropper Detection Rates Under Varying Noise Conditions</h4>
-              <p class="pub-meta mono">Under review</p>
-            </div>
-          </li>
-        </ol>
+        <figure class="win-tile reveal" style="--face: var(--sticker-blue)">
+          <button type="button" class="win-media-btn" data-lightbox-src="images/hackx-2026.jpg" data-lightbox-caption="HackX 2026 — 3rd Place of 60 Teams" aria-label="View full HackX 2026 trophy photo">
+            <img src="images/hackx-2026.jpg" alt="Osman Bin Nasir holding his 3rd place trophy and certificate at HackX 2026, SU Knowledge Hub Foundation" loading="lazy" class="win-photo win-photo-hackx" />
+            <span class="win-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          </button>
+          <figcaption class="win-caption">
+            <p class="win-kicker mono"><span class="pi-dot" style="background: var(--sticker-blue)" aria-hidden="true"></span>3rd place · 60 teams · 13 – 14 Oct 2026</p>
+            <h3 class="win-name">HackX 2026</h3>
+            <p class="win-detail">SU Knowledge Hub Foundation — placed 3rd out of 60 competing teams.</p>
+          </figcaption>
+        </figure>
       </div>
-
-      <p class="outro-note mono reveal">earlier builds &amp; experiments live on <a href="https://github.com/Osman-bin-nasir" target="_blank" rel="noreferrer">github.com/Osman-bin-nasir</a><span class="cursor-blink">_</span></p>
     </section>
 
     <!-- TECH · red face R -->
@@ -342,17 +371,17 @@
         <nav class="cube-slab reveal" aria-label="Contact channels">
           <a class="face-tile" style="--tile: var(--tile-paper)" href="https://github.com/Osman-bin-nasir" target="_blank" rel="noreferrer">
             <i class="fa-brands fa-github ft-icon" aria-hidden="true"></i>
-            <span class="ft-text"><span class="ft-name">GitHub</span><span class="ft-handle mono">code, experiments &amp; repos</span></span>
+            <span class="ft-text"><span class="ft-name">GitHub</span><span class="ft-handle mono">@Osman-bin-nasir</span></span>
             <i class="fa-solid fa-arrow-up-right-from-square ft-go" aria-hidden="true"></i>
           </a>
           <a class="face-tile" style="--tile: var(--tile-blue)" href="https://www.linkedin.com/in/osman-bin-nasir/" target="_blank" rel="noreferrer">
             <i class="fab fa-linkedin-in ft-icon" aria-hidden="true"></i>
-            <span class="ft-text"><span class="ft-name">LinkedIn</span><span class="ft-handle mono">professional updates</span></span>
+            <span class="ft-text"><span class="ft-name">LinkedIn</span><span class="ft-handle mono">/in/osman-bin-nasir</span></span>
             <i class="fa-solid fa-arrow-up-right-from-square ft-go" aria-hidden="true"></i>
           </a>
           <a class="face-tile" style="--tile: var(--tile-yellow)" href="https://leetcode.com/u/osman-bin-nasir/" target="_blank" rel="noreferrer">
             <i class="fa-solid fa-code ft-icon" aria-hidden="true"></i>
-            <span class="ft-text"><span class="ft-name">LeetCode</span><span class="ft-handle mono">250+ solved in Java</span></span>
+            <span class="ft-text"><span class="ft-name">LeetCode</span><span class="ft-handle mono">250+ solved (Java)</span></span>
             <i class="fa-solid fa-arrow-up-right-from-square ft-go" aria-hidden="true"></i>
           </a>
           <a class="face-tile" style="--tile: var(--tile-red)" href="mailto:osmanbinnasir18@gmail.com">
@@ -376,6 +405,7 @@
 
   <footer class="site-footer mono">
     <span>© 2026 Osman Bin Nasir</span>
+    <span>Hyderabad, IN</span>
   </footer>
 
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full photo preview">
