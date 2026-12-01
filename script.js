@@ -555,7 +555,7 @@ document.querySelectorAll(".credential").forEach((item) => {
 // ---------------------------------------------------------------------
 
 // ---------------------------------------------------------------------
-// Portrait flip = theme switch (photo swaps to sunglasses too)
+// Portrait flip = theme switch (click instantly, or hover to charge ring)
 // ---------------------------------------------------------------------
 const root = document.documentElement;
 const savedTheme = localStorage.getItem("preferred-theme");
@@ -564,12 +564,61 @@ if (savedTheme === "light" || savedTheme === "dark") {
 }
 
 const portraitBtn = document.getElementById("themePortrait");
+const portraitHint = document.getElementById("portraitHint");
 if (portraitBtn) {
-  portraitBtn.classList.toggle("flipped", root.getAttribute("data-theme") === "light");
-  portraitBtn.addEventListener("click", () => {
+  const CHARGE_MS = 1350;
+  let chargeTimer = null;
+  let lockedUntilLeave = false;
+
+  const syncPortraitUI = () => {
+    const isLight = root.getAttribute("data-theme") === "light";
+    portraitBtn.classList.toggle("flipped", isLight);
+    if (portraitHint) {
+      portraitHint.textContent = isLight
+        ? "click or hover · dark mode"
+        : "click or hover · light mode";
+    }
+  };
+
+  const cancelCharge = () => {
+    if (chargeTimer) {
+      clearTimeout(chargeTimer);
+      chargeTimer = null;
+    }
+    portraitBtn.classList.remove("is-charging");
+  };
+
+  const toggleTheme = () => {
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
-    portraitBtn.classList.toggle("flipped", next === "light");
     localStorage.setItem("preferred-theme", next);
+    syncPortraitUI();
+  };
+
+  syncPortraitUI();
+
+  portraitBtn.addEventListener("pointerenter", (e) => {
+    if (prefersReducedMotion || e.pointerType === "touch" || lockedUntilLeave) return;
+    cancelCharge();
+    // force reflow so consecutive hovers always start cleanly from top-right
+    void portraitBtn.offsetWidth;
+    portraitBtn.classList.add("is-charging");
+    chargeTimer = setTimeout(() => {
+      chargeTimer = null;
+      lockedUntilLeave = true;
+      portraitBtn.classList.remove("is-charging");
+      toggleTheme();
+    }, CHARGE_MS);
+  });
+
+  portraitBtn.addEventListener("pointerleave", () => {
+    lockedUntilLeave = false;
+    cancelCharge();
+  });
+
+  portraitBtn.addEventListener("click", () => {
+    cancelCharge();
+    lockedUntilLeave = true;
+    toggleTheme();
   });
 }

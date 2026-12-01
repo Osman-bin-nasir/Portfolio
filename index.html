@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@100..800&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 
 <body>
@@ -369,7 +369,11 @@
             <button class="portrait-frame" id="themePortrait" type="button" aria-label="Flip portrait and switch between dark and light theme">
               <img class="portrait-photo front-img" src="osman_profile.jpeg" alt="Osman Bin Nasir" />
               <img class="portrait-photo back-img" src="osman_sunglasses.png" alt="" aria-hidden="true" />
+              <svg class="portrait-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <path class="portrait-ring-path" pathLength="100" d="M 178 2 A 20 20 0 0 1 198 22 L 198 178 A 20 20 0 0 1 178 198 L 22 198 A 20 20 0 0 1 2 178 L 2 22 A 20 20 0 0 1 22 2 L 178 2" />
+              </svg>
             </button>
+            <figcaption class="portrait-hint mono" id="portraitHint">click or hover · light mode</figcaption>
           </figure>
 
           <p class="c-pitch reveal">I’m open to software engineering internships, freelance work, and projects where dependable backend systems, AI automation, or real-time features matter.</p>
@@ -415,7 +419,7 @@
     <span>Hyderabad, IN</span>
   </footer>
 
-  <script type="module" src="script.js"></script>
+  <script type="module" src="script.js?v=2"></script>
 </body>
 
 </html>

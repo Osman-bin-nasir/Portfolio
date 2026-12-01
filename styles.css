@@ -953,7 +953,13 @@ section[id] { scroll-margin-top: 84px; }
 }
 .contact-info { display: flex; flex-direction: column; }
 
-.portrait-card { margin: 0 0 1.7rem; }
+.portrait-card {
+  margin: 0 0 1.6rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .65rem;
+}
 .portrait-photo {
   display: block;
   width: var(--cell);
@@ -969,6 +975,8 @@ section[id] { scroll-margin-top: 84px; }
 .portrait-frame {
   position: relative;
   display: block;
+  width: var(--cell);
+  height: var(--cell);
   background: none;
   border: none;
   padding: 0;
@@ -984,6 +992,46 @@ section[id] { scroll-margin-top: 84px; }
 .portrait-frame.flipped .front-img { opacity: 0; transform: translateX(-24%) rotate(-4deg); }
 .portrait-frame.flipped .back-img { opacity: 1; transform: none; }
 .portrait-frame img { transition: opacity .45s ease, transform .45s ease; }
+
+.portrait-ring {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  overflow: visible;
+  --ring-color: var(--sticker-yellow);
+}
+[data-theme="light"] .portrait-ring {
+  --ring-color: var(--sticker-blue);
+}
+.portrait-ring-path {
+  stroke: var(--ring-color);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ring-color) 55%, transparent));
+  transition: stroke-dashoffset .28s ease-out, opacity .22s ease;
+}
+.portrait-frame.is-charging .portrait-ring-path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 1.35s linear, opacity .14s ease;
+}
+.portrait-hint {
+  font-size: .64rem;
+  letter-spacing: .05em;
+  color: var(--dim);
+  opacity: .58;
+  transition: opacity .22s ease, color .22s ease;
+}
+.portrait-card:hover .portrait-hint,
+.portrait-frame:focus-visible + .portrait-hint {
+  opacity: .95;
+  color: var(--text);
+}
 
 .finale-head { margin-bottom: 1.9rem; }
 .finale-head .eyebrow {
@@ -1152,6 +1200,9 @@ section[id] { scroll-margin-top: 84px; }
   .contact-info {
     align-items: center;
     text-align: center;
+  }
+  .portrait-card {
+    align-items: center;
   }
   .cube-slab {
     justify-self: center;
@@ -1389,6 +1440,7 @@ section[id] { scroll-margin-top: 84px; }
   }
 
   /* contact section */
+  .portrait-frame,
   .portrait-photo {
     width: min(150px, 42vw);
     height: min(150px, 42vw);
