@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@100..800&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 
 <body>
@@ -173,56 +173,57 @@
         </div>
       </header>
 
-      <div class="ledger-groups">
-        <div class="ledger-group reveal" style="--face: var(--sticker-orange)">
+      <div class="exp-columns">
+        <div class="exp-col reveal" style="--face: var(--sticker-orange)">
           <header class="tech-group-head">
             <h3 class="tech-group-title">Internship</h3>
+            <span class="exp-col-count mono">01</span>
           </header>
-          <ol class="ledger-list">
-            <li class="ledger-row">
-              <div class="ledger-meta mono">
-                <span class="ledger-primary">Jun — Jul 2026</span>
-                <span class="ledger-secondary">Remote · 6 weeks</span>
-              </div>
-              <div class="ledger-body">
-                <p class="ledger-kicker mono">BharatCares · IBM SkillsBuild × AICTE</p>
-                <h4 class="ledger-title">AI Automation &amp; Intelligent Solutions Intern</h4>
-                <p class="ledger-desc">Built three n8n finance workflows ingesting text, receipts, PDFs, and voice notes from Telegram and WhatsApp into Google Drive and Sheets via OCR and LLM APIs, alongside daily and weekly reminders and pipeline validation.</p>
-                <p class="ledger-foot mono">n8n · Telegram · WhatsApp · OCR · LLMs · Cert BHIBMAC10955</p>
-              </div>
-            </li>
-          </ol>
+
+          <article class="exp-panel">
+            <div class="exp-panel-top mono">
+              <span class="exp-panel-kicker"><span class="pi-dot" style="background: var(--sticker-orange)" aria-hidden="true"></span>BharatCares</span>
+              <span class="exp-panel-date">Jun — Jul 2026</span>
+            </div>
+
+            <h4 class="exp-panel-role">AI Automation &amp; Intelligent Solutions Intern</h4>
+            <p class="exp-panel-sub mono">IBM SkillsBuild × AICTE · Remote · 6 weeks</p>
+            <p class="exp-panel-desc">Built three n8n finance workflows ingesting text, receipts, PDFs, and voice notes from Telegram and WhatsApp into Google Drive and Sheets via OCR and LLM APIs, alongside daily and weekly reminders and pipeline validation.</p>
+
+            <footer class="exp-panel-foot mono">
+              <span>n8n · Telegram · WhatsApp · OCR · LLMs</span>
+              <span>Cert BHIBMAC10955</span>
+            </footer>
+          </article>
         </div>
 
-        <div class="ledger-group reveal" style="--face: var(--sticker-blue)">
+        <div class="exp-col reveal" style="--face: var(--sticker-blue)">
           <header class="tech-group-head">
             <h3 class="tech-group-title">Publications</h3>
+            <span class="exp-col-count mono">02</span>
           </header>
-          <ol class="ledger-list">
-            <li class="ledger-row">
-              <div class="ledger-meta mono">
-                <span class="ledger-primary">Preprint</span>
-                <span class="ledger-secondary">Zenodo DOI</span>
-              </div>
-              <div class="ledger-body">
-                <h4 class="ledger-paper">Connection Close and Fault Scope in Acknowledged Write Recovery from Chromium SQLite IndexedDB</h4>
-                <div class="inline-links mono">
-                  <a href="https://doi.org/10.5281/zenodo.24021256" target="_blank" rel="noreferrer">Read preprint <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  <a href="https://github.com/Osman-bin-nasir/indexeddb-connection-lifetime-artifacts" target="_blank" rel="noreferrer">Artifacts <i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                </div>
-              </div>
-            </li>
 
-            <li class="ledger-row">
-              <div class="ledger-meta mono">
-                <span class="ledger-primary">Under review</span>
-                <span class="ledger-secondary">Manuscript</span>
+          <div class="pub-stack">
+            <article class="exp-panel pub-panel" style="--face: var(--sticker-green)">
+              <div class="exp-panel-top mono">
+                <span class="exp-panel-kicker"><span class="pi-dot" style="background: var(--sticker-green)" aria-hidden="true"></span>Preprint</span>
+                <span class="exp-panel-date">Zenodo DOI</span>
               </div>
-              <div class="ledger-body">
-                <h4 class="ledger-paper">Simulation of BB84 Quantum Key Distribution: Analyzing Eavesdropper Detection Rates Under Varying Noise Conditions</h4>
+              <h4 class="pub-panel-title">Connection Close and Fault Scope in Acknowledged Write Recovery from Chromium SQLite IndexedDB</h4>
+              <div class="inline-links mono">
+                <a href="https://doi.org/10.5281/zenodo.24021256" target="_blank" rel="noreferrer">Read preprint <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="https://github.com/Osman-bin-nasir/indexeddb-connection-lifetime-artifacts" target="_blank" rel="noreferrer">Artifacts <i class="fa-brands fa-github" aria-hidden="true"></i></a>
               </div>
-            </li>
-          </ol>
+            </article>
+
+            <article class="exp-panel pub-panel" style="--face: var(--sticker-orange)">
+              <div class="exp-panel-top mono">
+                <span class="exp-panel-kicker"><span class="pi-dot" style="background: var(--sticker-orange)" aria-hidden="true"></span>Under review</span>
+                <span class="exp-panel-date">Manuscript</span>
+              </div>
+              <h4 class="pub-panel-title">Simulation of BB84 Quantum Key Distribution: Analyzing Eavesdropper Detection Rates Under Varying Noise Conditions</h4>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -235,10 +236,9 @@
 
       <div class="wins-grid">
         <figure class="win-tile reveal" style="--face: var(--sticker-yellow)">
-          <button type="button" class="win-media-btn" data-lightbox-src="images/pitcharena-2k26.jpg" data-lightbox-caption="PitchArena 2K26 · 1st Place (₹10,000 prize + ₹1,00,000 funding) for Clearview" aria-label="View full PitchArena 2K26 winning photo">
+          <div class="win-media">
             <img src="images/pitcharena-2k26.jpg" alt="Osman Bin Nasir holding the 1st Prize cheque of ₹10,000 and Certificate of Achievement for Clearview at PitchArena 2K26" loading="lazy" class="win-photo win-photo-pitch" />
-            <span class="win-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
-          </button>
+          </div>
           <figcaption class="win-caption">
             <p class="win-kicker mono"><span class="pi-dot" style="background: var(--sticker-yellow)" aria-hidden="true"></span>1st place · 28 Oct 2026</p>
             <h3 class="win-name">PitchArena 2K26</h3>
@@ -252,10 +252,9 @@
         </figure>
 
         <figure class="win-tile reveal" style="--face: var(--sticker-blue)">
-          <button type="button" class="win-media-btn" data-lightbox-src="images/hackx-2026.jpg" data-lightbox-caption="HackX 2026 · 3rd Place of 60 Teams" aria-label="View full HackX 2026 trophy photo">
+          <div class="win-media">
             <img src="images/hackx-2026.jpg" alt="Osman Bin Nasir holding his 3rd place trophy and certificate at HackX 2026, SU Knowledge Hub Foundation" loading="lazy" class="win-photo win-photo-hackx" />
-            <span class="win-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
-          </button>
+          </div>
           <figcaption class="win-caption">
             <p class="win-kicker mono"><span class="pi-dot" style="background: var(--sticker-blue)" aria-hidden="true"></span>3rd place · 60 teams · 13 – 14 Oct 2026</p>
             <h3 class="win-name">HackX 2026</h3>
@@ -415,16 +414,6 @@
     <span>© 2026 Osman Bin Nasir</span>
     <span>Hyderabad, IN</span>
   </footer>
-
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full photo preview">
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo preview">
-      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-    </button>
-    <figure class="lightbox-figure">
-      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
-      <figcaption class="lightbox-caption mono" id="lightboxCaption"></figcaption>
-    </figure>
-  </div>
 
   <script type="module" src="script.js"></script>
 </body>
