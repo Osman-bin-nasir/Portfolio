@@ -24,7 +24,7 @@ const FACE_LETTERS = {
   y: { "-1": "D", "1": "U" },
   z: { "-1": "B", "1": "F" },
 };
-const SECTION_ORDER = ["home", "projects", "tech", "contact"];
+const SECTION_ORDER = ["home", "projects", "experience", "wins", "tech", "contact"];
 
 const notationFor = (move) => {
   const letter = FACE_LETTERS[move.axis][String(move.index / SPACING)];
@@ -82,19 +82,45 @@ function initCube() {
   }
 
   // shared navigation, usable with or without WebGL
-  const nearestSectionId = () => {
-    let best = "home";
-    let bestDistance = Infinity;
-    for (const id of SECTION_ORDER) {
-      const el = document.getElementById(id);
+  const currentSectionIndex = () => {
+    const docHeight = document.documentElement.scrollHeight;
+    if (window.innerHeight + window.scrollY >= docHeight - 40) {
+      return SECTION_ORDER.length - 1;
+    }
+    let idx = 0;
+    for (let i = 0; i < SECTION_ORDER.length; i++) {
+      const el = document.getElementById(SECTION_ORDER[i]);
       if (!el) continue;
-      const distance = Math.abs(el.getBoundingClientRect().top - window.innerHeight * 0.35);
-      if (distance < bestDistance) {
-        bestDistance = distance;
-        best = id;
+      if (el.getBoundingClientRect().top <= 180) {
+        idx = i;
       }
     }
-    return best;
+    return idx;
+  };
+
+  let pendingNavIndex = null;
+  let pendingNavUntil = 0;
+
+  const scrollToSectionEl = (id) => {
+    if (id === "home") {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      return;
+    }
+    const target = document.getElementById(id);
+    if (!target) return;
+    const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 84);
+    window.scrollTo({ top: y, behavior: prefersReducedMotion ? "auto" : "smooth" });
+  };
+
+  const nextSectionId = () => {
+    const now = performance.now();
+    const baseIdx = pendingNavIndex !== null && now < pendingNavUntil
+      ? pendingNavIndex
+      : currentSectionIndex();
+    const nextIdx = (baseIdx + 1) % SECTION_ORDER.length;
+    pendingNavIndex = nextIdx;
+    pendingNavUntil = now + 950;
+    return SECTION_ORDER[nextIdx];
   };
 
   const scrambleStatusFor = (sectionName) => {
@@ -102,19 +128,27 @@ function initCube() {
   };
 
   const goToSectionNoGL = (id) => {
-    const target = document.getElementById(id);
-    if (!target) return;
-    target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    const idx = SECTION_ORDER.indexOf(id);
+    if (idx !== -1) {
+      pendingNavIndex = idx;
+      pendingNavUntil = performance.now() + 950;
+    }
+    scrollToSectionEl(id);
     scrambleStatusFor(id.toUpperCase());
   };
 
   if (!renderer) {
     stageEl.addEventListener("click", () => {
-      const nextId = SECTION_ORDER[(SECTION_ORDER.indexOf(nearestSectionId()) + 1) % SECTION_ORDER.length];
-      goToSectionNoGL(nextId);
+      goToSectionNoGL(nextSectionId());
     });
     setStatus("solved · tap to turn");
-    return null;
+    return {
+      goToSection: goToSectionNoGL,
+      solveIfNeeded: () => {},
+      currentSectionId: () => SECTION_ORDER[currentSectionIndex()],
+      isNavigatingAwayFromHome: () =>
+        pendingNavIndex !== null && pendingNavIndex !== 0 && performance.now() < pendingNavUntil,
+    };
   }
 
   const scene = new THREE.Scene();
@@ -154,6 +188,7 @@ function initCube() {
   let progress = 0;
   let sessionStart = null; // wall clock when the cube first got scrambled
   let expectingSolve = false;
+  let movesUndoneCount = 0;
 
   const snapAll = () => {
     cubies.forEach((cubie) => {
@@ -208,17 +243,10 @@ function initCube() {
   };
 
   const stepTurn = () => {
-    const totalFrames = prefersReducedMotion ? 1 : 18;
+    const totalFrames = prefersReducedMotion ? 1 : (expectingSolve ? 12 : 16);
     const remaining = activeMove.angle - progress;
     const delta = Math.sign(activeMove.angle) * Math.min(Math.abs(activeMove.angle / totalFrames), Math.abs(remaining));
-    pivot.rotateOnAxis(
-      new THREE.Vector3(
-        activeMove.axis === "x" ? 1 : 0,
-        activeMove.axis === "y" ? 1 : 0,
-        activeMove.axis === "z" ? 1 : 0
-      ),
-      delta
-    );
+    pivot.rotateOnAxis(axisVectorFor(activeMove.axis), delta);
     progress += delta;
     if (Math.abs(remaining) - Math.abs(delta) < 0.001) endTurn();
   };
@@ -228,6 +256,7 @@ function initCube() {
     (axisVectors[axis] ??= new THREE.Vector3(axis === "x" ? 1 : 0, axis === "y" ? 1 : 0, axis === "z" ? 1 : 0));
 
   const enqueueScrambleFor = (sectionName) => {
+    expectingSolve = false;
     const moves = randomMoves(TURNS_PER_SCRAMBLE);
     history.push(...moves);
     queue.push(...moves.map((m) => ({ ...m })));
@@ -237,24 +266,32 @@ function initCube() {
 
   const enqueueSolve = () => {
     if (!history.length) {
-      setStatus("already solved · nothing to undo");
-      return false;
+      if (!expectingSolve) setStatus("already solved · nothing to undo");
+      return expectingSolve;
     }
-    const inverse = history.slice().reverse().map((m) => ({ ...m, angle: -m.angle }));
+    const toUndo = history.splice(0);
+    movesUndoneCount += toUndo.length;
+    const inverse = toUndo.reverse().map((m) => ({ ...m, angle: -m.angle }));
     queue.push(...inverse);
     setStatus(`SOLVING&nbsp;<span class="alg">${inverse.slice(-5).map(notationFor).join("\u2026")}</span>`);
     return true;
   };
 
+  const solveIfNeeded = () => {
+    if (history.length) {
+      expectingSolve = enqueueSolve();
+    }
+  };
+
   const announceSolved = () => {
     const seconds = sessionStart ? ((performance.now() - sessionStart) / 1000).toFixed(2) : null;
     const timer = seconds && Number(seconds) >= 1 ? ` · ${seconds}s` : "";
-    setStatus(`<b>SOLVED</b> · ${history.length} moves undone${timer}`);
+    setStatus(`<b>SOLVED</b> · ${movesUndoneCount} moves undone${timer}`);
     expectingSolve = false;
-    history.length = 0;
+    movesUndoneCount = 0;
     sessionStart = null;
     setTimeout(() => {
-      if (!queue.length && !pivot) setStatus("solved · idle turn");
+      if (!queue.length && !pivot && !history.length) setStatus("solved · idle turn");
     }, 5000);
   };
 
@@ -262,20 +299,21 @@ function initCube() {
   const goToSection = (id) => {
     const target = document.getElementById(id);
     if (!target) return;
+    const idx = SECTION_ORDER.indexOf(id);
+    if (idx !== -1) {
+      pendingNavIndex = idx;
+      pendingNavUntil = performance.now() + 950;
+    }
     if (id === "home") {
-      setCubeMode("hero");
       expectingSolve = enqueueSolve();
     } else {
-      setCubeMode("docked");
       enqueueScrambleFor(id.toUpperCase());
     }
-    target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+    scrollToSectionEl(id);
   };
 
   stageEl.addEventListener("click", () => {
-    const from = nearestSectionId();
-    const nextId = SECTION_ORDER[(SECTION_ORDER.indexOf(from) + 1) % SECTION_ORDER.length];
-    goToSection(nextId);
+    goToSection(nextSectionId());
   });
 
   // the stage button resizes between hero and docked modes; track it
@@ -312,13 +350,21 @@ function initCube() {
     renderer.render(scene, camera);
   })();
 
-  return { goToSection };
+  return {
+    goToSection,
+    solveIfNeeded,
+    currentSectionId: () => SECTION_ORDER[currentSectionIndex()],
+    isNavigatingAwayFromHome: () =>
+      pendingNavIndex !== null && pendingNavIndex !== 0 && performance.now() < pendingNavUntil,
+  };
 }
 
 // ---------------------------------------------------------------------
 // Cube placement: hero centerpiece at home, companion after
 // ---------------------------------------------------------------------
 const cubeLayer = document.getElementById("cubeLayer");
+let cubeController = null;
+let wasDocked = false;
 
 const setCubeMode = (mode) => {
   if (!cubeLayer) return;
@@ -326,24 +372,37 @@ const setCubeMode = (mode) => {
   cubeLayer.classList.toggle("mode-docked", mode === "docked");
 };
 
+const syncActiveNav = () => {
+  const activeId = cubeController ? cubeController.currentSectionId() : "home";
+  document.querySelectorAll(".nav-links a").forEach((l) => {
+    l.classList.toggle("active", l.getAttribute("data-section") === activeId);
+  });
+};
+
 const updateCubeMode = () => {
   const heroEl = document.getElementById("home");
   if (!heroEl) return;
   const scrollY = window.scrollY || window.pageYOffset;
   if (scrollY > 80) {
+    wasDocked = true;
     setCubeMode("docked");
   } else {
     setCubeMode("hero");
+    if (wasDocked && !cubeController?.isNavigatingAwayFromHome()) {
+      wasDocked = false;
+      cubeController?.solveIfNeeded();
+    }
   }
+  syncActiveNav();
 };
+
+cubeController = initCube();
 
 if (cubeLayer) {
   window.addEventListener("scroll", updateCubeMode, { passive: true });
   window.addEventListener("resize", updateCubeMode);
   updateCubeMode();
 }
-
-initCube();
 
 // ---------------------------------------------------------------------
 // Nav behaviour
@@ -360,18 +419,28 @@ if (navToggle && navLinks) {
   });
 
   navLinks.querySelectorAll("a").forEach((link) =>
-    link.addEventListener("click", () => {
+    link.addEventListener("click", (e) => {
       navLinks.classList.remove("open");
       navToggle.setAttribute("aria-expanded", "false");
       navToggle.setAttribute("aria-label", "Open menu");
       const sec = link.getAttribute("data-section");
-      if (sec === "home") {
-        setCubeMode("hero");
-      } else if (sec) {
-        setCubeMode("docked");
+      if (sec && cubeController) {
+        e.preventDefault();
+        cubeController.goToSection(sec);
       }
     })
   );
+
+  // Also wire brand link and hero section anchors so cube animates consistently
+  document.querySelectorAll('.brand[href^="#"], .cta-row a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const sec = link.getAttribute("href").slice(1);
+      if (SECTION_ORDER.includes(sec) && cubeController) {
+        e.preventDefault();
+        cubeController.goToSection(sec);
+      }
+    });
+  });
 
   document.addEventListener("click", (e) => {
     if (navLinks.classList.contains("open") && !navLinks.contains(e.target) && !navToggle.contains(e.target)) {
@@ -391,22 +460,7 @@ if (navToggle && navLinks) {
   });
 }
 
-// highlight whichever face you're reading
-const navObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      document.querySelectorAll(".nav-links a").forEach((l) => l.classList.remove("active"));
-      const link = document.querySelector(`.nav-links a[data-section="${entry.target.id}"]`);
-      if (link) link.classList.add("active");
-    });
-  },
-  { rootMargin: "-40% 0px -55% 0px" }
-);
-SECTION_ORDER.forEach((id) => {
-  const el = document.getElementById(id);
-  if (el) navObserver.observe(el);
-});
+// active nav highlighting is synced with scroll & cube navigation via syncActiveNav()
 
 // reveal-on-scroll
 if (!prefersReducedMotion) {
@@ -452,20 +506,33 @@ document.querySelectorAll(".proj-console").forEach((consoleEl) => {
     stage.style.minHeight = `${maxHeight}px`;
   };
   fitStage();
+  document.fonts?.ready.then(fitStage);
   window.addEventListener("resize", fitStage);
   window.addEventListener("load", fitStage);
 
-  items.forEach((item) => {
-    item.addEventListener("click", () => {
-      items.forEach((b) => {
-        b.classList.toggle("is-active", b === item);
-        b.setAttribute("aria-selected", String(b === item));
-      });
-      panels.forEach((panel) => {
-        panel.classList.toggle("is-active", panel.id === `panel-${item.dataset.proj}`);
-      });
-      if (window.innerWidth <= 768) {
-        item.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  const activate = (item) => {
+    items.forEach((b) => {
+      b.classList.toggle("is-active", b === item);
+      b.setAttribute("aria-selected", String(b === item));
+    });
+    panels.forEach((panel) => {
+      panel.classList.toggle("is-active", panel.id === `panel-${item.dataset.proj}`);
+    });
+    if (window.innerWidth <= 768) {
+      item.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
+  };
+
+  items.forEach((item, idx) => {
+    item.addEventListener("click", () => activate(item));
+    item.addEventListener("keydown", (e) => {
+      let nextIdx = null;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") nextIdx = (idx + 1) % items.length;
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") nextIdx = (idx - 1 + items.length) % items.length;
+      if (nextIdx !== null) {
+        e.preventDefault();
+        items[nextIdx].focus();
+        activate(items[nextIdx]);
       }
     });
   });
@@ -488,20 +555,64 @@ document.querySelectorAll(".credential").forEach((item) => {
 // ---------------------------------------------------------------------
 
 // ---------------------------------------------------------------------
-// Portrait flip = theme switch (photo swaps to sunglasses too)
+// Portrait flip = theme switch (click instantly, or hover to charge ring)
 // ---------------------------------------------------------------------
-const body = document.body;
+const root = document.documentElement;
 const savedTheme = localStorage.getItem("preferred-theme");
 if (savedTheme === "light" || savedTheme === "dark") {
-  body.setAttribute("data-theme", savedTheme);
+  root.setAttribute("data-theme", savedTheme);
 }
 
 const portraitBtn = document.getElementById("themePortrait");
 if (portraitBtn) {
-  portraitBtn.addEventListener("click", () => {
-    portraitBtn.classList.toggle("flipped");
-    const next = body.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    body.setAttribute("data-theme", next);
+  const CHARGE_MS = 1350;
+  let chargeTimer = null;
+  let lockedUntilLeave = false;
+
+  const syncPortraitUI = () => {
+    const isLight = root.getAttribute("data-theme") === "light";
+    portraitBtn.classList.toggle("flipped", isLight);
+  };
+
+  const cancelCharge = () => {
+    if (chargeTimer) {
+      clearTimeout(chargeTimer);
+      chargeTimer = null;
+    }
+    portraitBtn.classList.remove("is-charging");
+  };
+
+  const toggleTheme = () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
     localStorage.setItem("preferred-theme", next);
+    syncPortraitUI();
+  };
+
+  syncPortraitUI();
+
+  portraitBtn.addEventListener("pointerenter", (e) => {
+    if (prefersReducedMotion || e.pointerType === "touch" || lockedUntilLeave) return;
+    cancelCharge();
+    // force reflow so consecutive hovers always start cleanly from top-right
+    void portraitBtn.offsetWidth;
+    portraitBtn.classList.add("is-charging");
+    chargeTimer = setTimeout(() => {
+      chargeTimer = null;
+      lockedUntilLeave = true;
+      portraitBtn.classList.remove("is-charging");
+      toggleTheme();
+    }, CHARGE_MS);
+  });
+
+  portraitBtn.addEventListener("pointerleave", () => {
+    lockedUntilLeave = false;
+    cancelCharge();
+  });
+
+  portraitBtn.addEventListener("click", () => {
+    cancelCharge();
+    lockedUntilLeave = true;
+    toggleTheme();
   });
 }
