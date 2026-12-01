@@ -157,6 +157,7 @@ body {
 .btn-solid {
   background: var(--text);
   color: var(--bg);
+  border: 1px solid transparent;
 }
 .btn-solid:hover { box-shadow: 0 6px 22px rgba(0,0,0,.35); }
 [data-theme="dark"] .btn-solid { box-shadow: none; }
@@ -169,8 +170,6 @@ body {
   color: var(--text);
   border: 1px solid var(--border);
   background: transparent;
-  padding: .62em 1.15em;
-  font-size: .85rem;
 }
 .btn-outline:hover { border-color: var(--face, var(--text)); }
 
