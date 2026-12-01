@@ -953,13 +953,7 @@ section[id] { scroll-margin-top: 84px; }
 }
 .contact-info { display: flex; flex-direction: column; }
 
-.portrait-card {
-  margin: 0 0 1.6rem;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .65rem;
-}
+.portrait-card { margin: 0 0 1.7rem; }
 .portrait-photo {
   display: block;
   width: var(--cell);
@@ -1019,18 +1013,6 @@ section[id] { scroll-margin-top: 84px; }
   stroke-dashoffset: 0;
   opacity: 1;
   transition: stroke-dashoffset 1.35s linear, opacity .14s ease;
-}
-.portrait-hint {
-  font-size: .64rem;
-  letter-spacing: .05em;
-  color: var(--dim);
-  opacity: .58;
-  transition: opacity .22s ease, color .22s ease;
-}
-.portrait-card:hover .portrait-hint,
-.portrait-frame:focus-visible + .portrait-hint {
-  opacity: .95;
-  color: var(--text);
 }
 
 .finale-head { margin-bottom: 1.9rem; }
@@ -1200,9 +1182,6 @@ section[id] { scroll-margin-top: 84px; }
   .contact-info {
     align-items: center;
     text-align: center;
-  }
-  .portrait-card {
-    align-items: center;
   }
   .cube-slab {
     justify-self: center;

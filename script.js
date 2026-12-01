@@ -564,7 +564,6 @@ if (savedTheme === "light" || savedTheme === "dark") {
 }
 
 const portraitBtn = document.getElementById("themePortrait");
-const portraitHint = document.getElementById("portraitHint");
 if (portraitBtn) {
   const CHARGE_MS = 1350;
   let chargeTimer = null;
@@ -573,11 +572,6 @@ if (portraitBtn) {
   const syncPortraitUI = () => {
     const isLight = root.getAttribute("data-theme") === "light";
     portraitBtn.classList.toggle("flipped", isLight);
-    if (portraitHint) {
-      portraitHint.textContent = isLight
-        ? "click or hover · dark mode"
-        : "click or hover · light mode";
-    }
   };
 
   const cancelCharge = () => {
