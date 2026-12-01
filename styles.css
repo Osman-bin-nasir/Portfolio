@@ -471,6 +471,16 @@ section[id] { scroll-margin-top: 84px; }
   margin: 0 auto;
 }
 .section-head { max-width: 720px; margin-bottom: clamp(2.5rem, 6vh, 4.5rem); }
+.section-head-row {
+  max-width: 1120px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .8rem 2rem;
+}
+.section-head-row .eyebrow { margin-bottom: 0; }
+.head-links { margin-top: 0; }
 .section-intro { color: var(--dim); font-size: 1.02rem; line-height: 1.65; margin: 0; }
 
 /* surviving section eyebrows act as the titles — promote them */
