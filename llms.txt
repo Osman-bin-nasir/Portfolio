@@ -1,0 +1,45 @@
+# Osman Bin Nasir
+
+> Osman Bin Nasir is a full-stack and backend software engineer based in Hyderabad, Telangana, India. He is a Software Engineer at CloveCI and a Computer Science student at Muffakham Jah College of Engineering & Technology (MJCET, class of 2027). He builds backend systems, AI automation pipelines (RAG, LLMs, n8n), and real-time web applications with Node.js, TypeScript, PostgreSQL, React, Docker, and AWS.
+
+## Availability and contact
+
+- Location: Hyderabad, Telangana, India (on-site, hybrid, or remote)
+- Open to: software engineering internships, freelance and contract development, and backend/full-stack/AI automation projects
+- Core strengths: backend & API architecture (Node.js, Express, TypeScript), PostgreSQL & Redis data modeling, real-time apps (Socket.IO), AI automation & RAG pipelines (pgvector, LLMs, n8n), Docker/AWS/CI-CD deployment
+- Email: osmanbinnasir18@gmail.com
+- Portfolio: https://osmanbinnasir.dev/
+- Resume: https://docs.google.com/document/d/1XT-4qvHO8u2Jb-veVU2jJm9WwbyPp0s48-kQZ6mzrSI/preview
+
+## Experience
+
+- **CloveCI — Software Engineer** (Dec 2025 – Present · Hyderabad, Hybrid)
+  - [forklore.world](https://forklore.world/): Built and maintained backend services, BFF gateway (Node.js, Express 5, TypeScript, PostgreSQL, Redis), containerized services, and staging-to-production CI/CD workflows.
+  - [prephelp.in](https://prephelp.in/): Frontend bug fixes and UI improvements, resolving PDF viewer rendering and scrolling issues.
+
+## Selected projects
+
+- **[SPARK Finance](https://www.sparkmetrics.online/)** ([GitHub](https://github.com/Osman-bin-nasir/SPARK)): Multi-tenant financial operations platform ingesting receipts via HMAC-verified Telegram and WhatsApp webhooks into a 16-table PostgreSQL ledger, with SHA-256 deduplication, semantic RAG search over pgvector, and Docker/GitHub Actions deployment on AWS Elastic Beanstalk.
+- **[Forklore](https://forklore.world/)**: Collaborative storytelling platform ("git for stories") with Node.js, Express 5, TypeScript, PostgreSQL, and Redis BFF gateway orchestrating Rust and FastAPI AI services.
+- **[Restaurant Management System](https://resto-sigma-nine.vercel.app/)** ([GitHub](https://github.com/Osman-bin-nasir/restaurant-management-system)): Multi-branch restaurant operations platform built end to end and sold to a paying client. Covers tables, kitchen queues, parcels, payments, and 5-role RBAC synced live over Socket.IO. Cut main bundle by 76% (1,158 kB to 280 kB) and eliminated N+1 queries.
+- **[Connect4](https://connect4.jacksucksatlife.com/)** ([GitHub](https://github.com/Osman-bin-nasir/connect4)): Real-time multiplayer Connect4 on MERN + Socket.IO that grew organically to 150,000+ unique visitors and ~10,000 games played over 9 months.
+- **[Clearview](https://clearview-world.vercel.app/)** ([Google Play](https://play.google.com/store/apps/details?id=com.muddassir.clearview&hl=en_IN) · [Chrome Web Store](https://chromewebstore.google.com/detail/clearview-%E2%80%94-content-prote/iddgbmbbcncfgdbdfckjinfkgnbejamo?hl=en-GB)): Content-protection suite across web (React), Chrome extension, Android (150+ Play Store downloads), and Swift iOS. Won 1st place at PitchArena 2K26 with ₹10,000 prize money and ₹1,00,000 in startup funding.
+
+## Publications & recognition
+
+- **Preprint (Zenodo DOI):** [Connection Close and Fault Scope in Acknowledged Write Recovery from Chromium SQLite IndexedDB](https://doi.org/10.5281/zenodo.24021256) ([Artifacts](https://github.com/Osman-bin-nasir/indexeddb-connection-lifetime-artifacts))
+- **Manuscript under review:** Simulation of BB84 Quantum Key Distribution: Analyzing Eavesdropper Detection Rates Under Varying Noise Conditions
+- **1st Place — PitchArena 2K26** (MJCET × SU Knowledge Hub Foundation, Oct 2026)
+- **3rd Place (of 60 teams) — HackX 2026** (SU Knowledge Hub Foundation, Oct 2026)
+- **LeetCode:** 250+ problems solved in Java
+
+## Tech stack
+
+Java, TypeScript, JavaScript, Swift, React 19, Vite, Tailwind CSS, Framer Motion, Node.js, Express.js, PostgreSQL, MongoDB, Redis, Socket.IO, n8n, RAG & LLMs, Docker, AWS, GitHub Actions, Vercel, Neon, Linux, Postman, Git & GitHub
+
+## Profiles
+
+- [Portfolio](https://osmanbinnasir.dev/)
+- [GitHub](https://github.com/Osman-bin-nasir)
+- [LinkedIn](https://www.linkedin.com/in/osman-bin-nasir/)
+- [LeetCode](https://leetcode.com/u/osman-bin-nasir/)
