@@ -71,6 +71,7 @@ function initCube() {
   const stageEl = document.getElementById("cubeButton");
   if (!canvas || !statusEl || !stageEl) return null;
 
+  const idleStatus = statusEl.innerHTML;
   const setStatus = (html) => { statusEl.innerHTML = html; };
 
   let renderer = null;
@@ -141,10 +142,9 @@ function initCube() {
     stageEl.addEventListener("click", () => {
       goToSectionNoGL(nextSectionId());
     });
-    setStatus("solved · tap to turn");
     return {
       goToSection: goToSectionNoGL,
-      solveIfNeeded: () => {},
+      solveIfNeeded: () => setStatus(idleStatus),
       currentSectionId: () => SECTION_ORDER[currentSectionIndex()],
       isNavigatingAwayFromHome: () =>
         pendingNavIndex !== null && pendingNavIndex !== 0 && performance.now() < pendingNavUntil,
@@ -266,7 +266,7 @@ function initCube() {
 
   const enqueueSolve = () => {
     if (!history.length) {
-      if (!expectingSolve) setStatus("already solved · nothing to undo");
+      if (!expectingSolve) setStatus(idleStatus);
       return expectingSolve;
     }
     const toUndo = history.splice(0);
@@ -291,7 +291,7 @@ function initCube() {
     movesUndoneCount = 0;
     sessionStart = null;
     setTimeout(() => {
-      if (!queue.length && !pivot && !history.length) setStatus("solved · idle turn");
+      if (!queue.length && !pivot && !history.length) setStatus(idleStatus);
     }, 5000);
   };
 
@@ -363,6 +363,7 @@ function initCube() {
 // Cube placement: hero centerpiece at home, companion after
 // ---------------------------------------------------------------------
 const cubeLayer = document.getElementById("cubeLayer");
+const stackedHero = window.matchMedia("(max-width: 1020px)");
 let cubeController = null;
 let wasDocked = false;
 
@@ -383,7 +384,9 @@ const updateCubeMode = () => {
   const heroEl = document.getElementById("home");
   if (!heroEl) return;
   const scrollY = window.scrollY || window.pageYOffset;
-  if (scrollY > 80) {
+  // Dock before the timeline can scroll under the fixed cube caption.
+  const dockAt = stackedHero.matches ? 80 : 24;
+  if (scrollY > dockAt) {
     wasDocked = true;
     setCubeMode("docked");
   } else {

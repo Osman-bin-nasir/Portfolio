@@ -263,6 +263,7 @@ section[id] { scroll-margin-top: 84px; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 1.5rem;
   padding: calc(84px + 3vh) clamp(1.2rem, 5vw, 4.5rem) 0;
   overflow: hidden;
 }
@@ -320,7 +321,8 @@ section[id] { scroll-margin-top: 84px; }
 /* both modes use plain top/right so the move genuinely interpolates */
 .cube-layer.mode-hero {
   --cube-size: min(46vh, 430px);
-  top: calc(50% - (var(--cube-size) / 2));
+  /* Center the cube and its caption above the education timeline. */
+  top: calc(50% - (var(--cube-size) / 2) - 2.5rem);
   right: clamp(1.2rem, 6vw, 6rem);
   left: auto;
 }
@@ -360,20 +362,8 @@ section[id] { scroll-margin-top: 84px; }
 }
 .cube-status .alg { color: var(--text); }
 
-.cube-hint {
-  margin: 0;
-  font-size: .68rem;
-  color: var(--dim);
-  opacity: .7;
-  line-height: 1.55;
-  text-align: center;
-  width: max-content;
-  max-width: min(90vw, calc(var(--cube-size, 380px) + 140px));
-  transition: opacity .45s ease;
-}
-.cube-layer.mode-docked .cube-status,
-.cube-layer.mode-docked .cube-hint {
-  display: none !important;
+.cube-layer.mode-docked .cube-status {
+  display: none;
 }
 
 /* credentials strip */
@@ -1183,7 +1173,6 @@ section[id] { scroll-margin-top: 84px; }
   .hero {
     min-height: auto;
     padding: calc(76px + 2vh) clamp(1rem, 4vw, 3rem) 2rem;
-    gap: 1.5rem;
   }
   .hero-grid {
     grid-template-columns: 1fr;
@@ -1304,9 +1293,6 @@ section[id] { scroll-margin-top: 84px; }
 }
 
 @media (max-width: 768px) {
-  .cube-hint {
-    display: none;
-  }
   .cube-status {
     font-size: .68rem;
     margin: 0;
