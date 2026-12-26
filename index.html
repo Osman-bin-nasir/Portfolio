@@ -113,7 +113,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@100..800&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 
 <body>
@@ -526,8 +526,7 @@
             aria-label="Turn to the next section. Every turn scrambles the cube; returning home solves it.">
       <canvas id="heroCanvas" aria-hidden="true"></canvas>
     </button>
-    <p class="cube-status mono" id="cubeStatus" role="status">solved · idle turn</p>
-    <p class="cube-hint mono">tap — turn to the next section ·<br />back home, it solves itself</p>
+    <p class="cube-status mono" id="cubeStatus" role="status">tap for next section <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></p>
   </div>
 
   <footer class="site-footer mono">
@@ -535,7 +534,7 @@
     <span>Hyderabad, IN</span>
   </footer>
 
-  <script type="module" src="script.js?v=2"></script>
+  <script type="module" src="script.js?v=3"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
