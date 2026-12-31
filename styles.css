@@ -499,10 +499,8 @@ section[id] { scroll-margin-top: 84px; }
 
 /* ---------- projects · face F (project console) ---------- */
 #projects {
-  min-height: 92svh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
 }
 .proj-console {
   display: grid;
@@ -561,17 +559,20 @@ section[id] { scroll-margin-top: 84px; }
 .proj-item.is-active .pi-arrow,
 .proj-item:hover .pi-arrow { opacity: 1; transform: none; }
 
+/* every panel shares one grid cell, so the stage is exactly as tall as the
+   tallest panel and switching projects never moves the page */
 .proj-stage {
   position: relative;
-  display: flex;
-  min-height: 270px;
+  display: grid;
 }
 .proj-panel {
-  display: none;
+  grid-area: 1 / 1;
+  display: flex;
   flex-direction: column;
-  width: 100%;
+  min-width: 0;
+  visibility: hidden;
 }
-.proj-panel.is-active { display: flex; animation: panel-in .38s cubic-bezier(.25,.8,.3,1); }
+.proj-panel.is-active { visibility: visible; animation: panel-in .38s cubic-bezier(.25,.8,.3,1); }
 @keyframes panel-in {
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: none; }
@@ -1372,11 +1373,12 @@ section[id] { scroll-margin-top: 84px; }
   .proj-item .pi-arrow {
     display: none;
   }
-  .proj-stage {
-    min-height: 0;
-  }
   .proj-panel {
+    display: none;
     padding-top: .3rem;
+  }
+  .proj-panel.is-active {
+    display: flex;
   }
   .pp-title {
     font-size: clamp(1.65rem, 6.5vw, 2.3rem);

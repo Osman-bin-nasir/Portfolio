@@ -113,7 +113,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@100..800&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 
 <body>
@@ -191,25 +191,25 @@
 
       <div class="proj-console reveal">
         <div class="proj-list" role="tablist" aria-label="Projects">
-          <button class="proj-item is-active" style="--face: var(--sticker-green)" data-proj="spark" role="tab" aria-selected="true" aria-controls="panel-spark">
+          <button class="proj-item is-active" style="--face: var(--sticker-green)" data-proj="spark" id="tab-spark" role="tab" aria-selected="true" aria-controls="panel-spark">
             <span class="pi-dot" aria-hidden="true"></span>SPARK Finance<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
           </button>
-          <button class="proj-item" style="--face: var(--sticker-orange)" data-proj="forklore" role="tab" aria-selected="false" aria-controls="panel-forklore">
+          <button class="proj-item" style="--face: var(--sticker-orange)" data-proj="forklore" id="tab-forklore" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-forklore">
             <span class="pi-dot" aria-hidden="true"></span>Forklore<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
           </button>
-          <button class="proj-item" style="--face: var(--sticker-red)" data-proj="resto" role="tab" aria-selected="false" aria-controls="panel-resto">
+          <button class="proj-item" style="--face: var(--sticker-red)" data-proj="resto" id="tab-resto" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-resto">
             <span class="pi-dot" aria-hidden="true"></span>Restaurant mgmt<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
           </button>
-          <button class="proj-item" style="--face: var(--sticker-blue)" data-proj="connect4" role="tab" aria-selected="false" aria-controls="panel-connect4">
+          <button class="proj-item" style="--face: var(--sticker-blue)" data-proj="connect4" id="tab-connect4" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-connect4">
             <span class="pi-dot" aria-hidden="true"></span>Connect4<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
           </button>
-          <button class="proj-item" style="--face: var(--sticker-yellow)" data-proj="clearview" role="tab" aria-selected="false" aria-controls="panel-clearview">
+          <button class="proj-item" style="--face: var(--sticker-yellow)" data-proj="clearview" id="tab-clearview" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-clearview">
             <span class="pi-dot" aria-hidden="true"></span>Clearview<i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
           </button>
         </div>
 
         <div class="proj-stage">
-          <article class="proj-panel is-active" id="panel-spark" role="tabpanel" style="--face: var(--sticker-green)">
+          <article class="proj-panel is-active" id="panel-spark" role="tabpanel" aria-labelledby="tab-spark" style="--face: var(--sticker-green)">
             <p class="pp-kicker mono">node.js · postgresql · pgvector · docker · aws</p>
             <h3 class="pp-title">SPARK Finance</h3>
             <p class="pp-desc">Multi-tenant financial operations platform ingesting receipts over HMAC-verified Telegram and WhatsApp webhooks into a 16-table PostgreSQL ledger. Prevents duplicates with SHA-256 hashing and heuristic scoring, runs semantic RAG search over pgvector embeddings, and deploys to AWS Elastic Beanstalk via Docker and GitHub Actions.</p>
@@ -219,7 +219,7 @@
             </div>
           </article>
 
-          <article class="proj-panel" id="panel-forklore" role="tabpanel" style="--face: var(--sticker-orange)">
+          <article class="proj-panel" id="panel-forklore" role="tabpanel" aria-labelledby="tab-forklore" style="--face: var(--sticker-orange)">
             <p class="pp-kicker mono">backend architecture · node.js · express 5 · typescript · postgresql · redis</p>
             <h3 class="pp-title">Forklore</h3>
             <p class="pp-desc">Collaborative storytelling platform ("git for stories") where readers fork published works into alternate branches while preserving lineage and author credit. Built the core Node.js, Express 5, and TypeScript BFF gateway across PostgreSQL and Redis, covering DB-backed sessions with CSRF, stories, fork trees, discovery feeds, idempotent messaging, and orchestration with internal Rust and FastAPI AI services.</p>
@@ -228,7 +228,7 @@
             </div>
           </article>
 
-          <article class="proj-panel" id="panel-resto" role="tabpanel" style="--face: var(--sticker-red)">
+          <article class="proj-panel" id="panel-resto" role="tabpanel" aria-labelledby="tab-resto" style="--face: var(--sticker-red)">
             <p class="pp-kicker mono">sold to a client · mern · socket.io</p>
             <h3 class="pp-title">Restaurant management</h3>
             <p class="pp-desc">Multi-branch restaurant operations app delivered end to end and sold to a client, covering tables, kitchen queues, parcels, payments, and 5-role RBAC synced live over Socket.IO. Route-level code splitting cut the main bundle by 76% (1,158 kB to 280 kB) while bulk lookups and compound indexes eliminated N+1 queries.</p>
@@ -238,7 +238,7 @@
             </div>
           </article>
 
-          <article class="proj-panel" id="panel-connect4" role="tabpanel" style="--face: var(--sticker-blue)">
+          <article class="proj-panel" id="panel-connect4" role="tabpanel" aria-labelledby="tab-connect4" style="--face: var(--sticker-blue)">
             <p class="pp-kicker mono">150k+ visitors · mern · socket.io</p>
             <h3 class="pp-title">Connect4</h3>
             <p class="pp-desc">Real-time multiplayer Connect4 that grew organically to 150,000+ unique visitors over 9 months and ~10,000 games played via a YouTuber’s video and a 100k+ Reddit community. Built on MERN with Socket.IO live rooms, JWT authentication, QR-code instant join links, and a Framer Motion UI.</p>
@@ -248,7 +248,7 @@
             </div>
           </article>
 
-          <article class="proj-panel" id="panel-clearview" role="tabpanel" style="--face: var(--sticker-yellow)">
+          <article class="proj-panel" id="panel-clearview" role="tabpanel" aria-labelledby="tab-clearview" style="--face: var(--sticker-yellow)">
             <p class="pp-kicker mono">1st place pitcharena · react · extension · mobile</p>
             <h3 class="pp-title">Clearview</h3>
             <p class="pp-desc">Content-protection suite built in a 2-person team with a React website, Chrome extension, Android app with 150+ downloads on Google Play, and a Swift iOS app in development. Won 1st place at PitchArena 2K26 with a ₹10,000 prize and ₹1,00,000 in startup funding.</p>
@@ -534,7 +534,7 @@
     <span>Hyderabad, IN</span>
   </footer>
 
-  <script type="module" src="script.js?v=3"></script>
+  <script type="module" src="script.js?v=4"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
