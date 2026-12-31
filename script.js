@@ -515,7 +515,7 @@ if (navToggle && navLinks) {
   );
 
   // Also wire brand link and hero section anchors so cube animates consistently
-  document.querySelectorAll('.brand[href^="#"], .cta-row a[href^="#"], .footer-top').forEach((link) => {
+  document.querySelectorAll('.brand[href^="#"], .cta-row a[href^="#"], .proof a[href^="#"], .footer-top').forEach((link) => {
     link.addEventListener("click", (e) => {
       const sec = link.getAttribute("href").slice(1);
       if (SECTION_ORDER.includes(sec) && cubeController) {
@@ -584,12 +584,46 @@ document.querySelectorAll(".proj-console").forEach((consoleEl) => {
       panel.classList.toggle("is-active", panel.id === `panel-${item.dataset.proj}`);
     });
     if (window.innerWidth <= 768) {
-      item.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest", inline: "center" });
+      // move only the tab strip; scrollIntoView would also stop a page scroll in progress
+      const strip = item.parentElement;
+      const offset = item.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+      strip.scrollBy({
+        left: offset - (strip.clientWidth - item.offsetWidth) / 2,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
     }
   };
 
+  // each project has its own address (#project-connect4), so it can be linked to
+  const itemForHash = (hash) => items.find((item) => `#project-${item.dataset.proj}` === hash);
+  const choose = (item) => {
+    activate(item);
+    history.replaceState({ opened: true }, "", `#project-${item.dataset.proj}`);
+  };
+  const openFromAddress = () => {
+    const item = itemForHash(location.hash);
+    if (!item) return;
+    activate(item);
+    // scroll only for a link just opened; on reload or Back the browser puts you where you were
+    if (history.state?.opened) return;
+    history.replaceState({ opened: true }, "");
+    document.getElementById("projects")?.scrollIntoView();
+  };
+  openFromAddress();
+  window.addEventListener("hashchange", openFromAddress);
+
+  document.querySelectorAll('.proof a[href^="#project-"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const item = itemForHash(link.hash);
+      if (!item) return;
+      e.preventDefault();
+      cubeController.goToSection("projects");
+      choose(item);
+    });
+  });
+
   items.forEach((item, idx) => {
-    item.addEventListener("click", () => activate(item));
+    item.addEventListener("click", () => choose(item));
     item.addEventListener("keydown", (e) => {
       let nextIdx = null;
       if (e.key === "ArrowDown" || e.key === "ArrowRight") nextIdx = (idx + 1) % items.length;
@@ -599,7 +633,7 @@ document.querySelectorAll(".proj-console").forEach((consoleEl) => {
       if (nextIdx !== null) {
         e.preventDefault();
         items[nextIdx].focus();
-        activate(items[nextIdx]);
+        choose(items[nextIdx]);
       }
     });
   });
