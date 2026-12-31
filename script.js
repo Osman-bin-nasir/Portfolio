@@ -477,6 +477,9 @@ if (navToggle && navLinks) {
 
 // active nav highlighting is synced with scroll & cube navigation via syncActiveNav()
 
+const footerYear = document.getElementById("footerYear");
+if (footerYear) footerYear.textContent = Math.max(2026, new Date().getFullYear());
+
 // reveal-on-scroll
 if (!prefersReducedMotion) {
   const revealObserver = new IntersectionObserver(
@@ -552,9 +555,6 @@ document.querySelectorAll(".proj-console").forEach((consoleEl) => {
     });
   });
 });
-
-const footerYear = document.getElementById("footerYear");
-if (footerYear) footerYear.textContent = Math.max(2026, new Date().getFullYear());
 
 // ---------------------------------------------------------------------
 // Credentials strip
