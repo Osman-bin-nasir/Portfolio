@@ -1157,6 +1157,8 @@ section[id] { scroll-margin-top: 84px; }
   margin: 0;
 }
 
+.contact-actions { margin-top: 1.8rem; }
+
 /* the 2×2 */
 .cube-slab {
   display: grid;
