@@ -323,6 +323,49 @@ function initCube() {
 
   stageEl.onclick = () => goToSection(nextSectionId());
 
+  // drag to spin; a press that never travels is still a click to the next section
+  const DRAG_THRESHOLD = 6;
+  const SPIN_PER_PX = 0.009;
+  let drag = null;
+  let dragEndedAt = -Infinity;
+  const spin = { x: 0, y: 0 }; // leftover momentum, radians per 60fps frame
+
+  stageEl.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, travelled: 0, movedAt: 0 };
+    spin.x = spin.y = 0;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    drag.travelled += Math.hypot(dx, dy);
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    if (drag.travelled < DRAG_THRESHOLD) return;
+    drag.movedAt = performance.now();
+    stageEl.classList.add("is-dragging");
+    spin.x = dy * SPIN_PER_PX;
+    spin.y = dx * SPIN_PER_PX;
+    scene.rotation.x += spin.x;
+    scene.rotation.y += spin.y;
+  });
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const now = performance.now();
+    if (drag.travelled >= DRAG_THRESHOLD) dragEndedAt = now;
+    // paused before letting go, or prefers less motion: stop where it is
+    if (prefersReducedMotion || now - drag.movedAt > 80) spin.x = spin.y = 0;
+    drag = null;
+    stageEl.classList.remove("is-dragging");
+  };
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+  // the browser fires a click right after a drag; swallow only that one
+  cubeLayer.addEventListener("click", (e) => {
+    if (performance.now() - dragEndedAt < 60) e.stopPropagation();
+  }, true);
+
   // the stage button resizes between hero and docked modes; track it
   let appliedStageSize = 0;
   const syncRendererToStage = () => {
@@ -346,7 +389,14 @@ function initCube() {
     const dt = Math.min((now - lastFrameAt) / (1000 / 60), 3);
     lastFrameAt = now;
     syncRendererToStage();
-    if (!prefersReducedMotion) {
+    if (!drag) {
+      scene.rotation.x += spin.x * dt;
+      scene.rotation.y += spin.y * dt;
+      const friction = Math.pow(0.95, dt);
+      spin.x *= friction;
+      spin.y *= friction;
+    }
+    if (!prefersReducedMotion && !drag) {
       scene.rotation.y += 0.0032 * dt;
       scene.rotation.x += 0.0016 * dt;
     }

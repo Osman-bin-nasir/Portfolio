@@ -447,6 +447,9 @@ section[id] { scroll-margin-top: 84px; }
   -webkit-tap-highlight-color: transparent;
   transition: width .75s cubic-bezier(.35,.8,.3,1);
 }
+.cube-layer.mode-hero .cube-stage { cursor: grab; }
+.cube-layer .cube-stage.is-dragging { cursor: grabbing; }
+.cube-stage { touch-action: pan-y; } /* sideways drags spin it, vertical ones still scroll */
 .cube-stage canvas { width: 100%; height: 100%; display: block; }
 .cube-stage canvas { opacity: 0; transition: opacity .5s ease; }
 .is-ready .cube-stage canvas { opacity: 1; }
@@ -473,13 +476,15 @@ section[id] { scroll-margin-top: 84px; }
   text-align: center;
   min-height: 1.2em;
   width: max-content;
-  max-width: min(90vw, calc(var(--cube-size, 380px) + 140px));
+  max-width: min(90vw, calc(var(--cube-size, 380px) + 190px));
 }
 .cube-status .alg { color: var(--text); }
 
 .cube-layer.mode-docked .cube-status {
   display: none;
 }
+/* the flat stand-in shown when 3D is unavailable can't spin */
+.cube-layer.is-flat .spin-hint { display: none; }
 
 /* credentials strip */
 .cred-band {
