@@ -476,7 +476,8 @@ if (!prefersReducedMotion) {
         }
       });
     },
-    { threshold: 0.15 }
+    // by distance, not share of the block: tall blocks stayed hidden on short screens
+    { rootMargin: "0px 0px -6% 0px" }
   );
   document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 } else {
