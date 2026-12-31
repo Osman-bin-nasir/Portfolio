@@ -874,6 +874,12 @@ section[id] { scroll-margin-top: 84px; }
   line-height: 1.48;
   color: var(--text);
 }
+.pub-panel-summary {
+  margin: .6rem 0 0;
+  color: var(--dim);
+  font-size: .92rem;
+  line-height: 1.55;
+}
 .pub-panel .inline-links {
   margin-top: auto;
   padding-top: 1rem;
