@@ -332,6 +332,15 @@ section[id] { scroll-margin-top: 84px; }
   right: 22px;
   left: auto;
 }
+/* The big docked cube only fits beside the content on wide screens. Below that
+   it parks in the nav row, where nothing sits underneath it. */
+@media (max-width: 1599px) {
+  .cube-layer.mode-docked {
+    --cube-size: 72px;
+    top: 6px;
+    right: 12px;
+  }
+}
 
 .cube-stage {
   position: relative;
@@ -1205,12 +1214,6 @@ section[id] { scroll-margin-top: 84px; }
     right: calc(50% - (var(--cube-size) / 2));
     left: auto;
   }
-  .cube-layer.mode-docked {
-    --cube-size: clamp(52px, 11vw, 68px);
-    top: 70px;
-    right: 8px;
-    left: auto;
-  }
   .cta-row {
     justify-content: center;
   }
@@ -1236,6 +1239,11 @@ section[id] { scroll-margin-top: 84px; }
     padding: .45em .62em;
     font-size: .84rem;
   }
+  .cube-layer.mode-docked {
+    --cube-size: 52px;
+    top: 16px;
+    right: 6px;
+  }
 }
 
 @media (max-width: 860px) {
@@ -1248,6 +1256,13 @@ section[id] { scroll-margin-top: 84px; }
   }
   .nav-toggle {
     display: flex;
+  }
+  /* full-width nav bar: the cube sits inside it, left of the menu button */
+  .cube-layer.mode-docked {
+    --cube-size: 46px;
+    top: 13px;
+    right: 80px;
+    z-index: 101;
   }
   .nav-links {
     display: none;
@@ -1310,20 +1325,12 @@ section[id] { scroll-margin-top: 84px; }
     right: calc(50% - (var(--cube-size) / 2));
     left: auto;
   }
-  .cube-layer.mode-docked {
-    --cube-size: clamp(46px, 11vw, 56px);
-    top: 68px;
-    right: 12px;
-    left: auto;
-    opacity: .92;
-  }
 
   .section {
     padding: clamp(3.5rem, 7vh, 5rem) clamp(1rem, 4vw, 2rem);
   }
   .section-head {
     margin-bottom: 1.8rem;
-    padding-right: 58px;
   }
   .section-head .eyebrow {
     font-size: clamp(1.12rem, 4.6vw, 1.5rem);
