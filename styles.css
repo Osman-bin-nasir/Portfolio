@@ -1108,13 +1108,10 @@ section[id] { scroll-margin-top: 84px; }
   line-height: 1;
 }
 .ft-handle {
-  font-size: clamp(.46rem, .6vw, .52rem);
-  letter-spacing: -0.02em;
-  opacity: .84;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: .84rem;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: break-word;
 }
 .ft-go {
   position: absolute;
@@ -1128,6 +1125,20 @@ section[id] { scroll-margin-top: 84px; }
 .face-tile:hover .ft-go, .face-tile:focus-visible .ft-go { opacity: .85; transform: none; }
 
 /* ---------- footer ---------- */
+/* small text links get a comfortable tap area without changing how they look */
+.inline-links a,
+.exp-project-name,
+.outro-note a {
+  position: relative;
+}
+.inline-links a::after,
+.exp-project-name::after,
+.outro-note a::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}
+
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -1443,8 +1454,7 @@ section[id] { scroll-margin-top: 84px; }
     font-size: clamp(.9rem, 4vw, 1.1rem);
   }
   .ft-handle {
-    font-size: .46rem;
-    letter-spacing: -0.02em;
+    font-size: .8rem;
   }
   .ft-go {
     opacity: .7;
