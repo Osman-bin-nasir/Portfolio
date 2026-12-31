@@ -1,4 +1,6 @@
+/* color-scheme also themes the scrollbar */
 :root {
+  color-scheme: dark;
   --plastic: #131317;
   --panel: #1B1B22;
   --paper: #F2F1ED;
@@ -30,6 +32,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --bg: var(--paper);
   --surface: #FFFFFF;
   --text: #17171C;
@@ -56,7 +59,6 @@ body {
   color: var(--text);
   font-family: "Schibsted Grotesk", system-ui, sans-serif;
   line-height: 1.5;
-  transition: background-color .45s ease, color .45s ease;
   max-width: 100%;
   overflow-x: clip;
 }
@@ -235,6 +237,36 @@ body {
 [data-theme="light"] .nav-links a[data-section="home"] { --chip-c: #17171C; }
 [data-theme="light"] .nav-links a[data-section="home"] .face-chip { border-color: #17171C; }
 [data-theme="light"] .chip-D { border: 1px solid rgba(19, 19, 23, .22); }
+
+/* narrow desktop windows: leave room for the parked cube beside the bar */
+@media (min-width: 861px) and (max-width: 1000px) {
+  .nav-links { gap: .2rem; }
+  .nav-links a { padding-inline: .6em; }
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7em;
+  margin-left: .25rem;
+  padding: .5em .6em;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  color: var(--dim);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+.theme-toggle:hover { color: var(--text); background: rgba(128,128,140,.12); }
+.theme-icon { width: 1.25em; height: 1.25em; }
+.theme-icon-moon,
+[data-theme="light"] .theme-icon-sun { display: none; }
+[data-theme="light"] .theme-icon-moon { display: block; }
+.theme-toggle-label { display: none; }
 
 .nav-toggle {
   display: none;
@@ -1362,6 +1394,8 @@ section[id] { scroll-margin-top: 84px; }
   }
   .nav-links.open {
     display: flex;
+    max-height: calc(100dvh - 84px); /* phones held sideways: scroll to the last items */
+    overflow-y: auto;
     animation: nav-drop .22s cubic-bezier(.2,.8,.2,1);
   }
   @keyframes nav-drop {
@@ -1373,6 +1407,15 @@ section[id] { scroll-margin-top: 84px; }
     font-size: .92rem;
     border-radius: 10px;
   }
+  .theme-toggle {
+    justify-content: flex-start;
+    margin: .3rem 0 0;
+    padding: .8rem .9rem;
+    font-size: .92rem;
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 10px 10px;
+  }
+  .theme-toggle-label { display: inline; }
 }
 
 @media (max-width: 860px) {
