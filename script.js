@@ -247,10 +247,11 @@ function initCube() {
     snapAll();
   };
 
-  const stepTurn = () => {
+  // dt is 1 at 60fps, so a turn takes the same time on every screen
+  const stepTurn = (dt) => {
     const totalFrames = prefersReducedMotion ? 1 : (expectingSolve ? 12 : 16);
     const remaining = activeMove.angle - progress;
-    const delta = Math.sign(activeMove.angle) * Math.min(Math.abs(activeMove.angle / totalFrames), Math.abs(remaining));
+    const delta = Math.sign(activeMove.angle) * Math.min(Math.abs((activeMove.angle / totalFrames) * dt), Math.abs(remaining));
     pivot.rotateOnAxis(axisVectorFor(activeMove.axis), delta);
     progress += delta;
     if (Math.abs(remaining) - Math.abs(delta) < 0.001) endTurn();
@@ -337,18 +338,23 @@ function initCube() {
   window.addEventListener("resize", () => camera.updateProjectionMatrix());
 
   // ---- render loop ------------------------------------------------------
+  let lastFrameAt = performance.now();
   (function frame() {
     requestAnimationFrame(frame);
+    const now = performance.now();
+    // capped so the cube doesn't leap after the tab was in the background
+    const dt = Math.min((now - lastFrameAt) / (1000 / 60), 3);
+    lastFrameAt = now;
     syncRendererToStage();
     if (!prefersReducedMotion) {
-      scene.rotation.y += 0.0032;
-      scene.rotation.x += 0.0016;
+      scene.rotation.y += 0.0032 * dt;
+      scene.rotation.x += 0.0016 * dt;
     }
     if (!pivot && queue.length) {
       beginTurn(queue.shift());
     }
     if (pivot) {
-      stepTurn();
+      stepTurn(prefersReducedMotion ? 1 : dt);
     }
     if (expectingSolve && !pivot && !queue.length) {
       announceSolved();
