@@ -113,7 +113,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@100..800&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 
 <body>
@@ -154,30 +154,21 @@
       </div>
 
       <div class="cred-band reveal">
-        <ol class="cred-track">
-          <li class="credential">
-            <button type="button" class="credential-btn">
-              <span class="credential-period mono">2020 — 2021</span>
-              <span class="credential-org">Madina Public School</span>
-              <span class="credential-detail">Secondary school</span>
-              <span class="credential-hint-slot" aria-hidden="true"><span class="credential-hint credential-hint-empty">—</span></span>
-            </button>
-          </li>
-          <li class="credential">
-            <button type="button" class="credential-btn">
-              <span class="credential-period mono">2021 — 2023</span>
-              <span class="credential-org">MS Junior College</span>
-              <span class="credential-detail">Class XII (TSBIE) · 92.5%</span>
-              <span class="credential-hint-slot" aria-hidden="true"><span class="credential-hint credential-hint-empty">—</span></span>
-            </button>
-          </li>
+        <ol class="cred-track" aria-label="Education, newest first">
           <li class="credential credential-active">
-            <button type="button" class="credential-btn">
-              <span class="credential-period mono">2023 — 2027</span>
-              <span class="credential-org">MJCET</span>
-              <span class="credential-detail">B.E. Computer Science · CGPA 8.50/10</span>
-              <span class="credential-hint-slot"><span class="credential-hint">Muffakham Jah College of Engineering &amp; Technology</span></span>
-            </button>
+            <span class="credential-period mono">2023 — 2027</span>
+            <span class="credential-org"><abbr title="Muffakham Jah College of Engineering &amp; Technology">MJCET</abbr></span>
+            <span class="credential-detail">B.E. Computer Science · CGPA 8.50/10</span>
+          </li>
+          <li class="credential">
+            <span class="credential-period mono">2021 — 2023</span>
+            <span class="credential-org">MS Junior College</span>
+            <span class="credential-detail">Class XII (TSBIE) · 92.5%</span>
+          </li>
+          <li class="credential">
+            <span class="credential-period mono">2020 — 2021</span>
+            <span class="credential-org">Madina Public School</span>
+            <span class="credential-detail">Secondary school</span>
           </li>
         </ol>
       </div>
@@ -534,7 +525,7 @@
     <span>Hyderabad, IN</span>
   </footer>
 
-  <script type="module" src="script.js?v=3"></script>
+  <script type="module" src="script.js?v=4"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

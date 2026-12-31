@@ -542,18 +542,6 @@ document.querySelectorAll(".proj-console").forEach((consoleEl) => {
 });
 
 // ---------------------------------------------------------------------
-// Credentials strip
-// ---------------------------------------------------------------------
-document.querySelectorAll(".credential").forEach((item) => {
-  const button = item.querySelector(".credential-btn");
-  if (!button) return;
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".credential").forEach((el) => el.classList.remove("credential-active"));
-    item.classList.add("credential-active");
-  });
-});
-
-// ---------------------------------------------------------------------
 // (no clipboard control — email lives on the Email tile)
 // ---------------------------------------------------------------------
 
