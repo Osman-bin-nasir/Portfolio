@@ -325,7 +325,8 @@ section[id] { scroll-margin-top: 84px; }
   --cube-size: min(46vh, 430px);
   /* Center the cube and its caption above the education timeline. */
   top: calc(50% - (var(--cube-size) / 2) - 2.5rem);
-  right: clamp(1.2rem, 6vw, 6rem);
+  /* on very wide screens stay with the content instead of drifting to the edge */
+  right: max(clamp(1.2rem, 6vw, 6rem), calc((100vw - var(--content)) / 2));
   left: auto;
 }
 .cube-layer.mode-docked {
