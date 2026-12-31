@@ -1168,6 +1168,9 @@ section[id] { scroll-margin-top: 84px; }
 @media (max-width: 1179px) {
   .tech-icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+@media (max-width: 359px) {
+  .tech-tool-name { letter-spacing: -.035em; }
+}
 .tech-tile {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1181,6 +1184,9 @@ section[id] { scroll-margin-top: 84px; }
   padding: 1rem .7rem;
   text-align: center;
   transition: border-color .25s ease;
+}
+@media (max-width: 1179px) {
+  .tech-tile { min-height: 116px; }
 }
 .tech-tile:hover {
   border-color: var(--face, var(--dim));
