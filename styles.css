@@ -34,7 +34,7 @@
   --dim: #66666F;
   --border: rgba(19, 19, 23, 0.12);
   --seam: rgba(19, 19, 23, 0.07);
-  --yellow-ink: #9A7200;
+  --yellow-ink: #7D5C00;
 }
 
 * {
@@ -242,6 +242,13 @@ body {
   cursor: pointer;
   flex-direction: column;
   gap: 4px;
+}
+/* 44px tap area without making the bar taller */
+.nav-toggle { position: relative; }
+.nav-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -9px -4px;
 }
 .nav-toggle i {
   display: block;
@@ -578,14 +585,19 @@ section[id] { scroll-margin-top: 84px; }
 }
 .pp-kicker {
   color: var(--face-ink, var(--face));
-  font-size: .7rem;
+  font-size: .75rem;
   letter-spacing: .1em;
   text-transform: uppercase;
   margin: 0 0 .9rem;
 }
+/* the sticker colours are too dark or too pale for small text, so labels use these */
+#panel-resto     { --face-ink: #F26060; }
+#panel-connect4  { --face-ink: #5B9CF2; }
 #panel-clearview { --face-ink: var(--yellow-ink); }
-[data-theme="light"] #panel-forklore { --face-ink: #C24D00; }
-[data-theme="light"] #panel-spark    { --face-ink: #0E8A48; }
+[data-theme="light"] #panel-spark     { --face-ink: #0A7239; }
+[data-theme="light"] #panel-forklore  { --face-ink: #A84200; }
+[data-theme="light"] #panel-resto     { --face-ink: #B92222; }
+[data-theme="light"] #panel-connect4  { --face-ink: #1D5DBA; }
 .pp-title {
   font-family: "Archivo", sans-serif;
   font-variation-settings: "wdth" 116;
@@ -641,7 +653,7 @@ section[id] { scroll-margin-top: 84px; }
   justify-content: space-between;
 }
 .exp-col-count {
-  font-size: .7rem;
+  font-size: .75rem;
   letter-spacing: .08em;
   color: var(--dim);
 }
@@ -673,7 +685,7 @@ section[id] { scroll-margin-top: 84px; }
   justify-content: space-between;
   gap: .5rem 1rem;
   margin-bottom: .95rem;
-  font-size: .68rem;
+  font-size: .75rem;
   letter-spacing: .07em;
   text-transform: uppercase;
 }
@@ -697,7 +709,7 @@ section[id] { scroll-margin-top: 84px; }
 }
 .exp-panel-sub {
   margin: 0 0 1.05rem;
-  font-size: .7rem;
+  font-size: .75rem;
   letter-spacing: .04em;
   color: var(--dim);
 }
@@ -717,7 +729,7 @@ section[id] { scroll-margin-top: 84px; }
   display: inline-flex;
   align-items: center;
   gap: .4em;
-  font-size: .74rem;
+  font-size: .78rem;
   letter-spacing: .04em;
   color: var(--text);
   text-decoration: none;
@@ -767,7 +779,7 @@ section[id] { scroll-margin-top: 84px; }
   align-items: center;
   justify-content: space-between;
   gap: .45rem 1rem;
-  font-size: .66rem;
+  font-size: .75rem;
   letter-spacing: .04em;
   color: var(--dim);
 }
@@ -797,7 +809,7 @@ section[id] { scroll-margin-top: 84px; }
   flex-wrap: wrap;
   gap: .65rem 1.25rem;
   margin-top: .75rem;
-  font-size: .72rem;
+  font-size: .78rem;
   letter-spacing: .04em;
 }
 .inline-links a {
@@ -874,7 +886,7 @@ section[id] { scroll-margin-top: 84px; }
   align-items: center;
   gap: .55rem;
   margin: 0;
-  font-size: .68rem;
+  font-size: .75rem;
   letter-spacing: .07em;
   text-transform: uppercase;
   color: var(--dim);
@@ -974,7 +986,7 @@ section[id] { scroll-margin-top: 84px; }
 .tech-total {
   text-align: center;
   color: var(--dim);
-  font-size: .74rem;
+  font-size: .75rem;
   letter-spacing: .06em;
 }
 
@@ -1161,7 +1173,7 @@ section[id] { scroll-margin-top: 84px; }
   max-width: 1360px;
   margin: 0 auto;
   padding: 1.4rem clamp(1.2rem, 5vw, 4.5rem) 1.6rem;
-  font-size: .68rem;
+  font-size: .75rem;
   letter-spacing: .04em;
   color: var(--dim);
   border-top: 1px solid var(--border);
@@ -1351,13 +1363,17 @@ section[id] { scroll-margin-top: 84px; }
     border-top: none;
     border-bottom: 1px solid var(--border);
     scrollbar-width: none;
+    /* bleed to the screen edge so the cut-off tab reads as "scroll me" */
+    margin-right: calc(-1 * clamp(1rem, 4vw, 2rem));
+    padding-right: clamp(1rem, 4vw, 2rem);
   }
   .proj-list::-webkit-scrollbar {
     display: none;
   }
   .proj-item {
     flex: 0 0 auto;
-    padding: .5rem .95rem;
+    min-height: 44px;
+    padding: .5rem 1rem;
     font-size: .82rem;
     border: 1px solid var(--border);
     border-radius: 999px;
