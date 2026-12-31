@@ -1162,8 +1162,11 @@ section[id] { scroll-margin-top: 84px; }
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr)); /* 8 tools a group, so rows are always full */
   gap: .9rem;
+}
+@media (max-width: 1179px) {
+  .tech-icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .tech-tile {
   background: var(--surface);
@@ -1682,7 +1685,6 @@ svg.tech-icon { width: 1em; height: 1em; fill: currentColor; }
     gap: 2.2rem;
   }
   .tech-icon-grid {
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
     gap: .65rem;
   }
   .tech-tile {
@@ -1773,12 +1775,11 @@ svg.tech-icon { width: 1em; height: 1em; fill: currentColor; }
     border-radius: 12px;
   }
   .tech-icon-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: .55rem;
+    gap: .4rem;
   }
   .tech-tile {
-    min-height: 98px;
-    padding: .65rem .3rem;
+    min-height: 88px;
+    padding: .6rem .15rem;
     gap: .4rem;
     border-radius: 12px;
   }
