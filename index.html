@@ -3,7 +3,13 @@
 
 <head>
   <meta charset="UTF-8" />
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    // "js" lets sections start hidden and fade in; if script.js can't load, show everything
+    document.documentElement.classList.add("js");
+    addEventListener("error", (e) => {
+      if (e.target.type === "module") document.documentElement.classList.remove("js");
+    }, true);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Osman Bin Nasir — Software Engineer &amp; Full-Stack Developer</title>
   <meta name="description" content="Osman Bin Nasir — Software Engineer at CloveCI &amp; CS student at MJCET, Hyderabad. Building backend systems, AI automation pipelines, and real-time web apps." />
@@ -536,7 +542,7 @@
     <span>Hyderabad, IN</span>
   </footer>
 
-  <script type="module" src="script.js?v=4" onerror="document.documentElement.classList.remove('js')"></script>
+  <script type="module" src="script.js?v=4"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
