@@ -1828,6 +1828,11 @@ svg.tech-icon { width: 1em; height: 1em; fill: currentColor; }
   .cube-layer.mode-hero .cube-status { max-width: 200px; }
   .cube-slot { order: 2; min-height: 200px; }
   .cube-layer.mode-hero { --cube-size: 170px; top: 88px; right: 7vw; }
+  /* so a jump to a section shows its content, not just the heading */
+  .section { padding-top: 1.5rem; padding-bottom: 2.5rem; }
+  .section .section-head { margin-bottom: 1rem; }
+  .section .section-head .eyebrow { margin-bottom: 0; }
+  .pp-shot { aspect-ratio: 2.75; }
 }
 
 /* ---------- reduced motion ---------- */
