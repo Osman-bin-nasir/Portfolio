@@ -489,40 +489,19 @@ if (!prefersReducedMotion) {
 document.querySelectorAll(".proj-console").forEach((consoleEl) => {
   const items = [...consoleEl.querySelectorAll(".proj-item")];
   const panels = [...consoleEl.querySelectorAll(".proj-panel")];
-  const stage = consoleEl.querySelector(".proj-stage");
-  if (!items.length || !panels.length || !stage) return;
-
-  // lock the stage to the tallest panel so switching never resizes the frame
-  const isWide = window.matchMedia("(min-width: 1021px)");
-  const fitStage = () => {
-    if (!isWide.matches) {
-      stage.style.minHeight = "";
-      return;
-    }
-    let maxHeight = 0;
-    panels.forEach((panel) => {
-      const prevDisplay = panel.style.display;
-      panel.style.display = "flex";
-      maxHeight = Math.max(maxHeight, panel.scrollHeight);
-      panel.style.display = prevDisplay;
-    });
-    stage.style.minHeight = `${maxHeight}px`;
-  };
-  fitStage();
-  document.fonts?.ready.then(fitStage);
-  window.addEventListener("resize", fitStage);
-  window.addEventListener("load", fitStage);
+  if (!items.length || !panels.length) return;
 
   const activate = (item) => {
     items.forEach((b) => {
       b.classList.toggle("is-active", b === item);
       b.setAttribute("aria-selected", String(b === item));
+      b.tabIndex = b === item ? 0 : -1;
     });
     panels.forEach((panel) => {
       panel.classList.toggle("is-active", panel.id === `panel-${item.dataset.proj}`);
     });
     if (window.innerWidth <= 768) {
-      item.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      item.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest", inline: "center" });
     }
   };
 
@@ -532,6 +511,8 @@ document.querySelectorAll(".proj-console").forEach((consoleEl) => {
       let nextIdx = null;
       if (e.key === "ArrowDown" || e.key === "ArrowRight") nextIdx = (idx + 1) % items.length;
       if (e.key === "ArrowUp" || e.key === "ArrowLeft") nextIdx = (idx - 1 + items.length) % items.length;
+      if (e.key === "Home") nextIdx = 0;
+      if (e.key === "End") nextIdx = items.length - 1;
       if (nextIdx !== null) {
         e.preventDefault();
         items[nextIdx].focus();
