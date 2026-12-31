@@ -3,12 +3,28 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script>
+    // "js" lets sections start hidden and fade in; if script.js can't load, show everything
+    document.documentElement.classList.add("js");
+    addEventListener("error", (e) => {
+      if (e.target.type === "module") document.documentElement.classList.remove("js");
+    }, true);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Osman Bin Nasir — Software Engineer &amp; Full-Stack Developer</title>
   <meta name="description" content="Osman Bin Nasir — Software Engineer at CloveCI &amp; CS student at MJCET, Hyderabad. Building backend systems, AI automation pipelines, and real-time web apps." />
   <meta name="author" content="Osman Bin Nasir" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#0b0b0e" />
+  <meta name="theme-color" content="#131317" />
+  <script>
+    // apply the saved theme before first paint so returning visitors never see a flash
+    try {
+      if (localStorage.getItem("preferred-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.querySelector('meta[name="theme-color"]').content = "#F2F1ED";
+      }
+    } catch (err) {}
+  </script>
   <link rel="canonical" href="https://osmanbinnasir.dev/" />
 
   <meta property="og:type" content="website" />
@@ -109,15 +125,14 @@
   <link rel="icon" href="https://osmanbinnasir.dev/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="https://osmanbinnasir.dev/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://osmanbinnasir.dev/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@100..800&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js" />
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 
 <body>
+  <a class="skip-link" href="#projects">Skip to projects</a>
   <div class="seams" aria-hidden="true"><i></i><i></i><i></i></div>
 
   <header class="site-nav">
@@ -132,6 +147,11 @@
       <a href="#wins" data-face="D" data-section="wins"><span class="face-chip" aria-hidden="true"></span>Wins</a>
       <a href="#tech" data-face="R" data-section="tech"><span class="face-chip" aria-hidden="true"></span>Tech</a>
       <a href="#contact" data-face="B" data-section="contact"><span class="face-chip" aria-hidden="true"></span>Contact</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5" /></svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" /></svg>
+        <span class="theme-toggle-label">Switch theme</span>
+      </button>
     </nav>
   </header>
 
@@ -145,13 +165,13 @@
           <p class="lede">I build backend systems, AI automation pipelines, and real-time apps that hold up when real users show up.</p>
           <div class="cta-row">
             <a class="btn btn-solid" href="#projects">Explore my work</a>
-            <a class="btn btn-ghost" href="https://docs.google.com/document/d/1XT-4qvHO8u2Jb-veVU2jJm9WwbyPp0s48-kQZ6mzrSI/preview" target="_blank" rel="noopener noreferrer">Resume<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a class="btn btn-ghost" href="https://docs.google.com/document/d/1XT-4qvHO8u2Jb-veVU2jJm9WwbyPp0s48-kQZ6mzrSI/preview" target="_blank" rel="noopener noreferrer">Resume<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg></a>
             <a class="btn btn-ghost" href="#contact">Get in touch</a>
           </div>
           <ul class="proof" aria-label="Highlights">
-            <li><b>150k+</b><span>visitors on my Connect4 game</span></li>
-            <li><b>1st place</b><span>PitchArena 2K26 for Clearview</span></li>
-            <li><b>Sold</b><span>a restaurant app to a client</span></li>
+            <li><a href="#project-connect4"><b>150k+</b><span>visitors on my Connect4 game</span></a></li>
+            <li><a href="#wins"><b>1st place</b><span>PitchArena 2K26 for Clearview</span></a></li>
+            <li><a href="#project-resto"><b>Sold</b><span>a restaurant app to a client</span></a></li>
           </ul>
         </div>
 
@@ -188,19 +208,19 @@
       <div class="proj-console reveal">
         <div class="proj-list" role="tablist" aria-label="Projects">
           <button class="proj-item is-active" style="--face: var(--sticker-green)" data-proj="spark" id="tab-spark" role="tab" aria-selected="true" aria-controls="panel-spark">
-            <span class="pi-dot" aria-hidden="true"></span><span class="pi-text">SPARK Finance<span class="pi-hint">Receipts from chat into a ledger</span></span><i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+            <span class="pi-dot" aria-hidden="true"></span><span class="pi-text">SPARK Finance<span class="pi-hint">Receipts from chat into a ledger</span></span><svg class="icon pi-arrow" aria-hidden="true"><use href="icons/ui-icons.svg#arrow-right" /></svg>
           </button>
           <button class="proj-item" style="--face: var(--sticker-orange)" data-proj="forklore" id="tab-forklore" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-forklore">
-            <span class="pi-dot" aria-hidden="true"></span><span class="pi-text">Forklore<span class="pi-hint">Stories readers can fork</span></span><i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+            <span class="pi-dot" aria-hidden="true"></span><span class="pi-text">Forklore<span class="pi-hint">Stories readers can fork</span></span><svg class="icon pi-arrow" aria-hidden="true"><use href="icons/ui-icons.svg#arrow-right" /></svg>
           </button>
           <button class="proj-item" style="--face: var(--sticker-red)" data-proj="resto" id="tab-resto" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-resto">
-            <span class="pi-dot" aria-hidden="true"></span><span class="pi-text">Restaurant mgmt<span class="pi-hint">Live tables, kitchen, payments</span></span><i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+            <span class="pi-dot" aria-hidden="true"></span><span class="pi-text">Restaurant mgmt<span class="pi-hint">Live tables, kitchen, payments</span></span><svg class="icon pi-arrow" aria-hidden="true"><use href="icons/ui-icons.svg#arrow-right" /></svg>
           </button>
           <button class="proj-item" style="--face: var(--sticker-blue)" data-proj="connect4" id="tab-connect4" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-connect4">
-            <span class="pi-dot" aria-hidden="true"></span><span class="pi-text">Connect4<span class="pi-hint">Real-time online game</span></span><i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+            <span class="pi-dot" aria-hidden="true"></span><span class="pi-text">Connect4<span class="pi-hint">Real-time online game</span></span><svg class="icon pi-arrow" aria-hidden="true"><use href="icons/ui-icons.svg#arrow-right" /></svg>
           </button>
           <button class="proj-item" style="--face: var(--sticker-yellow)" data-proj="clearview" id="tab-clearview" role="tab" tabindex="-1" aria-selected="false" aria-controls="panel-clearview">
-            <span class="pi-dot" aria-hidden="true"></span><span class="pi-text">Clearview<span class="pi-hint">Content protection, web and mobile</span></span><i class="fa-solid fa-arrow-right pi-arrow" aria-hidden="true"></i>
+            <span class="pi-dot" aria-hidden="true"></span><span class="pi-text">Clearview<span class="pi-hint">Content protection, web and mobile</span></span><svg class="icon pi-arrow" aria-hidden="true"><use href="icons/ui-icons.svg#arrow-right" /></svg>
           </button>
         </div>
 
@@ -218,8 +238,8 @@
             </ul>
             <p class="pp-desc">Multi-tenant financial operations platform ingesting receipts over HMAC-verified Telegram and WhatsApp webhooks into a 16-table PostgreSQL ledger. Prevents duplicates with SHA-256 hashing and heuristic scoring, runs semantic RAG search over pgvector embeddings, and deploys to AWS Elastic Beanstalk via Docker and GitHub Actions.</p>
             <div class="pp-actions">
-              <a class="btn btn-solid pp-cta" href="https://www.sparkmetrics.online/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              <a class="btn btn-outline pp-cta" href="https://github.com/Osman-bin-nasir/SPARK" target="_blank" rel="noreferrer">GitHub<i class="fa-brands fa-github" aria-hidden="true"></i></a>
+              <a class="btn btn-solid pp-cta" href="https://www.sparkmetrics.online/" target="_blank" rel="noreferrer">Visit project<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg></a>
+              <a class="btn btn-outline pp-cta" href="https://github.com/Osman-bin-nasir/SPARK" target="_blank" rel="noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#github" /></svg></a>
             </div>
           </article>
 
@@ -236,7 +256,7 @@
             </ul>
             <p class="pp-desc">Collaborative storytelling platform ("git for stories") where readers fork published works into alternate branches while preserving lineage and author credit. Built the core Node.js, Express 5, and TypeScript BFF gateway across PostgreSQL and Redis, covering DB-backed sessions with CSRF, stories, fork trees, discovery feeds, idempotent messaging, and orchestration with internal Rust and FastAPI AI services.</p>
             <div class="pp-actions">
-              <a class="btn btn-solid pp-cta" href="https://forklore.world/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              <a class="btn btn-solid pp-cta" href="https://forklore.world/" target="_blank" rel="noreferrer">Visit project<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg></a>
             </div>
           </article>
 
@@ -253,8 +273,8 @@
             </ul>
             <p class="pp-desc">Multi-branch restaurant operations app delivered end to end and sold to a client, covering tables, kitchen queues, parcels, payments, and 5-role RBAC synced live over Socket.IO. Route-level code splitting cut the main bundle by 76% (1,158 kB to 280 kB) while bulk lookups and compound indexes eliminated N+1 queries.</p>
             <div class="pp-actions">
-              <a class="btn btn-solid pp-cta" href="https://resto-sigma-nine.vercel.app/" target="_blank" rel="noreferrer">Visit project<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              <a class="btn btn-outline pp-cta" href="https://github.com/Osman-bin-nasir/restaurant-management-system" target="_blank" rel="noreferrer">GitHub<i class="fa-brands fa-github" aria-hidden="true"></i></a>
+              <a class="btn btn-solid pp-cta" href="https://resto-sigma-nine.vercel.app/" target="_blank" rel="noreferrer">Visit project<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg></a>
+              <a class="btn btn-outline pp-cta" href="https://github.com/Osman-bin-nasir/restaurant-management-system" target="_blank" rel="noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#github" /></svg></a>
             </div>
           </article>
 
@@ -271,8 +291,8 @@
             </ul>
             <p class="pp-desc">Real-time multiplayer Connect4 that grew organically to 150,000+ unique visitors over 9 months and ~10,000 games played via a YouTuber’s video and a 100k+ Reddit community. Built on MERN with Socket.IO live rooms, JWT authentication, QR-code instant join links, and a Framer Motion UI.</p>
             <div class="pp-actions">
-              <a class="btn btn-solid pp-cta" href="https://connect4.jacksucksatlife.com/" target="_blank" rel="noreferrer">Play the game<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              <a class="btn btn-outline pp-cta" href="https://github.com/Osman-bin-nasir/connect4" target="_blank" rel="noreferrer">GitHub<i class="fa-brands fa-github" aria-hidden="true"></i></a>
+              <a class="btn btn-solid pp-cta" href="https://connect4.jacksucksatlife.com/" target="_blank" rel="noreferrer">Play the game<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg></a>
+              <a class="btn btn-outline pp-cta" href="https://github.com/Osman-bin-nasir/connect4" target="_blank" rel="noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#github" /></svg></a>
             </div>
           </article>
 
@@ -289,9 +309,9 @@
             </ul>
             <p class="pp-desc">Content-protection suite built in a 2-person team with a React website, Chrome extension, Android app with 150+ downloads on Google Play, and a Swift iOS app in development. Won 1st place at PitchArena 2K26 with a ₹10,000 prize and ₹1,00,000 in startup funding.</p>
             <div class="pp-actions">
-              <a class="btn btn-solid pp-cta" href="https://clearview-world.vercel.app/" target="_blank" rel="noreferrer">Website<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              <a class="btn btn-outline pp-cta" href="https://play.google.com/store/apps/details?id=com.muddassir.clearview&hl=en_IN" target="_blank" rel="noreferrer">Play Store<i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
-              <a class="btn btn-outline pp-cta" href="https://chromewebstore.google.com/detail/clearview-%E2%80%94-content-prote/iddgbmbbcncfgdbdfckjinfkgnbejamo?hl=en-GB" target="_blank" rel="noreferrer">Chrome<i class="fa-brands fa-chrome" aria-hidden="true"></i></a>
+              <a class="btn btn-solid pp-cta" href="https://clearview-world.vercel.app/" target="_blank" rel="noreferrer">Website<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg></a>
+              <a class="btn btn-outline pp-cta" href="https://play.google.com/store/apps/details?id=com.muddassir.clearview&hl=en_IN" target="_blank" rel="noreferrer">Play Store<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#google-play" /></svg></a>
+              <a class="btn btn-outline pp-cta" href="https://chromewebstore.google.com/detail/clearview-%E2%80%94-content-prote/iddgbmbbcncfgdbdfckjinfkgnbejamo?hl=en-GB" target="_blank" rel="noreferrer">Chrome<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#chrome" /></svg></a>
             </div>
           </article>
         </div>
@@ -305,8 +325,8 @@
       <header class="section-head section-head-row reveal">
         <h2 class="eyebrow mono"><span class="face-chip chip-L chip-static" aria-hidden="true"></span>Experience &amp; research</h2>
         <div class="inline-links head-links mono">
-          <a href="https://docs.google.com/document/d/1XT-4qvHO8u2Jb-veVU2jJm9WwbyPp0s48-kQZ6mzrSI/preview" target="_blank" rel="noopener noreferrer">View resume <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          <a href="https://docs.google.com/document/d/1XT-4qvHO8u2Jb-veVU2jJm9WwbyPp0s48-kQZ6mzrSI/export?format=pdf" target="_blank" rel="noopener noreferrer">PDF <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+          <a href="https://docs.google.com/document/d/1XT-4qvHO8u2Jb-veVU2jJm9WwbyPp0s48-kQZ6mzrSI/preview" target="_blank" rel="noopener noreferrer">View resume <svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg></a>
+          <a href="https://docs.google.com/document/d/1XT-4qvHO8u2Jb-veVU2jJm9WwbyPp0s48-kQZ6mzrSI/export?format=pdf" target="_blank" rel="noopener noreferrer">PDF <svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#arrow-down" /></svg></a>
         </div>
       </header>
 
@@ -328,7 +348,7 @@
 
             <div class="exp-projects">
               <div class="exp-project">
-                <a class="exp-project-name mono" href="https://forklore.world/" target="_blank" rel="noreferrer">forklore.world <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a class="exp-project-name mono" href="https://forklore.world/" target="_blank" rel="noreferrer">forklore.world <svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg></a>
                 <ul class="exp-bullets">
                   <li>Engineered and maintained backend services, APIs, and database workflows powering the platform.</li>
                   <li>Collaborated across the backend-for-frontend (BFF) layer, containerized services, and staging-to-production release pipeline to ship features reliably for beta users.</li>
@@ -336,7 +356,7 @@
               </div>
 
               <div class="exp-project">
-                <a class="exp-project-name mono" href="https://prephelp.in/" target="_blank" rel="noreferrer">prephelp.in <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a class="exp-project-name mono" href="https://prephelp.in/" target="_blank" rel="noreferrer">prephelp.in <svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg></a>
                 <ul class="exp-bullets">
                   <li>Contributed frontend bug fixes and UI improvements, resolving PDF viewer rendering and scrolling issues to improve document usability.</li>
                 </ul>
@@ -364,8 +384,8 @@
               <h4 class="pub-panel-title">Connection Close and Fault Scope in Acknowledged Write Recovery from Chromium SQLite IndexedDB</h4>
               <p class="pub-panel-summary">When a browser says your data is saved, is it safe if the machine crashes? In Chromium’s SQLite-backed storage, that varied with how the database connection was closed.</p>
               <div class="inline-links mono">
-                <a href="https://doi.org/10.5281/zenodo.24021256" target="_blank" rel="noreferrer">Read preprint <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                <a href="https://github.com/Osman-bin-nasir/indexeddb-connection-lifetime-artifacts" target="_blank" rel="noreferrer">Artifacts <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                <a href="https://doi.org/10.5281/zenodo.24021256" target="_blank" rel="noreferrer">Read preprint <svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg></a>
+                <a href="https://github.com/Osman-bin-nasir/indexeddb-connection-lifetime-artifacts" target="_blank" rel="noreferrer">Artifacts <svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#github" /></svg></a>
               </div>
             </article>
 
@@ -391,30 +411,30 @@
       <div class="wins-grid">
         <figure class="win-tile reveal" style="--face: var(--sticker-yellow)">
           <div class="win-media">
-            <img src="images/pitcharena-2k26.jpg" alt="Osman Bin Nasir holding the 1st Prize cheque of ₹10,000 and Certificate of Achievement for Clearview at PitchArena 2K26" width="796" height="1024" loading="lazy" decoding="async" class="win-photo win-photo-pitch" />
+            <img src="images/pitcharena-2k26.webp" alt="Osman Bin Nasir holding the 1st Prize cheque of ₹10,000 and Certificate of Achievement for Clearview at PitchArena 2K26" width="796" height="1024" loading="lazy" decoding="async" class="win-photo win-photo-pitch" />
           </div>
           <figcaption class="win-caption">
             <p class="win-kicker mono"><span class="pi-dot" style="background: var(--sticker-yellow)" aria-hidden="true"></span>1st place · 28 Oct 2026</p>
             <h3 class="win-name">PitchArena 2K26</h3>
             <p class="win-detail">Shark Tank-style pitch win for Clearview at MJCET × SU Knowledge Hub Foundation, earning ₹10,000 in prize money and ₹1,00,000 in startup funding.</p>
             <div class="inline-links mono">
-              <a href="https://clearview-world.vercel.app/" target="_blank" rel="noreferrer">Website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              <a href="https://play.google.com/store/apps/details?id=com.muddassir.clearview&hl=en_IN" target="_blank" rel="noreferrer">Play Store <i class="fa-brands fa-google-play" aria-hidden="true"></i></a>
-              <a href="https://chromewebstore.google.com/detail/clearview-%E2%80%94-content-prote/iddgbmbbcncfgdbdfckjinfkgnbejamo?hl=en-GB" target="_blank" rel="noreferrer">Chrome <i class="fa-brands fa-chrome" aria-hidden="true"></i></a>
+              <a href="https://clearview-world.vercel.app/" target="_blank" rel="noreferrer">Website <svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg></a>
+              <a href="https://play.google.com/store/apps/details?id=com.muddassir.clearview&hl=en_IN" target="_blank" rel="noreferrer">Play Store <svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#google-play" /></svg></a>
+              <a href="https://chromewebstore.google.com/detail/clearview-%E2%80%94-content-prote/iddgbmbbcncfgdbdfckjinfkgnbejamo?hl=en-GB" target="_blank" rel="noreferrer">Chrome <svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#chrome" /></svg></a>
             </div>
           </figcaption>
         </figure>
 
         <figure class="win-tile reveal" style="--face: var(--sticker-blue)">
           <div class="win-media">
-            <img src="images/hackx-2026.jpg" alt="Osman Bin Nasir holding his 3rd place trophy and certificate at HackX 2026, SU Knowledge Hub Foundation" width="788" height="750" loading="lazy" decoding="async" class="win-photo win-photo-hackx" />
+            <img src="images/hackx-2026.webp" alt="Osman Bin Nasir holding his 3rd place trophy and certificate at HackX 2026, SU Knowledge Hub Foundation" width="788" height="750" loading="lazy" decoding="async" class="win-photo win-photo-hackx" />
           </div>
           <figcaption class="win-caption">
             <p class="win-kicker mono"><span class="pi-dot" style="background: var(--sticker-blue)" aria-hidden="true"></span>3rd of 60 teams · 13–14 Oct 2026</p>
             <h3 class="win-name">HackX 2026</h3>
             <p class="win-detail">Placed 3rd out of 60 competing teams at the HackX 2026 hackathon hosted by SU Knowledge Hub Foundation.</p>
             <div class="inline-links mono">
-              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7516471788457914368/" target="_blank" rel="noreferrer">LinkedIn post <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7516471788457914368/" target="_blank" rel="noreferrer">LinkedIn post <svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#linkedin-in" /></svg></a>
             </div>
           </figcaption>
         </figure>
@@ -433,14 +453,14 @@
             <h3 class="tech-group-title">Languages &amp; Frontend</h3>
           </header>
           <ul class="tech-icon-grid">
-            <li class="tech-tile"><i class="devicon-java-plain colored tech-icon" title="Java"></i><span class="tech-tool-name">Java</span></li>
-            <li class="tech-tile"><i class="devicon-typescript-plain colored tech-icon" title="TypeScript"></i><span class="tech-tool-name">TypeScript</span></li>
-            <li class="tech-tile"><i class="fab fa-js tech-icon" style="color:#F7DF1E" title="JavaScript"></i><span class="tech-tool-name">JavaScript</span></li>
-            <li class="tech-tile"><i class="devicon-swift-plain colored tech-icon" title="Swift"></i><span class="tech-tool-name">Swift</span></li>
-            <li class="tech-tile"><i class="devicon-react-original colored tech-icon" title="React 19"></i><span class="tech-tool-name">React 19</span></li>
-            <li class="tech-tile"><i class="devicon-vitejs-plain colored tech-icon" title="Vite"></i><span class="tech-tool-name">Vite</span></li>
-            <li class="tech-tile"><i class="devicon-tailwindcss-original colored tech-icon" title="Tailwind CSS"></i><span class="tech-tool-name">Tailwind CSS</span></li>
-            <li class="tech-tile"><i class="devicon-framermotion-original t-adaptive tech-icon" title="Framer Motion"></i><span class="tech-tool-name">Framer Motion</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#java" /></svg><span class="tech-tool-name">Java</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#typescript" /></svg><span class="tech-tool-name">TypeScript</span></li>
+            <li class="tech-tile"><svg class="tech-icon" style="color:#F7DF1E" aria-hidden="true"><use href="icons/ui-icons.svg#js" /></svg><span class="tech-tool-name">JavaScript</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#swift" /></svg><span class="tech-tool-name">Swift</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#react" /></svg><span class="tech-tool-name">React 19</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#vite" /></svg><span class="tech-tool-name">Vite</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#tailwind" /></svg><span class="tech-tool-name">Tailwind CSS</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#framer" /></svg><span class="tech-tool-name">Framer Motion</span></li>
           </ul>
         </div>
 
@@ -449,25 +469,14 @@
             <h3 class="tech-group-title">Backend, Data &amp; AI</h3>
           </header>
           <ul class="tech-icon-grid">
-            <li class="tech-tile"><i class="fab fa-node-js tech-icon" style="color:#83CD29" title="Node.js"></i><span class="tech-tool-name">Node.js</span></li>
-            <li class="tech-tile"><i class="devicon-express-original t-adaptive tech-icon" title="Express.js"></i><span class="tech-tool-name">Express.js</span></li>
-            <li class="tech-tile"><i class="devicon-postgresql-plain colored tech-icon" title="PostgreSQL"></i><span class="tech-tool-name">PostgreSQL</span></li>
-            <li class="tech-tile"><i class="devicon-mongodb-plain colored tech-icon" title="MongoDB"></i><span class="tech-tool-name">MongoDB</span></li>
-            <li class="tech-tile"><i class="devicon-redis-plain colored tech-icon" title="Redis"></i><span class="tech-tool-name">Redis</span></li>
-            <li class="tech-tile">
-              <span class="tech-logo socketio-logos" aria-hidden="true">
-                <img src="https://svgl.app/library/socketio-icon-dark.svg" alt="" class="logo-img dark-only" />
-                <img src="https://svgl.app/library/socketio-icon-light.svg" alt="" class="logo-img light-only" />
-              </span>
-              <span class="tech-tool-name">Socket.IO</span>
-            </li>
-            <li class="tech-tile">
-              <span class="tech-logo" aria-hidden="true">
-                <img src="https://svgl.app/library/n8n.svg" alt="" class="logo-img" />
-              </span>
-              <span class="tech-tool-name">n8n</span>
-            </li>
-            <li class="tech-tile"><i class="fa-solid fa-brain tech-icon" style="color:#F97316" title="RAG &amp; LLMs"></i><span class="tech-tool-name">RAG &amp; LLMs</span></li>
+            <li class="tech-tile"><svg class="tech-icon" style="color:#83CD29" aria-hidden="true"><use href="icons/ui-icons.svg#node-js" /></svg><span class="tech-tool-name">Node.js</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#express" /></svg><span class="tech-tool-name">Express.js</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#postgresql" /></svg><span class="tech-tool-name">PostgreSQL</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#mongodb" /></svg><span class="tech-tool-name">MongoDB</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#redis" /></svg><span class="tech-tool-name">Redis</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#socketio" /></svg><span class="tech-tool-name">Socket.IO</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#n8n" /></svg><span class="tech-tool-name">n8n</span></li>
+            <li class="tech-tile"><svg class="tech-icon" style="color:#F97316" aria-hidden="true"><use href="icons/ui-icons.svg#brain" /></svg><span class="tech-tool-name">RAG &amp; LLMs</span></li>
           </ul>
         </div>
 
@@ -476,22 +485,10 @@
             <h3 class="tech-group-title">Cloud, DevOps &amp; Tools</h3>
           </header>
           <ul class="tech-icon-grid">
-            <li class="tech-tile"><i class="devicon-docker-plain colored tech-icon" title="Docker"></i><span class="tech-tool-name">Docker</span></li>
-            <li class="tech-tile">
-              <span class="tech-logo aws-logos" aria-hidden="true">
-                <img src="https://svgl.app/library/aws_dark.svg" alt="" class="logo-img dark-only" />
-                <img src="https://svgl.app/library/aws_light.svg" alt="" class="logo-img light-only" />
-              </span>
-              <span class="tech-tool-name">AWS</span>
-            </li>
-            <li class="tech-tile"><i class="devicon-githubactions-plain colored tech-icon" title="GitHub Actions"></i><span class="tech-tool-name">GitHub Actions</span></li>
-            <li class="tech-tile">
-              <span class="tech-logo vercel-logos" aria-hidden="true">
-                <img src="https://svgl.app/library/vercel_dark.svg" alt="" class="logo-img dark-only" />
-                <img src="https://svgl.app/library/vercel.svg" alt="" class="logo-img light-only" />
-              </span>
-              <span class="tech-tool-name">Vercel</span>
-            </li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#docker" /></svg><span class="tech-tool-name">Docker</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#aws" /></svg><span class="tech-tool-name">AWS</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#github-actions" /></svg><span class="tech-tool-name">GitHub Actions</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#vercel" /></svg><span class="tech-tool-name">Vercel</span></li>
             <li class="tech-tile">
               <span class="tech-logo" aria-hidden="true">
                 <svg class="logo-img" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -501,9 +498,9 @@
               </span>
               <span class="tech-tool-name">Neon</span>
             </li>
-            <li class="tech-tile"><i class="devicon-linux-plain t-adaptive tech-icon" title="Linux"></i><span class="tech-tool-name">Linux</span></li>
-            <li class="tech-tile"><i class="devicon-postman-plain colored tech-icon" title="Postman"></i><span class="tech-tool-name">Postman</span></li>
-            <li class="tech-tile"><i class="devicon-git-plain tech-icon" style="color:#F05032" title="Git &amp; GitHub"></i><span class="tech-tool-name">Git &amp; GitHub</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#linux" /></svg><span class="tech-tool-name">Linux</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#postman" /></svg><span class="tech-tool-name">Postman</span></li>
+            <li class="tech-tile"><svg class="tech-icon t-adaptive" aria-hidden="true"><use href="icons/tech-icons.svg#git" /></svg><span class="tech-tool-name">Git &amp; GitHub</span></li>
           </ul>
         </div>
 
@@ -521,8 +518,8 @@
 
           <figure class="portrait-card reveal">
             <button class="portrait-frame" id="themePortrait" type="button" aria-label="Flip portrait and switch between dark and light theme">
-              <img class="portrait-photo front-img" src="osman_profile.jpeg" alt="Osman Bin Nasir" width="800" height="800" loading="lazy" decoding="async" />
-              <img class="portrait-photo back-img" src="osman_sunglasses.png" alt="" aria-hidden="true" width="800" height="800" loading="lazy" decoding="async" />
+              <img class="portrait-photo front-img" src="images/portrait.webp" alt="Osman Bin Nasir" width="480" height="480" loading="lazy" decoding="async" />
+              <img class="portrait-photo back-img" src="images/portrait-sunglasses.webp" alt="" aria-hidden="true" width="480" height="480" loading="lazy" decoding="async" />
               <svg class="portrait-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true">
                 <path class="portrait-ring-path" pathLength="100" d="M 2 22 A 20 20 0 0 1 22 2 L 178 2 A 20 20 0 0 1 198 22 L 198 178 A 20 20 0 0 1 178 198 L 22 198 A 20 20 0 0 1 2 178 L 2 22" />
               </svg>
@@ -531,31 +528,31 @@
 
           <p class="c-pitch reveal">I’m open to software engineering internships, freelance work, and projects where dependable backend systems, AI automation, or real-time features matter.</p>
           <div class="cta-row contact-actions reveal">
-            <a class="btn btn-solid" href="mailto:osmanbinnasir18@gmail.com?subject=Hello%20Osman">Email me<i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
-            <a class="btn btn-ghost" href="https://docs.google.com/document/d/1XT-4qvHO8u2Jb-veVU2jJm9WwbyPp0s48-kQZ6mzrSI/preview" target="_blank" rel="noopener noreferrer">View resume<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a class="btn btn-solid" href="mailto:osmanbinnasir18@gmail.com?subject=Hello%20Osman">Email me<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#envelope" /></svg></a>
+            <a class="btn btn-ghost" href="https://docs.google.com/document/d/1XT-4qvHO8u2Jb-veVU2jJm9WwbyPp0s48-kQZ6mzrSI/preview" target="_blank" rel="noopener noreferrer">View resume<svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg></a>
           </div>
         </div>
 
         <nav class="cube-slab reveal" aria-label="Contact channels">
           <a class="face-tile" style="--tile: var(--tile-paper); --tile-ink: #14141A" href="https://github.com/Osman-bin-nasir" target="_blank" rel="me noreferrer">
-            <i class="fa-brands fa-github ft-icon" aria-hidden="true"></i>
+            <svg class="icon ft-icon" aria-hidden="true"><use href="icons/ui-icons.svg#github" /></svg>
             <span class="ft-text"><span class="ft-name">GitHub</span><span class="ft-handle">@Osman-bin-nasir</span></span>
-            <i class="fa-solid fa-arrow-up-right-from-square ft-go" aria-hidden="true"></i>
+            <svg class="icon ft-go" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg>
           </a>
           <a class="face-tile" style="--tile: var(--tile-blue); --tile-ink: #F7F6F2" href="https://www.linkedin.com/in/osman-bin-nasir/" target="_blank" rel="me noreferrer">
-            <i class="fab fa-linkedin-in ft-icon" aria-hidden="true"></i>
+            <svg class="icon ft-icon" aria-hidden="true"><use href="icons/ui-icons.svg#linkedin-in" /></svg>
             <span class="ft-text"><span class="ft-name">LinkedIn</span><span class="ft-handle">/in/osman-bin-nasir</span></span>
-            <i class="fa-solid fa-arrow-up-right-from-square ft-go" aria-hidden="true"></i>
+            <svg class="icon ft-go" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg>
           </a>
           <a class="face-tile" style="--tile: var(--tile-yellow); --tile-ink: #17150F" href="https://leetcode.com/u/osman-bin-nasir/" target="_blank" rel="me noreferrer">
-            <i class="fa-solid fa-code ft-icon" aria-hidden="true"></i>
+            <svg class="icon ft-icon" style="width:1.25em" aria-hidden="true"><use href="icons/ui-icons.svg#code" /></svg>
             <span class="ft-text"><span class="ft-name">LeetCode</span><span class="ft-handle">250+ solved in Java</span></span>
-            <i class="fa-solid fa-arrow-up-right-from-square ft-go" aria-hidden="true"></i>
+            <svg class="icon ft-go" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg>
           </a>
           <a class="face-tile" style="--tile: var(--tile-red); --tile-ink: #F7F6F2" href="mailto:osmanbinnasir18@gmail.com">
-            <i class="fa-regular fa-envelope ft-icon" aria-hidden="true"></i>
+            <svg class="icon ft-icon" aria-hidden="true"><use href="icons/ui-icons.svg#envelope" /></svg>
             <span class="ft-text"><span class="ft-name">Email</span><span class="ft-handle">osmanbinnasir18<wbr />@gmail.com</span></span>
-            <i class="fa-solid fa-arrow-up-right-from-square ft-go" aria-hidden="true"></i>
+            <svg class="icon ft-go" aria-hidden="true"><use href="icons/ui-icons.svg#external" /></svg>
           </a>
         </nav>
       </div>
@@ -567,11 +564,12 @@
             aria-label="Turn to the next section. Every turn scrambles the cube; returning home solves it.">
       <canvas id="heroCanvas" aria-hidden="true"></canvas>
     </button>
-    <p class="cube-status mono" id="cubeStatus" role="status">tap for next section <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></p>
+    <p class="cube-status mono" id="cubeStatus" role="status"><span class="spin-hint">drag to spin · </span>tap for next section <svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#arrow-right" /></svg></p>
   </div>
 
   <footer class="site-footer mono">
-    <span>© 2026 Osman Bin Nasir</span>
+    <span>© <span id="footerYear">2026</span> Osman Bin Nasir</span>
+    <a class="footer-top" href="#home">Back to top <svg class="icon" aria-hidden="true"><use href="icons/ui-icons.svg#arrow-up" /></svg></a>
     <span>Hyderabad, IN</span>
   </footer>
 

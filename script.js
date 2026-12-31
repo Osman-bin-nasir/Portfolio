@@ -1,4 +1,8 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js";
+// The cube is decoration, so its library loads on the side: a slow or blocked
+// CDN must never hold up navigation, the project tabs or the scroll reveals.
+const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js";
+let THREE = null;
+let idleStatus = null;
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -71,15 +75,17 @@ function initCube() {
   const stageEl = document.getElementById("cubeButton");
   if (!canvas || !statusEl || !stageEl) return null;
 
-  const idleStatus = statusEl.innerHTML;
+  idleStatus ??= statusEl.innerHTML;
   const setStatus = (html) => { statusEl.innerHTML = html; };
 
   let renderer = null;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  } catch (err) {
-    canvas.remove(); // no WebGL: navigation still works, just without the show
+  if (THREE) {
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    } catch (err) {
+      cubeLayer?.classList.add("is-flat"); // no WebGL: navigation still works, just without the show
+    }
   }
 
   // shared navigation, usable with or without WebGL
@@ -129,6 +135,7 @@ function initCube() {
   };
 
   const goToSectionNoGL = (id) => {
+    recordSection(id);
     const idx = SECTION_ORDER.indexOf(id);
     if (idx !== -1) {
       pendingNavIndex = idx;
@@ -139,9 +146,7 @@ function initCube() {
   };
 
   if (!renderer) {
-    stageEl.addEventListener("click", () => {
-      goToSectionNoGL(nextSectionId());
-    });
+    stageEl.onclick = () => goToSectionNoGL(nextSectionId());
     return {
       goToSection: goToSectionNoGL,
       solveIfNeeded: () => setStatus(idleStatus),
@@ -242,10 +247,11 @@ function initCube() {
     snapAll();
   };
 
-  const stepTurn = () => {
+  // dt is 1 at 60fps, so a turn takes the same time on every screen
+  const stepTurn = (dt) => {
     const totalFrames = prefersReducedMotion ? 1 : (expectingSolve ? 12 : 16);
     const remaining = activeMove.angle - progress;
-    const delta = Math.sign(activeMove.angle) * Math.min(Math.abs(activeMove.angle / totalFrames), Math.abs(remaining));
+    const delta = Math.sign(activeMove.angle) * Math.min(Math.abs((activeMove.angle / totalFrames) * dt), Math.abs(remaining));
     pivot.rotateOnAxis(axisVectorFor(activeMove.axis), delta);
     progress += delta;
     if (Math.abs(remaining) - Math.abs(delta) < 0.001) endTurn();
@@ -280,6 +286,8 @@ function initCube() {
   const solveIfNeeded = () => {
     if (history.length) {
       expectingSolve = enqueueSolve();
+    } else if (!queue.length && !pivot && !expectingSolve) {
+      setStatus(idleStatus); // the caption may be left over from before the 3D cube loaded
     }
   };
 
@@ -299,6 +307,7 @@ function initCube() {
   const goToSection = (id) => {
     const target = document.getElementById(id);
     if (!target) return;
+    recordSection(id);
     const idx = SECTION_ORDER.indexOf(id);
     if (idx !== -1) {
       pendingNavIndex = idx;
@@ -312,9 +321,50 @@ function initCube() {
     scrollToSectionEl(id);
   };
 
-  stageEl.addEventListener("click", () => {
-    goToSection(nextSectionId());
+  stageEl.onclick = () => goToSection(nextSectionId());
+
+  // drag to spin; a press that never travels is still a click to the next section
+  const DRAG_THRESHOLD = 6;
+  const SPIN_PER_PX = 0.009;
+  let drag = null;
+  let dragEndedAt = -Infinity;
+  const spin = { x: 0, y: 0 }; // leftover momentum, radians per 60fps frame
+
+  stageEl.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, travelled: 0, movedAt: 0 };
+    spin.x = spin.y = 0;
   });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    drag.travelled += Math.hypot(dx, dy);
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+    if (drag.travelled < DRAG_THRESHOLD) return;
+    drag.movedAt = performance.now();
+    stageEl.classList.add("is-dragging");
+    spin.x = dy * SPIN_PER_PX;
+    spin.y = dx * SPIN_PER_PX;
+    scene.rotation.x += spin.x;
+    scene.rotation.y += spin.y;
+  });
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const now = performance.now();
+    if (drag.travelled >= DRAG_THRESHOLD) dragEndedAt = now;
+    // paused before letting go, or prefers less motion: stop where it is
+    if (prefersReducedMotion || now - drag.movedAt > 80) spin.x = spin.y = 0;
+    drag = null;
+    stageEl.classList.remove("is-dragging");
+  };
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+  // the browser fires a click right after a drag; swallow only that one
+  cubeLayer.addEventListener("click", (e) => {
+    if (performance.now() - dragEndedAt < 60) e.stopPropagation();
+  }, true);
 
   // the stage button resizes between hero and docked modes; track it
   let appliedStageSize = 0;
@@ -331,18 +381,30 @@ function initCube() {
   window.addEventListener("resize", () => camera.updateProjectionMatrix());
 
   // ---- render loop ------------------------------------------------------
+  let lastFrameAt = performance.now();
   (function frame() {
     requestAnimationFrame(frame);
+    const now = performance.now();
+    // capped so the cube doesn't leap after the tab was in the background
+    const dt = Math.min((now - lastFrameAt) / (1000 / 60), 3);
+    lastFrameAt = now;
     syncRendererToStage();
-    if (!prefersReducedMotion) {
-      scene.rotation.y += 0.0032;
-      scene.rotation.x += 0.0016;
+    if (!drag) {
+      scene.rotation.x += spin.x * dt;
+      scene.rotation.y += spin.y * dt;
+      const friction = Math.pow(0.95, dt);
+      spin.x *= friction;
+      spin.y *= friction;
+    }
+    if (!prefersReducedMotion && !drag) {
+      scene.rotation.y += 0.0032 * dt;
+      scene.rotation.x += 0.0016 * dt;
     }
     if (!pivot && queue.length) {
       beginTurn(queue.shift());
     }
     if (pivot) {
-      stepTurn();
+      stepTurn(prefersReducedMotion ? 1 : dt);
     }
     if (expectingSolve && !pivot && !queue.length) {
       announceSolved();
@@ -376,8 +438,18 @@ const setCubeMode = (mode) => {
 const syncActiveNav = () => {
   const activeId = cubeController ? cubeController.currentSectionId() : "home";
   document.querySelectorAll(".nav-links a").forEach((l) => {
-    l.classList.toggle("active", l.getAttribute("data-section") === activeId);
+    const isActive = l.getAttribute("data-section") === activeId;
+    l.classList.toggle("active", isActive);
+    if (isActive) l.setAttribute("aria-current", "true");
+    else l.removeAttribute("aria-current");
   });
+};
+
+// keep the address bar on the section you jumped to, so it can be copied and
+// the back button returns to where you were
+const recordSection = (id) => {
+  const url = id === "home" ? location.pathname + location.search : `#${id}`;
+  if (id !== (location.hash.slice(1) || "home")) history.pushState(null, "", url);
 };
 
 const updateCubeMode = () => {
@@ -399,7 +471,15 @@ const updateCubeMode = () => {
   syncActiveNav();
 };
 
-cubeController = initCube();
+cubeController = initCube(); // plain navigation until the 3D library arrives
+import(THREE_URL)
+  .then((module) => {
+    THREE = module;
+    cubeController = initCube();
+    updateCubeMode();
+    cubeLayer?.classList.add("is-ready");
+  })
+  .catch(() => cubeLayer?.classList.add("is-flat"));
 
 if (cubeLayer) {
   window.addEventListener("scroll", updateCubeMode, { passive: true });
@@ -435,7 +515,7 @@ if (navToggle && navLinks) {
   );
 
   // Also wire brand link and hero section anchors so cube animates consistently
-  document.querySelectorAll('.brand[href^="#"], .cta-row a[href^="#"]').forEach((link) => {
+  document.querySelectorAll('.brand[href^="#"], .cta-row a[href^="#"], .proof a[href^="#"], .footer-top').forEach((link) => {
     link.addEventListener("click", (e) => {
       const sec = link.getAttribute("href").slice(1);
       if (SECTION_ORDER.includes(sec) && cubeController) {
@@ -464,6 +544,9 @@ if (navToggle && navLinks) {
 }
 
 // active nav highlighting is synced with scroll & cube navigation via syncActiveNav()
+
+const footerYear = document.getElementById("footerYear");
+if (footerYear) footerYear.textContent = Math.max(2026, new Date().getFullYear());
 
 // reveal-on-scroll
 if (!prefersReducedMotion) {
@@ -502,12 +585,46 @@ document.querySelectorAll(".proj-console").forEach((consoleEl) => {
       panel.classList.toggle("is-active", panel.id === `panel-${item.dataset.proj}`);
     });
     if (window.innerWidth <= 768) {
-      item.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest", inline: "center" });
+      // move only the tab strip; scrollIntoView would also stop a page scroll in progress
+      const strip = item.parentElement;
+      const offset = item.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+      strip.scrollBy({
+        left: offset - (strip.clientWidth - item.offsetWidth) / 2,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
     }
   };
 
+  // each project has its own address (#project-connect4), so it can be linked to
+  const itemForHash = (hash) => items.find((item) => `#project-${item.dataset.proj}` === hash);
+  const choose = (item) => {
+    activate(item);
+    history.replaceState({ opened: true }, "", `#project-${item.dataset.proj}`);
+  };
+  const openFromAddress = () => {
+    const item = itemForHash(location.hash);
+    if (!item) return;
+    activate(item);
+    // scroll only for a link just opened; on reload or Back the browser puts you where you were
+    if (history.state?.opened) return;
+    history.replaceState({ opened: true }, "");
+    document.getElementById("projects")?.scrollIntoView();
+  };
+  openFromAddress();
+  window.addEventListener("hashchange", openFromAddress);
+
+  document.querySelectorAll('.proof a[href^="#project-"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const item = itemForHash(link.hash);
+      if (!item) return;
+      e.preventDefault();
+      cubeController.goToSection("projects");
+      choose(item);
+    });
+  });
+
   items.forEach((item, idx) => {
-    item.addEventListener("click", () => activate(item));
+    item.addEventListener("click", () => choose(item));
     item.addEventListener("keydown", (e) => {
       let nextIdx = null;
       if (e.key === "ArrowDown" || e.key === "ArrowRight") nextIdx = (idx + 1) % items.length;
@@ -517,7 +634,7 @@ document.querySelectorAll(".proj-console").forEach((consoleEl) => {
       if (nextIdx !== null) {
         e.preventDefault();
         items[nextIdx].focus();
-        activate(items[nextIdx]);
+        choose(items[nextIdx]);
       }
     });
   });
@@ -528,24 +645,47 @@ document.querySelectorAll(".proj-console").forEach((consoleEl) => {
 // ---------------------------------------------------------------------
 
 // ---------------------------------------------------------------------
-// Portrait flip = theme switch (click instantly, or hover to charge ring)
+// Theme: the nav button switches it, and so does flipping the portrait
+// (click instantly, or hover to charge the ring). index.html applies the
+// saved theme before first paint.
 // ---------------------------------------------------------------------
 const root = document.documentElement;
-const savedTheme = localStorage.getItem("preferred-theme");
-if (savedTheme === "light" || savedTheme === "dark") {
-  root.setAttribute("data-theme", savedTheme);
-}
-
+const themeToggle = document.getElementById("themeToggle");
 const portraitBtn = document.getElementById("themePortrait");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+const syncThemeUI = () => {
+  const isLight = root.getAttribute("data-theme") === "light";
+  portraitBtn?.classList.toggle("flipped", isLight);
+  themeToggle?.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} theme`);
+  themeColorMeta?.setAttribute("content", isLight ? "#F2F1ED" : "#131317");
+};
+
+let theme = root.getAttribute("data-theme"); // the page itself catches up a frame later
+const toggleTheme = () => {
+  const next = theme === "dark" ? "light" : "dark";
+  theme = next;
+  try {
+    localStorage.setItem("preferred-theme", next);
+  } catch (err) {
+    // storage blocked: the switch still works for this visit
+  }
+  const apply = () => {
+    root.setAttribute("data-theme", next);
+    syncThemeUI();
+  };
+  // fade the whole page together where the browser can; otherwise just switch
+  if (document.startViewTransition && !prefersReducedMotion) document.startViewTransition(apply);
+  else apply();
+};
+
+syncThemeUI();
+themeToggle?.addEventListener("click", toggleTheme);
+
 if (portraitBtn) {
   const CHARGE_MS = 1350;
   let chargeTimer = null;
   let lockedUntilLeave = false;
-
-  const syncPortraitUI = () => {
-    const isLight = root.getAttribute("data-theme") === "light";
-    portraitBtn.classList.toggle("flipped", isLight);
-  };
 
   const cancelCharge = () => {
     if (chargeTimer) {
@@ -554,15 +694,6 @@ if (portraitBtn) {
     }
     portraitBtn.classList.remove("is-charging");
   };
-
-  const toggleTheme = () => {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("preferred-theme", next);
-    syncPortraitUI();
-  };
-
-  syncPortraitUI();
 
   portraitBtn.addEventListener("pointerenter", (e) => {
     if (prefersReducedMotion || e.pointerType === "touch" || lockedUntilLeave) return;
