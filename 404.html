@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found — Osman Bin Nasir</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#131317" />
+  <script>
+    try {
+      if (localStorage.getItem("preferred-theme") === "light") document.documentElement.setAttribute("data-theme", "light");
+    } catch (err) {}
+  </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@100..800&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
+  <style>
+    .lost {
+      min-height: 100svh;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      align-content: center;
+      justify-content: center;
+      gap: clamp(2rem, 7vw, 6rem);
+      padding: 6rem clamp(1.2rem, 5vw, 4.5rem) 3rem;
+    }
+    .lost-face {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4%;
+      width: clamp(190px, 30vw, 320px);
+      aspect-ratio: 1;
+      padding: 14px;
+      background: #101013;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+    }
+    .lost-face i { border-radius: 16%; background: var(--sticker-blue); }
+    .lost-face .missing { background: none; border: 2px dashed rgba(242, 241, 237, .35); }
+    .lost .cta-row { justify-content: flex-start; }
+    .lost p { color: var(--dim); font-size: 1.1rem; max-width: 34ch; margin: 0 0 1.8rem; }
+  </style>
+</head>
+
+<body>
+  <div class="seams" aria-hidden="true"><i></i><i></i><i></i></div>
+  <header class="site-nav"><a class="brand" href="/">OSMAN BIN NASIR</a></header>
+  <main class="lost">
+    <div class="lost-face" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i class="missing"></i>
+        <i></i>
+        <i></i>
+        <i></i>
+        <i></i>
+    </div>
+    <div>
+      <h1 class="display">404</h1>
+      <p>This piece is missing. The page may have moved, or the link has a typo.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="/">Go home</a>
+        <a class="btn btn-ghost" href="/#projects">See my projects</a>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>
