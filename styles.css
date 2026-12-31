@@ -361,7 +361,7 @@ section[id] { scroll-margin-top: 84px; }
   text-align: center;
   min-height: 1.2em;
   width: max-content;
-  max-width: min(90vw, calc(var(--cube-size, 380px) + 140px));
+  max-width: min(90vw, calc(var(--cube-size, 380px) + 190px));
 }
 .cube-status .alg { color: var(--text); }
 
