@@ -105,6 +105,9 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  /* iOS enlarges some text on its own when the phone is sideways */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   max-width: 100%;
   overflow-x: clip;
 }
