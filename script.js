@@ -1,4 +1,8 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js";
+// The cube is decoration, so its library loads on the side: a slow or blocked
+// CDN must never hold up navigation, the project tabs or the scroll reveals.
+const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js";
+let THREE = null;
+let idleStatus = null;
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -71,15 +75,17 @@ function initCube() {
   const stageEl = document.getElementById("cubeButton");
   if (!canvas || !statusEl || !stageEl) return null;
 
-  const idleStatus = statusEl.innerHTML;
+  idleStatus ??= statusEl.innerHTML;
   const setStatus = (html) => { statusEl.innerHTML = html; };
 
   let renderer = null;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  } catch (err) {
-    canvas.remove(); // no WebGL: navigation still works, just without the show
+  if (THREE) {
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    } catch (err) {
+      canvas.remove(); // no WebGL: navigation still works, just without the show
+    }
   }
 
   // shared navigation, usable with or without WebGL
@@ -139,9 +145,7 @@ function initCube() {
   };
 
   if (!renderer) {
-    stageEl.addEventListener("click", () => {
-      goToSectionNoGL(nextSectionId());
-    });
+    stageEl.onclick = () => goToSectionNoGL(nextSectionId());
     return {
       goToSection: goToSectionNoGL,
       solveIfNeeded: () => setStatus(idleStatus),
@@ -312,9 +316,7 @@ function initCube() {
     scrollToSectionEl(id);
   };
 
-  stageEl.addEventListener("click", () => {
-    goToSection(nextSectionId());
-  });
+  stageEl.onclick = () => goToSection(nextSectionId());
 
   // the stage button resizes between hero and docked modes; track it
   let appliedStageSize = 0;
@@ -399,7 +401,15 @@ const updateCubeMode = () => {
   syncActiveNav();
 };
 
-cubeController = initCube();
+cubeController = initCube(); // plain navigation until the 3D library arrives
+import(THREE_URL)
+  .then((module) => {
+    THREE = module;
+    cubeController = initCube();
+    updateCubeMode();
+    cubeLayer?.classList.add("is-ready");
+  })
+  .catch(() => cubeLayer?.classList.add("is-flat"));
 
 if (cubeLayer) {
   window.addEventListener("scroll", updateCubeMode, { passive: true });

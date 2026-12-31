@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add("js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Osman Bin Nasir — Software Engineer &amp; Full-Stack Developer</title>
   <meta name="description" content="Osman Bin Nasir — Software Engineer at CloveCI &amp; CS student at MJCET, Hyderabad. Building backend systems, AI automation pipelines, and real-time web apps." />
@@ -108,12 +109,13 @@
   <link rel="icon" href="https://osmanbinnasir.dev/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="https://osmanbinnasir.dev/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="https://osmanbinnasir.dev/apple-touch-icon.png" />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@100..800&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 
 <body>
@@ -534,7 +536,7 @@
     <span>Hyderabad, IN</span>
   </footer>
 
-  <script type="module" src="script.js?v=3"></script>
+  <script type="module" src="script.js?v=4" onerror="document.documentElement.classList.remove('js')"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
