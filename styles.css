@@ -1116,6 +1116,7 @@ section[id] { scroll-margin-top: 84px; }
   border-color: var(--face, var(--dim));
 }
 .tech-icon { font-size: 2.2rem; line-height: 1; }
+svg.tech-icon { width: 1em; height: 1em; }
 .tech-tool-name {
   font-size: .82rem;
   font-weight: 600;
@@ -1129,10 +1130,6 @@ section[id] { scroll-margin-top: 84px; }
   place-items: center;
 }
 .logo-img { width: 30px; height: 30px; object-fit: contain; display: block; }
-.tech-logo .light-only { display: none; }
-[data-theme="light"] .tech-logo .dark-only,
-[data-theme="light"] .tech-logo .light-only ~ img { display: none; }
-[data-theme="light"] .tech-logo .light-only { display: block; }
 
 .tech-total {
   text-align: center;
