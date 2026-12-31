@@ -161,6 +161,14 @@ body {
   margin: 0 0 1.1rem;
 }
 
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: currentColor;
+  vertical-align: -.125em;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -895,7 +903,7 @@ section[id] { scroll-margin-top: 84px; }
 .exp-project-name:hover {
   border-color: var(--face, var(--text));
 }
-.exp-project-name i {
+.exp-project-name .icon {
   font-size: .62rem;
   opacity: .75;
 }
@@ -1116,7 +1124,7 @@ section[id] { scroll-margin-top: 84px; }
   border-color: var(--face, var(--dim));
 }
 .tech-icon { font-size: 2.2rem; line-height: 1; }
-svg.tech-icon { width: 1em; height: 1em; }
+svg.tech-icon { width: 1em; height: 1em; fill: currentColor; }
 .tech-tool-name {
   font-size: .82rem;
   font-weight: 600;
