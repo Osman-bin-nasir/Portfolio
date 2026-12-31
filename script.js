@@ -557,25 +557,40 @@ document.querySelectorAll(".credential").forEach((item) => {
 // (no clipboard control — email lives on the Email tile)
 // ---------------------------------------------------------------------
 
-// ---------------------------------------------------------------------
-// Portrait flip = theme switch (click instantly, or hover to charge ring)
+// Theme: the nav button switches it, and so does flipping the portrait
+// (click instantly, or hover to charge the ring). index.html applies the
+// saved theme before first paint.
 // ---------------------------------------------------------------------
 const root = document.documentElement;
-const savedTheme = localStorage.getItem("preferred-theme");
-if (savedTheme === "light" || savedTheme === "dark") {
-  root.setAttribute("data-theme", savedTheme);
-}
-
+const themeToggle = document.getElementById("themeToggle");
 const portraitBtn = document.getElementById("themePortrait");
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+const syncThemeUI = () => {
+  const isLight = root.getAttribute("data-theme") === "light";
+  portraitBtn?.classList.toggle("flipped", isLight);
+  themeToggle?.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} theme`);
+  themeColorMeta?.setAttribute("content", isLight ? "#F2F1ED" : "#131317");
+};
+
+const toggleTheme = () => {
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  try {
+    localStorage.setItem("preferred-theme", next);
+  } catch (err) {
+    // storage blocked: the switch still works for this visit
+  }
+  syncThemeUI();
+};
+
+syncThemeUI();
+themeToggle?.addEventListener("click", toggleTheme);
+
 if (portraitBtn) {
   const CHARGE_MS = 1350;
   let chargeTimer = null;
   let lockedUntilLeave = false;
-
-  const syncPortraitUI = () => {
-    const isLight = root.getAttribute("data-theme") === "light";
-    portraitBtn.classList.toggle("flipped", isLight);
-  };
 
   const cancelCharge = () => {
     if (chargeTimer) {
@@ -584,15 +599,6 @@ if (portraitBtn) {
     }
     portraitBtn.classList.remove("is-charging");
   };
-
-  const toggleTheme = () => {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("preferred-theme", next);
-    syncPortraitUI();
-  };
-
-  syncPortraitUI();
 
   portraitBtn.addEventListener("pointerenter", (e) => {
     if (prefersReducedMotion || e.pointerType === "touch" || lockedUntilLeave) return;
