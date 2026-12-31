@@ -84,7 +84,7 @@ function initCube() {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     } catch (err) {
-      canvas.remove(); // no WebGL: navigation still works, just without the show
+      cubeLayer?.classList.add("is-flat"); // no WebGL: navigation still works, just without the show
     }
   }
 
