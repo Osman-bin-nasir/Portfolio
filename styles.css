@@ -78,6 +78,21 @@ body {
   border-radius: 4px;
 }
 
+.skip-link {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 200;
+  padding: .8em 1.3em;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
 /* ---------- viewport seams (faint 3×3 grid) ---------- */
 .seams {
   display: grid;
@@ -1307,7 +1322,14 @@ section[id] { scroll-margin-top: 84px; }
   color: var(--dim);
   border-top: 1px solid var(--border);
 }
-.footer-alg { display: none; }
+.footer-top {
+  color: var(--text);
+  text-decoration: none;
+  padding: .6rem .8rem;
+  margin-block: -.6rem;
+  border-radius: 8px;
+}
+.footer-top:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1020px) {

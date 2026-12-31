@@ -135,6 +135,7 @@ function initCube() {
   };
 
   const goToSectionNoGL = (id) => {
+    recordSection(id);
     const idx = SECTION_ORDER.indexOf(id);
     if (idx !== -1) {
       pendingNavIndex = idx;
@@ -305,6 +306,7 @@ function initCube() {
   const goToSection = (id) => {
     const target = document.getElementById(id);
     if (!target) return;
+    recordSection(id);
     const idx = SECTION_ORDER.indexOf(id);
     if (idx !== -1) {
       pendingNavIndex = idx;
@@ -380,8 +382,18 @@ const setCubeMode = (mode) => {
 const syncActiveNav = () => {
   const activeId = cubeController ? cubeController.currentSectionId() : "home";
   document.querySelectorAll(".nav-links a").forEach((l) => {
-    l.classList.toggle("active", l.getAttribute("data-section") === activeId);
+    const isActive = l.getAttribute("data-section") === activeId;
+    l.classList.toggle("active", isActive);
+    if (isActive) l.setAttribute("aria-current", "true");
+    else l.removeAttribute("aria-current");
   });
+};
+
+// keep the address bar on the section you jumped to, so it can be copied and
+// the back button returns to where you were
+const recordSection = (id) => {
+  const url = id === "home" ? location.pathname + location.search : `#${id}`;
+  if (id !== (location.hash.slice(1) || "home")) history.pushState(null, "", url);
 };
 
 const updateCubeMode = () => {
@@ -447,7 +459,7 @@ if (navToggle && navLinks) {
   );
 
   // Also wire brand link and hero section anchors so cube animates consistently
-  document.querySelectorAll('.brand[href^="#"], .cta-row a[href^="#"]').forEach((link) => {
+  document.querySelectorAll('.brand[href^="#"], .cta-row a[href^="#"], .footer-top').forEach((link) => {
     link.addEventListener("click", (e) => {
       const sec = link.getAttribute("href").slice(1);
       if (SECTION_ORDER.includes(sec) && cubeController) {
@@ -476,6 +488,9 @@ if (navToggle && navLinks) {
 }
 
 // active nav highlighting is synced with scroll & cube navigation via syncActiveNav()
+
+const footerYear = document.getElementById("footerYear");
+if (footerYear) footerYear.textContent = Math.max(2026, new Date().getFullYear());
 
 // reveal-on-scroll
 if (!prefersReducedMotion) {
