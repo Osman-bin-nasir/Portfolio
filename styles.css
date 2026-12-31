@@ -1769,3 +1769,37 @@ section[id] { scroll-margin-top: 84px; }
   }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- print / save as PDF ---------- */
+@media print {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --bg: #fff;
+    --surface: #fff;
+    --text: #17171C;
+    --dim: #4A4A52;
+    --border: rgba(19, 19, 23, .22);
+    --yellow-ink: #6B4F00;
+  }
+  .site-nav, .cube-layer, .cube-slot, .seams, .cta-row, .proj-list, .portrait-card, .cursor-blink { display: none !important; }
+  html .reveal { opacity: 1 !important; transform: none !important; }
+  .hero, #projects, .section-contact { min-height: 0; display: block; }
+  .hero { padding: 0 0 1rem; }
+  .cred-band { margin-top: 1.8rem; }
+  .section { padding: 1.2rem 0; max-width: none; }
+  .section-head { margin-bottom: 1rem; }
+  /* every project, not just the selected tab */
+  .proj-console, .proj-stage { display: block; min-height: 0 !important; }
+  .proj-panel { display: block; visibility: visible; margin-bottom: 1.4rem; animation: none; }
+  .pp-kicker { color: var(--dim); }
+  .pp-title { font-size: 1.3rem; margin-bottom: .4rem; }
+  .pp-desc { max-width: none; margin-bottom: .6rem; }
+  .pp-shot { display: none; }
+  .t-adaptive { color: #3a3a42; }
+  .wins-grid { grid-template-columns: 1fr 1fr; }
+  .proj-panel, .exp-panel, .win-tile, .tech-group, .cube-slab { break-inside: avoid; }
+  .section-head { break-after: avoid; }
+  .tech-icon-grid { grid-template-columns: repeat(8, 1fr); }
+  .tech-tile { min-height: 0; padding: .5rem .2rem; }
+}
