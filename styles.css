@@ -1596,6 +1596,17 @@ section[id] { scroll-margin-top: 84px; }
   }
 }
 
+/* phones held sideways: text left, cube right, so the name isn't below the fold */
+@media (max-width: 1020px) and (max-height: 500px) and (orientation: landscape) {
+  .hero-grid { grid-template-columns: 1.25fr .75fr; text-align: left; }
+  .hero-copy { order: 1; align-items: flex-start; }
+  .hero-copy .eyebrow { margin: 0 0 .8rem; justify-content: flex-start; }
+  .hero-copy .lede { margin: 0 0 1.1rem; }
+  .cta-row { justify-content: flex-start; }
+  .cube-slot { order: 2; min-height: 200px; }
+  .cube-layer.mode-hero { --cube-size: 170px; top: 88px; right: 7vw; }
+}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
